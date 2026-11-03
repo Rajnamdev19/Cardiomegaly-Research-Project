@@ -53,6 +53,7 @@ class EfficiencyPipelineIntegrationTests(unittest.TestCase):
             "torch": str(torch.__version__),
             "torchvision": "test-version",
             "numpy": "2.x",
+            "pillow": "13.x",
             "project": "test",
             "cuda_version": None,
             "cuda_devices": [],

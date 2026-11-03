@@ -22,6 +22,7 @@ _HARDWARE_FIELDS = (
     "torch",
     "torchvision",
     "numpy",
+    "pillow",
     "project",
     "cuda_version",
     "cuda_devices",

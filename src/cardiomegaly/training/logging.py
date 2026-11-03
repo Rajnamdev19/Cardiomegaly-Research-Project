@@ -6,6 +6,7 @@ import csv
 import json
 import os
 import platform
+import subprocess
 import tempfile
 from dataclasses import asdict, dataclass
 from importlib.metadata import PackageNotFoundError, version
@@ -15,6 +16,7 @@ from typing import Any
 import numpy
 import torch
 import torchvision  # type: ignore[import-untyped]
+from PIL import __version__ as pillow_version
 
 from cardiomegaly.environment import collect_hardware_metadata
 
@@ -97,11 +99,81 @@ def collect_environment_metadata(
         "torch": str(torch.__version__),
         "torchvision": str(torchvision.__version__),
         "numpy": numpy.__version__,
+        "pillow": pillow_version,
         "project": package_version,
         "cuda_available": hardware["cuda_available"],
         "cuda_version": hardware["cuda_version"],
         "cuda_devices": hardware["cuda_devices"],
         "requested_device": str(device),
+        **_git_metadata(),
+    }
+
+
+def _git_metadata() -> dict[str, Any]:
+    repository_root = Path(__file__).resolve().parents[3]
+    try:
+        commit = subprocess.run(
+            ["git", "rev-parse", "--verify", "HEAD"],
+            cwd=repository_root,
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+    except FileNotFoundError:
+        return {
+            "git_commit": None,
+            "git_commit_status": "git_unavailable",
+            "git_worktree_dirty": None,
+            "git_worktree_status": "git_unavailable",
+        }
+    except subprocess.TimeoutExpired:
+        return {
+            "git_commit": None,
+            "git_commit_status": "git_timeout",
+            "git_worktree_dirty": None,
+            "git_worktree_status": "not_checked",
+        }
+    if commit.returncode != 0 or not commit.stdout.strip():
+        return {
+            "git_commit": None,
+            "git_commit_status": "not_in_git_worktree",
+            "git_worktree_dirty": None,
+            "git_worktree_status": "not_checked",
+        }
+
+    try:
+        status = subprocess.run(
+            ["git", "status", "--porcelain"],
+            cwd=repository_root,
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+    except FileNotFoundError:
+        return {
+            "git_commit": commit.stdout.strip(),
+            "git_commit_status": "available",
+            "git_worktree_dirty": None,
+            "git_worktree_status": "git_unavailable",
+        }
+    except subprocess.TimeoutExpired:
+        return {
+            "git_commit": commit.stdout.strip(),
+            "git_commit_status": "available",
+            "git_worktree_dirty": None,
+            "git_worktree_status": "git_timeout",
+        }
+    return {
+        "git_commit": commit.stdout.strip(),
+        "git_commit_status": "available",
+        "git_worktree_dirty": (
+            None if status.returncode != 0 else bool(status.stdout.strip())
+        ),
+        "git_worktree_status": (
+            "available" if status.returncode == 0 else "unavailable"
+        ),
     }
 
 

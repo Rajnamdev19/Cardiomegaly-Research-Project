@@ -32,9 +32,9 @@ Installed development tools:
 The complete pinned environment (including resolved transitive dependencies)
 is recorded in [`../requirements-cpu-py313.txt`](../requirements-cpu-py313.txt).
 It captures the Windows x64 / CPython 3.13 CPU environment used for Milestone
-4; it is not a cross-platform lockfile. scikit-learn is declared by the
-project's research extra but is not installed in this environment; the
-implemented metrics and evaluation paths do not import it.
+4 and matches the versions verified for the Milestone 12 review; it is not a
+cross-platform lockfile. The project does not declare scikit-learn because
+the current metrics and evaluation paths do not import it.
 
 ## Recreating the CPU environment
 
@@ -69,8 +69,8 @@ python -m pip check
 
 Do not install `.[research]` on top of this lock without deliberately
 resolving and recording a new environment: that optional extra uses minimum
-version ranges and also includes scikit-learn. No pretrained weights are part
-of the CPU environment specification.
+version ranges. No pretrained weights are part of the CPU environment
+specification.
 
 ## Efficiency profiling
 
@@ -169,10 +169,14 @@ review artifact generation.
 
 Before each run, record the complete configuration, unique run identifier,
 Python and library versions, operating system, CPU/GPU/CUDA/RAM information,
-dataset and split manifest hashes, and Git commit when available. Preserve
-configuration snapshots, structured logs, validation metrics, selected
-checkpoints, predictions, hardware details, and timing outputs without
-overwriting prior runs.
+dataset and split manifest hashes, and Git commit when available. The runtime
+snapshot records Python, PyTorch, Torchvision, NumPy, Pillow, and project
+versions. It records Git worktree cleanliness separately; if the worktree is
+dirty, the commit alone does not identify all source changes. Missing Git
+information is marked unavailable rather than assumed. Preserve configuration
+snapshots, structured logs, validation metrics, selected checkpoints,
+predictions, hardware details, and timing outputs without overwriting prior
+runs.
 
 Use `Trainer.from_experiment_config` for research runs. It reads seed 42 from
 the central TOML, seeds Python, NumPy, PyTorch CPU and available CUDA RNGs
@@ -188,6 +192,13 @@ transforms use the seeded main-process PyTorch RNG. Validation loaders preserve
 order. Checkpoints preserve Python, NumPy, PyTorch/CUDA, and training-loader
 generator state for recovery.
 
+The seed helper disables cuDNN benchmarking and requests deterministic cuDNN
+behavior, but does not enable PyTorch's global
+`use_deterministic_algorithms` mode. Some operators/backends may remain
+nondeterministic. These controls support repeatability within a fixed
+environment; they do not guarantee bitwise equality across hardware or
+library versions.
+
 Phase 1 uses Adam at 0.001 and Phase 2 uses a separate Adam at 0.0001, each
 over only that phase's trainable parameters; optimizer state is reset at the
 transition. Phase 2 begins from the best Phase 1 checkpoint by validation
@@ -199,6 +210,10 @@ effective config, environment metadata, append-only `training_history.csv`,
 phase-best and overall-best checkpoints, and an atomic latest recovery
 checkpoint. The configuration-based factory derives dataset and split
 manifest hashes from the audited image manifest and configured split manifest.
+Environment snapshots record Python/platform, CPU/GPU, CUDA, NumPy, PyTorch,
+Torchvision, and project versions. They also record the Git commit when the
+source checkout is available and whether its worktree was dirty at capture
+time; otherwise those fields are explicitly unavailable.
 The standalone `save_effective_configuration` helper remains available for
 data-pipeline-only snapshots.
 
@@ -229,14 +244,9 @@ Seeds do not guarantee bitwise determinism across hardware, software versions,
 or all CUDA kernels. cuDNN benchmarking is disabled and deterministic cuDNN is
 requested; some operations can remain nondeterministic on other backends.
 Separate deterministic research runs from performance profiling runs where
-determinism settings affect timing. No experiment has run, and no claim of
-deterministic model results is made.
-Separate deterministic research runs from performance profiling runs where
-determinism settings affect timing.
-
-Seed 42 is frozen as an implementation choice; the supplied protocol does not
-specify a seed value. No experiment has run, and no claim of deterministic
-model results is made.
+determinism settings affect timing. Seed 42 is frozen as an implementation
+choice; the supplied protocol does not specify a seed value. No research
+experiment has run, and no claim of deterministic model results is made.
 
 ## Statistical analysis
 

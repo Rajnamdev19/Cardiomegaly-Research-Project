@@ -3,26 +3,36 @@
 ## Tools and execution
 
 Use pytest and pytest-cov for tests and coverage, Ruff for linting/formatting,
-and mypy for static type checking. Run locally:
+mypy for static type checking, and pre-commit for the configured Ruff hooks.
+For the pinned Windows CPU environment, install
+`requirements-cpu-py313.txt`, then run `python -m pip install -e .`. Run:
 
 ```powershell
 ruff check .
 ruff format --check .
 mypy
-pytest --cov=cardiomegaly --cov-report=term-missing
+pytest --cov=cardiomegaly --cov-branch --cov-report=term-missing:skip-covered
+pre-commit run --all-files
 ```
 
 CI is CPU-only and must not require the private/local dataset or pretrained
-weights. Expensive and GPU-dependent tests use the configured `slow` and `gpu`
-markers.
+weights. The GitHub Actions workflow uses Ubuntu and CPython 3.13, explicitly
+installs NumPy 2.3.1, Pillow 13.0.0, and the PyTorch 2.6.0 /
+Torchvision 0.21.0 CPU wheel pair, then installs the project development
+extra. It runs lint, formatting, mypy, and the full test suite with coverage.
+It does not run pre-commit; pre-commit is a local check. The workflow is
+configured but was not executed as a GitHub Actions run during the Milestone
+12 review. Expensive and GPU-dependent tests use the configured `slow` and
+`gpu` markers.
 
 ## Test layers
 
 - `tests/unit/`: isolated logic and protocol/configuration invariants.
 - `tests/integration/`: module-to-module flows using small synthetic fixtures.
-- `tests/e2e/`: CPU smoke workflow with random initialization and synthetic
-  data; it must not download weights.
-- `tests/fixtures/`: small synthetic inputs only; never raw dataset images.
+- There is no separate `tests/e2e/` directory; CPU smoke workflows are
+  included in the integration suite.
+- Synthetic data and temporary files are created by test helpers; raw dataset
+  images are not committed as test fixtures.
 
 Add these suites alongside the components they exercise. Coverage reports are
 collected in CI; the protocol's initial 85% target applies to implemented,
@@ -89,11 +99,10 @@ parameters, selected-checkpoint metadata, output artifacts, and the
 one-evaluation completion lock. No test evaluates the real held-out partition.
 
 The evaluation implementation uses PyTorch and the standard library, including
-SVG output, and does not import scikit-learn or matplotlib. The existing
-`scikit-learn>=1.6` declaration remains in the optional `research` extra and
-is not installed in the active environment; it was not made a mandatory or
-pinned dependency because the evaluation paths do not require it. No
-dependency was installed or upgraded for Milestone 7.
+SVG output, and does not import scikit-learn or matplotlib. Scikit-learn was
+initially declared in the optional `research` extra, but the Milestone 12
+dependency audit removed it because no current code path requires it. No
+research dependency is needed for the synthetic evaluation tests.
 
 Efficiency tests use small randomly initialized synthetic models and temporary
 files only. They cover exact Linear/Conv2d MAC arithmetic, including grouped

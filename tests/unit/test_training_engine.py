@@ -3,9 +3,12 @@
 import tomllib
 import unittest
 from pathlib import Path
+from subprocess import CompletedProcess
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 import torch
+from PIL import __version__ as pillow_version
 from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
 
@@ -19,6 +22,7 @@ from cardiomegaly.training.configuration import (
     TrainingConfigurationError,
     load_training_configuration,
 )
+from cardiomegaly.training.logging import collect_environment_metadata
 from cardiomegaly.training.loss import BCEWithLogitsLossManager
 from cardiomegaly.training.optimizer import create_adam_optimizer
 from cardiomegaly.training.reproducibility import create_seeded_model, seed_everything
@@ -326,6 +330,45 @@ class ValidationTests(unittest.TestCase):
 
 
 class CheckpointAndReproducibilityTests(unittest.TestCase):
+    def test_environment_records_git_commit_and_dirty_state(self) -> None:
+        with patch(
+            "cardiomegaly.training.logging.subprocess.run",
+            side_effect=(
+                CompletedProcess(
+                    args=["git", "rev-parse"],
+                    returncode=0,
+                    stdout="a" * 40 + "\n",
+                    stderr="",
+                ),
+                CompletedProcess(
+                    args=["git", "status"],
+                    returncode=0,
+                    stdout=" M docs/README.md\n",
+                    stderr="",
+                ),
+            ),
+        ):
+            metadata = collect_environment_metadata()
+
+        self.assertEqual(metadata["git_commit"], "a" * 40)
+        self.assertEqual(metadata["git_commit_status"], "available")
+        self.assertTrue(metadata["git_worktree_dirty"])
+        self.assertEqual(metadata["git_worktree_status"], "available")
+        self.assertEqual(metadata["pillow"], pillow_version)
+
+    def test_environment_marks_git_unavailable_instead_of_claiming_a_revision(
+        self,
+    ) -> None:
+        with patch(
+            "cardiomegaly.training.logging.subprocess.run",
+            side_effect=FileNotFoundError("git executable not found"),
+        ):
+            metadata = collect_environment_metadata()
+
+        self.assertIsNone(metadata["git_commit"])
+        self.assertEqual(metadata["git_commit_status"], "git_unavailable")
+        self.assertIsNone(metadata["git_worktree_dirty"])
+
     def test_experiment_directories_have_distinct_condition_names_and_ids(
         self,
     ) -> None:

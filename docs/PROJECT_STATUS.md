@@ -2,16 +2,22 @@
 
 ## Current milestone
 
-Milestone 11: publication visualization and automated research reporting
-implemented; review pending.
+Milestone 12: reproducibility, documentation, and release-readiness
+preparation implemented; human review pending. This is readiness for review,
+not permission to publish, distribute data/results, train research models, or
+evaluate the final test partition.
 
-## Reconnaissance findings
+- Baseline at the start of Milestone 12: `c98c5c1` (Milestone 11); the
+  worktree was clean before this milestone's changes.
+- Current changes are uncommitted. No Git history was changed.
+- No research training, final-test access/evaluation, ROI approval/freeze, or
+  research-result generation was performed.
+
+## Historical reconnaissance findings (Milestone 0)
 
 - Workspace: `D:\DSN_Project`. At Milestone 0, Git reported that this was not
-  a repository. A `.git` directory is now present; `git status` identifies
-  `master` with no commits. It was not initialized by this task, and no commit
-  has been made. Project files and the existing `.vscode/` directory are
-  currently untracked.
+  a repository. Git was initialized later; the current baseline is the
+  Milestone 11 commit recorded above.
 - Existing non-dataset file: `.vscode/settings.json` (left unchanged).
 - Dataset tree and comprehensive image audit results are recorded below and
   in `docs/data_card.md`.
@@ -143,8 +149,10 @@ implemented; review pending.
   counts; no citation was supplied, and it is corroborating evidence only,
   not independent archive-identity verification.
 - Effective TOML and run-condition snapshots can be saved as
-  `effective_config.json` in an experiment directory. There is not yet a
-  training runner to wire this helper into; no model training was run.
+  `effective_config.json` in an experiment directory. At Milestone 4 there
+  was not yet a training runner to wire this helper into; the reusable
+  training engine was implemented later, and no research model training was
+  run.
 - Generated comparison figure:
   `results/figures/preprocessing/preprocessing_comparison.png`. The source
   image and split manifest were not modified.
@@ -317,10 +325,10 @@ implemented; review pending.
   complete phase/recovery checkpoints and training history, and an explicitly
   identified test loader. It writes a completion marker and refuses repeated
   test evaluation. Trainer and ValidationEngine restrictions remain intact.
-- Scikit-learn was assessed but not added as a pinned or mandatory dependency:
-  the implementation uses PyTorch and standard-library code and does not
-  import it. The existing `scikit-learn>=1.6` optional research declaration
-  remains unchanged; no package was installed or upgraded.
+- At Milestone 7, scikit-learn was assessed but not added as a pinned or
+  mandatory dependency: evaluation used PyTorch and standard-library code and
+  did not import it. The optional declaration was removed during the
+  Milestone 12 dependency audit because no current code path requires it.
 - Validation uses synthetic CPU data only. No pretrained weights were
   downloaded, no research training or real test evaluation was run, and the
   dataset and split manifest were not modified.
@@ -330,9 +338,10 @@ implemented; review pending.
   **93%**, predictions **79%**, visualization **98%**. `ruff check .`, `ruff
   format --check .`, and `mypy` passed. Pre-commit Ruff hooks passed for all
   changed Python files; `pre-commit validate-config` passed.
-- Scikit-learn was not installed or upgraded. The existing optional research
-  extra declaration remains `scikit-learn>=1.6`; the new evaluation code has
-  no scikit-learn or matplotlib runtime dependency.
+- At Milestone 7, scikit-learn was neither installed nor upgraded; the
+  Milestone 12 dependency audit subsequently removed its unused optional
+  declaration. Evaluation has no scikit-learn or matplotlib runtime
+  dependency.
 
 ## Milestone 7A: final evaluation provenance and metric hardening
 
@@ -442,8 +451,6 @@ implemented; review pending.
   benchmark, pretrained-weight download, or data/test-set evaluation was
   performed.
 
-## Next milestone
-
 ## Milestone 9: explainability infrastructure
 
 - Implemented Grad-CAM target adapters for ResNet18 `layer4.1`
@@ -539,8 +546,6 @@ implemented; review pending.
   contact sheets is still required before freezing the ROI. Patient overlap
   remains unknown, and the explainability measures do not establish clinical
   localization validity.
-
-## Next milestone
 
 ### Milestone 10: statistical analysis framework
 
@@ -639,3 +644,37 @@ automation is described below.
 - No research training, model inference, final-test evaluation, real results,
   or ROI freeze was performed for this milestone. CAR remains an exploratory
   attention proxy; Grad-CAM and CAR do not establish clinical validity.
+
+## Milestone 12: reproducibility and release-readiness preparation
+
+- Corrected current setup, architecture, methodology, model card, experiment
+  log, reproducibility, testing, implementation-plan, and status
+  documentation. Historical milestone observations remain identified as
+  historical where dependency or workflow state changed.
+- Audited project dependencies and removed the unused `scikit-learn` research
+  extra. Updated CPU CI installation to explicitly provide the matching
+  CPython 3.13 CPU versions of NumPy, Pillow, PyTorch, and Torchvision before
+  installing the development extra.
+- Experiment environment snapshots now record Pillow in addition to Python,
+  PyTorch, Torchvision, NumPy, project version, hardware, and Git revision.
+  Git worktree cleanliness is recorded separately and unavailable states are
+  explicit. Training-time comparisons require matching Pillow versions.
+- Verified all local Markdown links in 17 README/documentation files, parsed
+  `pyproject.toml` and the CI workflow YAML, confirmed referenced command-line
+  scripts exist, and ran `git diff --check`. `pip check` reported no broken
+  requirements. The project and core runtime libraries imported successfully.
+- Full synthetic test suite: **201 passed** in 74.05 seconds; branch coverage
+  was **85%** (5,606 statements and 1,754 branches measured). Ruff lint passed,
+  `ruff format --check .` reported 99 files already formatted, mypy passed for
+  all 54 source files, and both configured pre-commit hooks passed.
+- Repository output audit found no tracked dataset, `data/`, `results/`,
+  checkpoint, model, or `.env` artifacts. The pre-existing tracked
+  `.vscode/settings.json` contains only the Python environment-manager setting
+  and was not changed. No repository LICENSE/COPYING/NOTICE file or package
+  license declaration was found; do not infer a grant. Dataset licensing and
+  redistribution rights remain unverified.
+- This environment was Windows x64 / CPython 3.13.14 with CPU-only PyTorch.
+  Python 3.11/3.12 and the configured Ubuntu GitHub Actions workflow were not
+  exercised. All tests used synthetic fixtures and temporary directories.
+  No research training, real dataset access, final-test access/evaluation,
+  ROI freeze, or research-result generation occurred. No commit was created.

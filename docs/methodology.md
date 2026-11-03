@@ -43,8 +43,10 @@ patient overlap is unknown, and the prescribed image-level fallback is in
 effect. Seed 42 is frozen as an implementation choice for this benchmark;
 the protocol did not specify a seed value.
 
-Do not train until dataset audit and split verification are complete and the
-seed has been approved.
+The dataset audit and split verification are complete. No research training
+has been performed; seed 42 remains an implementation choice rather than a
+protocol-specified value. Any future research execution requires human review
+of the outstanding protocol, dataset, and authorization limitations.
 
 ## Preprocessing and augmentation
 

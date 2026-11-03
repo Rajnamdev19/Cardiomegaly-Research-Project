@@ -21,6 +21,7 @@ the audit and split checks are complete.
 
 ## Current completion
 
-Milestones 0–10A are implemented. Milestone 11 visualization and reporting
-is implemented and awaits review. Milestone 12 has not started. No model was
-trained and no final test evaluation was run during Milestone 11.
+Milestones 0–12 implementation work is complete and awaits human
+release-readiness review. This does not authorize distribution, research
+training, ROI approval, or final-test evaluation. No research model has been
+trained and no final-test evaluation has been run.

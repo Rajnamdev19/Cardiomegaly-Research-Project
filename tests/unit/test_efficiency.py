@@ -405,6 +405,7 @@ class TrainingTimeTests(unittest.TestCase):
                 "torch": "2.x",
                 "torchvision": "0.x",
                 "numpy": "2.x",
+                "pillow": "13.x",
                 "project": "test",
                 "cuda_version": None,
                 "cuda_devices": [],
@@ -452,6 +453,7 @@ class TrainingTimeTests(unittest.TestCase):
                 "torch": "2.x",
                 "torchvision": "0.x",
                 "numpy": "2.x",
+                "pillow": "13.x",
                 "project": "test",
                 "cuda_version": None,
                 "cuda_devices": [],
@@ -469,7 +471,7 @@ class TrainingTimeTests(unittest.TestCase):
             ):
                 environment = dict(baseline)
                 if index == 0:
-                    environment["processor"] = "different-cpu"
+                    environment["pillow"] = "12.x"
                 if index == 1:
                     environment.pop("ram_total_bytes")
                 directories.append(

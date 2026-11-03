@@ -16,8 +16,19 @@ The project uses a `src/` layout and central TOML configuration under
   provenance-preserving prediction export, comparison tables, SVG figures, and
   authorization-gated final test evaluation.
 - `explainability/`: architecture-specific Grad-CAM, provisional/frozen
-  cardiac ROI, development-only ROI review artifacts, CAR, and validation
-  prediction error-group summaries.
+  cardiac ROI, development-only ROI review artifacts, CAR, validation
+  prediction error-group summaries, and validation-only publication figures.
+- `efficiency/`: structural parameter/MAC profiling, measured benchmark
+  summaries, and trade-off/Pareto figures from existing measurements.
+- `statistics/`: authorized paired prediction analysis, bootstrap intervals,
+  DeLong/McNemar comparisons, ROI-gated CAR comparisons, and statistical
+  figures.
+- `research_report.py`: orchestration of existing diagnostic, efficiency,
+  explainability, and statistical outputs into a report with source
+  provenance; it performs no model inference.
+- `scripts/`: command-line entry points for dataset audit/splits, efficiency,
+  explainability/ROI workflows, statistics, authorization, and publication
+  reporting. Training is exposed through the Python API rather than a CLI.
 
 The immutable manifest-backed dataset pipeline feeds three-channel 128 × 128
 image tensors into a selected CNN. Validation and test transforms are
@@ -152,9 +163,11 @@ Experiment-level training-time summaries use only complete recorded epoch
 durations, checked against effective phase epoch counts. They sum and average
 Phase 1 and Phase 2 independently and do not estimate missing times. Runs are
 qualified for comparison only when hardware and software metadata match;
-mismatches or incomplete metadata remain flagged. Architecture counts and
-latency are emitted once per architecture; checkpoint sizes and training
-durations remain per experiment. The runner writes separate CSVs, JSON
+mismatches or incomplete metadata remain flagged. Runtime metadata includes
+Pillow as well as the framework and numerical-library versions because image
+decoding is part of the training input path. Architecture counts and latency
+are emitted once per architecture; checkpoint sizes and training durations
+remain per experiment. The runner writes separate CSVs, JSON
 summaries/reports, and 300-DPI PNG figures. No external profiling or plotting
 dependency is required.
 
@@ -229,3 +242,6 @@ model training and validation-only checkpoint selection -> authorized
 held-out test evaluation -> efficiency and explainability artifacts ->
 statistical analysis and reports. Evaluation utilities are implemented, but
 actual research training and real test evaluation have not been started.
+Implementing this workflow does not imply that dataset licensing, patient
+independence, clinical validity, or permission to publish results has been
+established.
