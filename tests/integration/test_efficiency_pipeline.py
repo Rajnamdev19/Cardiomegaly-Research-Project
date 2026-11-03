@@ -18,7 +18,9 @@ from cardiomegaly.efficiency.profiling import (
 )
 from cardiomegaly.efficiency.reporting import write_efficiency_outputs
 from cardiomegaly.efficiency.training_time import aggregate_training_times
+from cardiomegaly.evaluation.comparison import ComparisonRow
 from cardiomegaly.models.base import TransferLearningModel
+from cardiomegaly.research_report import generate_research_report
 
 
 class _Network(nn.Module):
@@ -156,6 +158,14 @@ class EfficiencyPipelineIntegrationTests(unittest.TestCase):
                 training_times=list(times.experiments),
                 metadata=metadata,
                 results_root=root / "results",
+                diagnostic_rows=[
+                    ComparisonRow(
+                        architecture="resnet18",
+                        augmentation="no_flip",
+                        f1=0.8,
+                        roc_auc=0.9,
+                    )
+                ],
             )
 
             summary = json.loads(
@@ -163,11 +173,24 @@ class EfficiencyPipelineIntegrationTests(unittest.TestCase):
             )
             self.assertTrue(outputs["parameters_figure"].is_file())
             self.assertTrue(outputs["latency_figure"].is_file())
+            self.assertTrue(outputs["roc_auc_parameters_figure"].is_file())
+            self.assertTrue(outputs["f1_p95_latency_figure"].is_file())
+            self.assertTrue(outputs["parameters_latency_figure"].is_file())
+            self.assertTrue(outputs["pareto_frontier_figure"].is_file())
+            publication = generate_research_report(
+                output_directory=root / "publication",
+                config_path=Path("configs/experiment.toml"),
+                efficiency_summary_path=outputs["efficiency_summary"],
+            )
             self.assertEqual(len(summary["training_time"]), 6)
             self.assertEqual(times.hardware_comparison_status, "matched")
             self.assertEqual(size.checkpoint_file_bytes, checkpoint.stat().st_size)
             self.assertEqual(latency.repetitions, 100)
             self.assertEqual(parameters.total_parameters, 11)
+            self.assertTrue(publication["efficiency_roc_auc_vs_parameters"].is_file())
+            publication_report = publication["report"].read_text(encoding="utf-8")
+            self.assertIn("Parameters (structural)", publication_report)
+            self.assertIn("NOT_RUN", publication_report)
 
 
 if __name__ == "__main__":

@@ -16,11 +16,11 @@ the audit and split checks are complete.
 | 8. Efficiency profiling | Measure parameters, model size, MACs/FLOPs, latency, and training time with documented hardware and conventions. |
 | 9. Grad-CAM and CAR | Implement architecture-specific Grad-CAM, validate/freeze the ROI on development data, and calculate CAR without test-set tuning. |
 | 10. Error analysis and statistics | Generate TP/TN/FP/FN analysis and the specified paired tests with multiple-comparison correction. |
-| 11. Visualization and reporting | Generate final comparison, efficiency, Pareto, explainability, and reproducibility outputs without a composite score. |
+| 11. Visualization and reporting | Generate diagnostic, efficiency, Pareto, explainability, statistical, and reproducibility outputs without a composite score; report unavailable analyses explicitly and gate CAR on a frozen, hash-verified ROI. |
 | 12. Reproducibility and release | Verify documentation, licensing, artifact handling, tests, and traceability; prepare release without claiming clinical readiness. |
 
 ## Current completion
 
-Milestones 0–4 are complete. Review the split-integrity report, preprocessing
-behavior, label-mapping provenance, and documented limitations before
-beginning Milestone 5.
+Milestones 0–10A are implemented. Milestone 11 visualization and reporting
+is implemented and awaits review. Milestone 12 has not started. No model was
+trained and no final test evaluation was run during Milestone 11.

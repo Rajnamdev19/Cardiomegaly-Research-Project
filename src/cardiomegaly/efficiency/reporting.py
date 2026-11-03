@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import csv
 import json
-from dataclasses import asdict, fields
+import math
+from collections.abc import Sequence
+from dataclasses import asdict, dataclass, fields
 from pathlib import Path
 from typing import Any
 
@@ -17,9 +19,109 @@ from cardiomegaly.efficiency.profiling import (
     ParameterProfile,
 )
 from cardiomegaly.efficiency.training_time import ExperimentTrainingTime
+from cardiomegaly.evaluation.comparison import ComparisonRow
 
 _FIGURE_SIZE = (1800, 1200)
 _FIGURE_DPI = (300, 300)
+TradeoffPoint = tuple[str, float | None, float | None]
+
+
+@dataclass(frozen=True)
+class EfficiencyTradeoffPoints:
+    """Matched source observations selected for the efficiency scatter plots."""
+
+    roc_auc_parameters: tuple[TradeoffPoint, ...]
+    f1_p95_latency: tuple[TradeoffPoint, ...]
+    model_size_latency: tuple[TradeoffPoint, ...]
+    parameters_latency: tuple[TradeoffPoint, ...]
+
+
+def select_efficiency_tradeoff_points(
+    *,
+    architecture_profiles: Sequence[tuple[ParameterProfile, ComplexityProfile]],
+    model_sizes: Sequence[ModelSizeProfile],
+    cpu_latencies: Sequence[InferenceLatency],
+    diagnostic_rows: Sequence[ComparisonRow],
+) -> EfficiencyTradeoffPoints:
+    """Select plot observations using architecture and experiment identity."""
+    parameters = {
+        profile.architecture: profile.total_parameters
+        for profile, _ in architecture_profiles
+    }
+    cpu_by_experiment = {
+        (latency.architecture, latency.experiment_id): latency
+        for latency in cpu_latencies
+        if latency.experiment_id is not None
+    }
+    cpu_by_architecture = {
+        latency.architecture: latency
+        for latency in cpu_latencies
+        if latency.experiment_id is None
+    }
+    size_by_condition = {
+        (size.architecture, size.horizontal_flip_enabled): size
+        for size in model_sizes
+        if size.horizontal_flip_enabled is not None
+    }
+
+    roc_auc_points = tuple(
+        (
+            f"{row.architecture}/{row.augmentation}",
+            float(parameters[row.architecture]),
+            row.roc_auc,
+        )
+        for row in diagnostic_rows
+        if row.roc_auc is not None and row.architecture in parameters
+    )
+    f1_points: list[TradeoffPoint] = []
+    for row in diagnostic_rows:
+        size = size_by_condition.get(
+            (row.architecture, row.augmentation == "horizontal_flip")
+        )
+        latency = (
+            cpu_by_experiment.get((row.architecture, size.experiment_id))
+            if size is not None and size.experiment_id is not None
+            else cpu_by_architecture.get(row.architecture)
+        )
+        if row.f1 is not None and latency is not None:
+            f1_points.append(
+                (
+                    f"{row.architecture}/{row.augmentation}",
+                    latency.p95_milliseconds,
+                    row.f1,
+                )
+            )
+
+    size_points: list[TradeoffPoint] = []
+    for size in model_sizes:
+        latency = (
+            cpu_by_experiment.get((size.architecture, size.experiment_id))
+            if size.experiment_id is not None
+            else cpu_by_architecture.get(size.architecture)
+        )
+        if latency is not None:
+            size_points.append(
+                (
+                    str(size.experiment_id or size.architecture),
+                    float(size.serialized_weights_bytes),
+                    latency.p95_milliseconds,
+                )
+            )
+    parameter_latency_points = tuple(
+        (
+            latency.architecture,
+            float(parameters[latency.architecture]),
+            latency.p95_milliseconds,
+        )
+        for latency in cpu_latencies
+        if latency.architecture in parameters
+    )
+    return EfficiencyTradeoffPoints(
+        roc_auc_parameters=roc_auc_points,
+        f1_p95_latency=tuple(f1_points),
+        model_size_latency=tuple(size_points),
+        parameters_latency=parameter_latency_points,
+    )
 
 
 def write_efficiency_outputs(
@@ -31,6 +133,7 @@ def write_efficiency_outputs(
     training_times: list[ExperimentTrainingTime],
     metadata: dict[str, Any],
     results_root: Path = Path("results"),
+    diagnostic_rows: list[ComparisonRow] | None = None,
 ) -> dict[str, Path]:
     """Write all Milestone 8 output paths, preserving absent values as null."""
     root = Path(results_root)
@@ -76,6 +179,11 @@ def write_efficiency_outputs(
         "latency_figure": figure_dir / "latency_comparison.png",
         "model_size_figure": figure_dir / "model_size_comparison.png",
         "training_time_figure": figure_dir / "training_time_comparison.png",
+        "roc_auc_parameters_figure": figure_dir / "roc_auc_vs_parameters.png",
+        "f1_p95_latency_figure": figure_dir / "f1_vs_p95_latency.png",
+        "model_size_latency_figure": figure_dir / "model_size_vs_latency.png",
+        "parameters_latency_figure": figure_dir / "parameters_vs_latency.png",
+        "pareto_frontier_figure": figure_dir / "roc_auc_parameter_pareto.png",
     }
 
     _write_csv(
@@ -206,20 +314,90 @@ def write_efficiency_outputs(
         "Recorded training duration",
         [_training_label(row) for row in training_rows],
         [
-            (
-                "Phase 1",
-                [row["phase1_total_seconds"] for row in training_rows],
-            ),
-            (
-                "Phase 2",
-                [row["phase2_total_seconds"] for row in training_rows],
-            ),
-            (
-                "Overall",
-                [row["overall_total_seconds"] for row in training_rows],
-            ),
+            ("Phase 1", [row["phase1_total_seconds"] for row in training_rows]),
+            ("Phase 2", [row["phase2_total_seconds"] for row in training_rows]),
+            ("Overall", [row["overall_total_seconds"] for row in training_rows]),
         ],
         "Seconds",
+    )
+    tradeoff_paths = write_efficiency_tradeoff_figures(
+        architecture_profiles=architecture_profiles,
+        model_sizes=model_sizes,
+        cpu_latencies=cpu_latencies,
+        training_times=training_times,
+        diagnostic_rows=diagnostic_rows or [],
+        output_directory=figure_dir,
+    )
+    paths.update(tradeoff_paths)
+    return paths
+
+
+def write_efficiency_tradeoff_figures(
+    *,
+    architecture_profiles: list[tuple[ParameterProfile, ComplexityProfile]],
+    model_sizes: list[ModelSizeProfile],
+    cpu_latencies: list[InferenceLatency],
+    training_times: list[ExperimentTrainingTime],
+    diagnostic_rows: list[ComparisonRow],
+    output_directory: Path,
+) -> dict[str, Path]:
+    """Plot separate efficiency/diagnostic trade-offs without composite scores."""
+    directory = Path(output_directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    paths = {
+        "roc_auc_parameters_figure": directory / "roc_auc_vs_parameters.png",
+        "f1_p95_latency_figure": directory / "f1_vs_p95_latency.png",
+        "model_size_latency_figure": directory / "model_size_vs_latency.png",
+        "parameters_latency_figure": directory / "parameters_vs_latency.png",
+        "pareto_frontier_figure": directory / "roc_auc_parameter_pareto.png",
+    }
+
+    tradeoff_points = select_efficiency_tradeoff_points(
+        architecture_profiles=architecture_profiles,
+        model_sizes=model_sizes,
+        cpu_latencies=cpu_latencies,
+        diagnostic_rows=diagnostic_rows,
+    )
+
+    _draw_scatter_chart(
+        paths["roc_auc_parameters_figure"],
+        "ROC-AUC versus parameter count",
+        tradeoff_points.roc_auc_parameters,
+        x_label="Parameters (structural model count)",
+        y_label="ROC-AUC (0-1)",
+        maximize_y=True,
+        minimize_x=True,
+    )
+    _draw_scatter_chart(
+        paths["f1_p95_latency_figure"],
+        "F1 versus P95 CPU inference latency",
+        tradeoff_points.f1_p95_latency,
+        x_label="P95 latency (milliseconds, measured)",
+        y_label="F1 (0-1)",
+    )
+    _draw_scatter_chart(
+        paths["model_size_latency_figure"],
+        "Serialized model size versus P95 CPU inference latency",
+        tradeoff_points.model_size_latency,
+        x_label="Serialized weights (bytes, measured)",
+        y_label="P95 latency (milliseconds, measured)",
+    )
+    _draw_scatter_chart(
+        paths["parameters_latency_figure"],
+        "Parameter count versus P95 CPU inference latency",
+        tradeoff_points.parameters_latency,
+        x_label="Parameters (structural model count)",
+        y_label="P95 latency (milliseconds, measured)",
+    )
+    _draw_scatter_chart(
+        paths["pareto_frontier_figure"],
+        "ROC-AUC / parameter-count Pareto frontier",
+        tradeoff_points.roc_auc_parameters,
+        x_label="Parameters (structural model count)",
+        y_label="ROC-AUC (0-1)",
+        maximize_y=True,
+        minimize_x=True,
+        pareto=True,
     )
     return paths
 
@@ -513,6 +691,141 @@ def _draw_chart(
         )
         draw.text((x + 34, legend_y - 2), name, fill="#263238", font=small_font)
     image.save(path, format="PNG", dpi=_FIGURE_DPI)
+
+
+def _pareto_frontier(
+    points: Sequence[tuple[str, float, float]],
+    *,
+    maximize_y: bool,
+    minimize_x: bool,
+) -> tuple[tuple[str, float, float], ...]:
+    """Return observations not weakly dominated on both plotted objectives."""
+    frontier = []
+    for index, point in enumerate(points):
+        _, x, y = point
+        dominated = any(
+            (other_x <= x if minimize_x else other_x >= x)
+            and (other_y >= y if maximize_y else other_y <= y)
+            and (other_x != x or other_y != y)
+            for other_index, (_, other_x, other_y) in enumerate(points)
+            if other_index != index
+        )
+        if not dominated:
+            frontier.append(point)
+    return tuple(frontier)
+
+
+def _draw_scatter_chart(
+    path: Path,
+    title: str,
+    points: Sequence[tuple[str, float | None, float | None]],
+    *,
+    x_label: str,
+    y_label: str,
+    maximize_y: bool = False,
+    minimize_x: bool = False,
+    pareto: bool = False,
+) -> None:
+    if path.exists():
+        raise FileExistsError(f"Refusing to overwrite efficiency figure: {path}")
+    image = Image.new("RGB", _FIGURE_SIZE, "white")
+    draw = ImageDraw.Draw(image)
+    title_font = _chart_font(28)
+    label_font = _chart_font(18)
+    draw.text((90, 45), title, fill="#172B4D", font=title_font)
+    left, top, right, bottom = 220, 160, 1640, 900
+    valid_points: list[tuple[str, float, float]] = []
+    for label, x_value, y_value in points:
+        if x_value is None or y_value is None:
+            continue
+        x, y = float(x_value), float(y_value)
+        if not math.isfinite(x) or not math.isfinite(y) or x < 0 or y < 0:
+            raise ValueError("Scatter plot values must be finite and non-negative")
+        valid_points.append((label, x, y))
+
+    draw.line((left, top, left, bottom), fill="#263238", width=3)
+    draw.line((left, bottom, right, bottom), fill="#263238", width=3)
+    draw.text((left, 105), y_label, fill="#263238", font=label_font)
+    draw.text((left, 950), x_label, fill="#263238", font=label_font)
+    if not valid_points:
+        draw.text(
+            (left + 30, top + 60),
+            "No measurements available",
+            fill="#6B7280",
+            font=title_font,
+        )
+        _save_png_no_overwrite(image, path)
+        return
+
+    x_values = [point[1] for point in valid_points]
+    y_values = [point[2] for point in valid_points]
+    x_min, x_max = min(x_values), max(x_values)
+    y_min, y_max = min(y_values), max(y_values)
+    x_span = x_max - x_min or max(abs(x_max) * 0.1, 1.0)
+    y_span = y_max - y_min or max(abs(y_max) * 0.1, 1.0)
+    x_min -= x_span * 0.05
+    x_max += x_span * 0.05
+    y_min -= y_span * 0.05
+    y_max += y_span * 0.05
+
+    def position(x: float, y: float) -> tuple[float, float]:
+        px = left + (x - x_min) / (x_max - x_min) * (right - left)
+        py = bottom - (y - y_min) / (y_max - y_min) * (bottom - top)
+        return px, py
+
+    for tick in range(6):
+        fraction = tick / 5
+        px = left + fraction * (right - left)
+        py = bottom - fraction * (bottom - top)
+        draw.line((px, top, px, bottom), fill="#E5E7EB", width=1)
+        draw.line((left, py, right, py), fill="#E5E7EB", width=1)
+        draw.text(
+            (px - 30, bottom + 12),
+            f"{x_min + fraction * (x_max - x_min):.3g}",
+            fill="#4B5563",
+            font=label_font,
+        )
+        draw.text(
+            (left - 75, py - 10),
+            f"{y_min + fraction * (y_max - y_min):.3g}",
+            fill="#4B5563",
+            font=label_font,
+        )
+
+    frontier: list[tuple[float, float]] = []
+    if pareto:
+        frontier = [
+            (x, y)
+            for _, x, y in _pareto_frontier(
+                valid_points,
+                maximize_y=maximize_y,
+                minimize_x=minimize_x,
+            )
+        ]
+        ordered = [position(x, y) for x, y in sorted(frontier)]
+        if len(ordered) > 1:
+            draw.line(ordered, fill="#111827", width=4)
+
+    colors = ("#2563EB", "#E76F51", "#2A9D8F", "#8B5CF6", "#D97706", "#0891B2")
+    for index, (label, x, y) in enumerate(valid_points):
+        px, py = position(x, y)
+        radius = 8
+        color = colors[index % len(colors)]
+        draw.ellipse((px - radius, py - radius, px + radius, py + radius), fill=color)
+        draw.text((px + 10, py - 12), label[:32], fill="#263238", font=label_font)
+    if pareto:
+        draw.text(
+            (left, 1010),
+            "Frontier: non-dominated observations (higher ROC-AUC, fewer parameters).",
+            fill="#263238",
+            font=label_font,
+        )
+    _save_png_no_overwrite(image, path)
+
+
+def _save_png_no_overwrite(image: Image.Image, path: Path) -> None:
+    with path.open("xb") as stream:
+        image.save(stream, format="PNG", dpi=_FIGURE_DPI)
 
 
 def _chart_font(size: int) -> Any:

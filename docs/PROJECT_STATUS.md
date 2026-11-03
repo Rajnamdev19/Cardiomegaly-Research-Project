@@ -2,8 +2,8 @@
 
 ## Current milestone
 
-Milestone 8: computational efficiency profiling framework implemented;
-review pending.
+Milestone 11: publication visualization and automated research reporting
+implemented; review pending.
 
 ## Reconnaissance findings
 
@@ -609,5 +609,33 @@ review pending.
   predictions were accessed, no research statistics or CAR values were
   generated, and no training, weight downloads, or ROI freeze occurred.
 
-Milestone 10A maintenance is complete. Stop and wait for review; do not begin
-Milestone 11.
+Milestone 10A maintenance is complete. Milestone 11 visualization and report
+automation is described below.
+
+## Milestone 11: publication visualization and automated report
+
+- Extended efficiency reports with ROC-AUC versus parameter count, F1 versus
+  measured CPU P95 latency, serialized model size versus measured latency,
+  parameter count versus latency, and an explicitly non-dominated
+  ROC-AUC/parameter Pareto frontier. Existing training-time comparison remains
+  in seconds. Structural parameter counts and measured quantities are labeled
+  separately; no composite score is calculated.
+- Added statistical figures for bootstrap intervals, paired AUC differences,
+  DeLong and McNemar corrected p-values, and CAR group comparisons. Missing
+  analyses are visibly marked `NOT_RUN`; CAR remains `BLOCKED` unless a
+  persisted ROI is frozen and hash-matched and the records align to the
+  authorized prediction artifacts.
+- Added validation-only TP/TN/FP/FN Grad-CAM comparison sheets across ResNet18,
+  EfficientNet-B0, and MobileNetV2. Each architecture uses its own
+  deterministic group example where available; matching image IDs are shared
+  when possible, and missing architecture/group examples are labeled.
+  Each panel preserves the original image, heatmap, and overlay from existing
+  Grad-CAM metadata.
+- Added `scripts/generate_research_report.py`, organized output under
+  `results/publication/milestone11/`, source-artifact SHA-256 provenance, and
+  an automated `reports/final_research_report.md`. Existing output directories
+  are not overwritten. Test prediction inputs require the existing
+  experiment-lock and explicit final-test-authorization verification.
+- No research training, model inference, final-test evaluation, real results,
+  or ROI freeze was performed for this milestone. CAR remains an exploratory
+  attention proxy; Grad-CAM and CAR do not establish clinical validity.

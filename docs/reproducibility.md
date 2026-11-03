@@ -294,3 +294,70 @@ remains provisional, so do not provide CAR inputs or run CAR inference. No
 real test prediction CSVs exist yet; this statistical workflow has not been
 run on research values. Patient overlap remains unknown, and image-level
 intervals/tests do not correct for patient clustering.
+
+## Publication figures and automated research report
+
+The report assembler consumes existing outputs; it does not train a model or
+run model inference. With no analysis inputs it writes a report with
+diagnostics/statistics marked `NOT_RUN`, explainability marked `NOT_RUN`, and
+CAR marked `BLOCKED` while the configured ROI is provisional:
+
+```powershell
+python scripts\generate_research_report.py `
+  --output-dir results\publication\milestone11
+```
+
+The output is organized under `figures\diagnostic`,
+`figures\efficiency`, `figures\explainability`, `figures\statistical`,
+`tables`, and `reports`. It includes source paths and SHA-256 digests in
+`provenance.json` and the consolidated
+`reports\final_research_report.md`. Files are created without overwriting;
+use a new empty output directory for each report build.
+
+Efficiency figures are copied from the supplied efficiency report's
+established `results\figures\efficiency` sibling. Parameter counts are
+structural model estimates; latency, serialized size, and training duration
+are measured values only when present. The plots do not define a composite
+efficiency score.
+
+Cross-architecture Grad-CAM comparison figures use the existing metadata
+artifacts and require all three architecture metadata sources. Each
+architecture selects its own deterministic validation example for each
+available TP/TN/FP/FN group; matching image IDs are shared where the group
+matches across models, and missing architecture/group examples are labeled.
+The figures preserve the original, heatmap, and overlay. No Grad-CAM or CAR
+output establishes clinical validity.
+
+For diagnostic and inferential figures, pass all six existing prediction
+exports and matching metadata along with the completed experiment lock and
+explicit final-test authorization. The reporting script invokes the existing
+statistical analysis verifier and refuses incomplete or unauthorized input:
+
+```powershell
+python scripts\generate_research_report.py `
+  --prediction resnet18:no_flip=PATH `
+  --metadata resnet18:no_flip=PATH `
+  --prediction resnet18:horizontal_flip=PATH `
+  --metadata resnet18:horizontal_flip=PATH `
+  --prediction efficientnet_b0:no_flip=PATH `
+  --metadata efficientnet_b0:no_flip=PATH `
+  --prediction efficientnet_b0:horizontal_flip=PATH `
+  --metadata efficientnet_b0:horizontal_flip=PATH `
+  --prediction mobilenet_v2:no_flip=PATH `
+  --metadata mobilenet_v2:no_flip=PATH `
+  --prediction mobilenet_v2:horizontal_flip=PATH `
+  --metadata mobilenet_v2:horizontal_flip=PATH `
+  --experiment-lock PATH `
+  --final-test-authorization PATH `
+  --efficiency-summary results\reports\efficiency_report.json `
+  --output-dir results\publication\authorized-report
+```
+
+Do not run this prediction-input form until all six experiments are complete,
+artifacts are locked, and final-test authorization has explicitly been granted.
+For CAR, additionally provide one `--car-csv ARCH=PATH` per architecture and
+`--roi-config PATH` for the persisted approved/frozen ROI. The report loader
+verifies the ROI file hash and each CAR row's image IDs, labels, experiment,
+checkpoint, and ROI hash against the authorized no-flip predictions.
+Provisional ROI yields `BLOCKED`; missing authorized CAR values are `NOT_RUN`.
+Neither state is silently converted into a plot of values.

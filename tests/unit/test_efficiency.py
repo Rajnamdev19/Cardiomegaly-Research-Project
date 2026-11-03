@@ -14,6 +14,10 @@ from torch import nn
 
 from cardiomegaly.efficiency.profiling import (
     DEFAULT_INPUT_SHAPE,
+    ComplexityProfile,
+    InferenceLatency,
+    ModelSizeProfile,
+    ParameterProfile,
     benchmark_inference_latency,
     collect_benchmark_metadata,
     measure_model_size,
@@ -21,8 +25,13 @@ from cardiomegaly.efficiency.profiling import (
     profile_parameters,
     timed_forward_milliseconds,
 )
-from cardiomegaly.efficiency.reporting import write_efficiency_outputs
+from cardiomegaly.efficiency.reporting import (
+    _pareto_frontier,
+    select_efficiency_tradeoff_points,
+    write_efficiency_outputs,
+)
 from cardiomegaly.efficiency.training_time import aggregate_training_times
+from cardiomegaly.evaluation.comparison import ComparisonRow
 from cardiomegaly.models.base import TransferLearningModel
 
 
@@ -529,6 +538,133 @@ class BenchmarkMetadataTests(unittest.TestCase):
 
 
 class EfficiencyOutputTests(unittest.TestCase):
+    def test_tradeoff_selection_matches_diagnostic_architecture_and_experiment(
+        self,
+    ) -> None:
+        parameters = ParameterProfile("resnet18", 100, 100, 0, 100, 100)
+        complexity = ComplexityProfile(
+            architecture="resnet18",
+            input_shape=(1, 3, 8, 8),
+            macs=100,
+            flops=200,
+            partial_macs=100,
+            is_complete=True,
+            unsupported_operators=(),
+            excluded_operators=(),
+            tool_name="synthetic",
+            tool_version="1",
+            counting_convention="synthetic",
+        )
+        matching_size = ModelSizeProfile(
+            architecture="resnet18",
+            experiment_id="resnet-no-flip",
+            horizontal_flip_enabled=False,
+            raw_tensor_storage_bytes=120,
+            serialized_weights_bytes=100,
+            serialization_format="synthetic",
+            checkpoint_path=None,
+            checkpoint_file_bytes=None,
+            checkpoint_sha256=None,
+        )
+        mismatched_size = ModelSizeProfile(
+            architecture="efficientnet_b0",
+            experiment_id="efficient-run",
+            horizontal_flip_enabled=False,
+            raw_tensor_storage_bytes=120,
+            serialized_weights_bytes=200,
+            serialization_format="synthetic",
+            checkpoint_path=None,
+            checkpoint_file_bytes=None,
+            checkpoint_sha256=None,
+        )
+
+        def latency(
+            architecture: str,
+            experiment_id: str,
+            p95: float,
+        ) -> InferenceLatency:
+            return InferenceLatency(
+                architecture=architecture,
+                device="cpu",
+                input_shape=(1, 3, 8, 8),
+                dtype="float32",
+                warmup_iterations=1,
+                repetitions=10,
+                mean_milliseconds=p95 / 2,
+                standard_deviation_milliseconds=0.1,
+                p95_milliseconds=p95,
+                p95_interpolation="linear",
+                cpu_thread_count=1,
+                benchmark_timestamp_utc="synthetic",
+                experiment_id=experiment_id,
+            )
+
+        points = select_efficiency_tradeoff_points(
+            architecture_profiles=[(parameters, complexity)],
+            model_sizes=[matching_size, mismatched_size],
+            cpu_latencies=[
+                latency("resnet18", "resnet-no-flip", 12.0),
+                latency("resnet18", "another-resnet-run", 90.0),
+                latency("efficientnet_b0", "efficient-run", 45.0),
+                latency("resnet18", "efficient-run", 99.0),
+            ],
+            diagnostic_rows=[
+                ComparisonRow(
+                    architecture="resnet18",
+                    augmentation="no_flip",
+                    f1=0.82,
+                    roc_auc=0.91,
+                ),
+                ComparisonRow(
+                    architecture="synthetic",
+                    augmentation="no_flip",
+                    f1=0.99,
+                    roc_auc=0.99,
+                ),
+            ],
+        )
+
+        self.assertEqual(
+            points.roc_auc_parameters,
+            (("resnet18/no_flip", 100.0, 0.91),),
+        )
+        self.assertEqual(
+            points.f1_p95_latency,
+            (("resnet18/no_flip", 12.0, 0.82),),
+        )
+        self.assertEqual(
+            points.model_size_latency,
+            (("resnet-no-flip", 100.0, 12.0), ("efficient-run", 200.0, 45.0)),
+        )
+
+    def test_tradeoff_selection_empty_inputs_have_no_fabricated_points(self) -> None:
+        points = select_efficiency_tradeoff_points(
+            architecture_profiles=[],
+            model_sizes=[],
+            cpu_latencies=[],
+            diagnostic_rows=[],
+        )
+        self.assertEqual(points.roc_auc_parameters, ())
+        self.assertEqual(points.f1_p95_latency, ())
+        self.assertEqual(points.model_size_latency, ())
+        self.assertEqual(points.parameters_latency, ())
+
+    def test_pareto_frontier_excludes_dominated_points_only(self) -> None:
+        frontier = _pareto_frontier(
+            (
+                ("efficient-low", 1.0, 0.70),
+                ("accurate-high", 2.0, 0.80),
+                ("dominated-low", 3.0, 0.60),
+                ("dominated-mid", 2.0, 0.70),
+            ),
+            maximize_y=True,
+            minimize_x=True,
+        )
+        self.assertEqual(
+            frontier,
+            (("efficient-low", 1.0, 0.70), ("accurate-high", 2.0, 0.80)),
+        )
+
     def test_markdown_preserves_incomplete_counts_and_scope_limitations(
         self,
     ) -> None:
@@ -611,6 +747,11 @@ class EfficiencyOutputTests(unittest.TestCase):
                         "latency_comparison.png",
                         "model_size_comparison.png",
                         "training_time_comparison.png",
+                        "roc_auc_vs_parameters.png",
+                        "f1_vs_p95_latency.png",
+                        "model_size_vs_latency.png",
+                        "parameters_vs_latency.png",
+                        "roc_auc_parameter_pareto.png",
                     )
                 ),
             )

@@ -10,10 +10,9 @@ them into a composite score.
 
 ## Current status
 
-Milestones 0–4 are complete: workspace reconnaissance, engineering
-foundation, dataset audit, split-integrity verification, and preprocessing /
-augmentation. Patient-level overlap remains unknown and the split unit is
-image; no models have been trained. See
+Milestones 0–11 are implemented; review is pending. Patient-level overlap
+remains unknown and the split unit is image; no models have been trained.
+See
 [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md).
 
 ## Dataset
@@ -80,6 +79,27 @@ This uses exact NIH filename matching only and writes a CSV manifest under
 preserves the original test set if mapping is incomplete and does not infer
 patient IDs from numeric filenames. Output paths can be overridden with the
 CLI options; existing artifacts are not overwritten.
+
+## Publication reporting
+
+Generate a report template and `NOT_RUN`/`BLOCKED` status figures without
+accessing model or test data:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\generate_research_report.py `
+  --output-dir results\publication\milestone11
+```
+
+The output includes diagnostic, efficiency, explainability, and statistical
+figure directories, tables, SHA-256 provenance, and
+`reports\final_research_report.md`. Existing output directories containing
+files are rejected. Optional prediction inputs are accepted only as all six
+existing architecture/augmentation exports and require the experiment lock and
+explicit final-test authorization. Grad-CAM inputs must be validation
+artifacts. CAR stays blocked while the configured ROI is provisional; enabling
+CAR requires a persisted, human-approved frozen ROI and exact alignment with
+authorized predictions. See [`docs/reproducibility.md`](docs/reproducibility.md)
+for complete usage and integrity constraints.
 
 ## Checks
 
