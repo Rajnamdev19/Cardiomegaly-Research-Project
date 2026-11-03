@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cardiomegaly-research"
+version = "0.1.0"
+description = "Reproducible research code for chest X-ray cardiomegaly classification"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+research = [
+    "numpy>=2.1",
+    "Pillow>=11",
+    "scikit-learn>=1.6",
+    "torch>=2.6",
+    "torchvision>=0.21",
+]
+dev = [
+    "mypy>=1.14",
+    "pre-commit>=4",
+    "pytest>=8.3",
+    "pytest-cov>=6",
+    "ruff>=0.9",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-config", "--strict-markers"]
+markers = [
+    "unit: fast tests of isolated project behavior",
+    "integration: tests spanning multiple project modules",
+    "e2e: lightweight end-to-end tests",
+    "slow: computationally expensive tests",
+    "gpu: tests requiring a supported GPU",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["cardiomegaly"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src"]
+mypy_path = "src"
+strict = true

@@ -1,0 +1,116 @@
+# Protocol configuration for the planned six-model-condition comparison.
+# Paths are relative to this file.
+
+[experiment]
+name = "cardiomegaly-cnn-comparison"
+# Frozen implementation choice; the research protocol did not specify a value.
+seed = 42
+
+[data]
+root = "../cardiomegaly_set"
+split_manifest = "../data/manifests/split_manifest.csv"
+dataset_manifest = "../results/data_audit/milestone2-final/image_manifest.csv"
+image_size = [128, 128]
+expected_image_count = 5552
+expected_partition_counts = { train = 4438, test = 1114 }
+
+[data.label_mapping]
+positive_directory = "true"
+positive_value = 1
+negative_directory = "false"
+negative_value = 0
+provenance = "User-reported external 2026 publication: matching class counts and true=cardiomegaly/false=normal. Citation not supplied; corroborating only, not independent proof of archive identity."
+
+[preprocessing]
+input_channels = 3
+normalization = "imagenet"
+mean = [0.485, 0.456, 0.406]
+std = [0.229, 0.224, 0.225]
+
+[models]
+architectures = ["resnet18", "efficientnet_b0", "mobilenet_v2"]
+initialization = "imagenet"
+output_logits = 1
+
+[augmentation]
+rotation_degrees = 10.0
+brightness_delta = 0.1
+contrast_delta = 0.1
+horizontal_flip_probability = 0.5
+horizontal_flip_conditions = [false, true]
+vertical_flip = false
+hue = false
+
+[training]
+batch_size = 32
+phase1_optimizer = "Adam"
+phase1_learning_rate = 0.001
+phase1_epochs = 3
+phase2_optimizer = "Adam"
+phase2_learning_rate = 0.0001
+phase2_epochs = 12
+phase2_unfreeze = "final_convolutional_block_and_classifier_head"
+scheduler = "ReduceLROnPlateau"
+monitor = "validation_loss"
+scheduler_phase = 2
+checkpoint_selection_metric = "validation_roc_auc"
+
+[training.scheduler_parameters]
+# Explicit implementation decisions; the original methodology leaves these
+# ReduceLROnPlateau parameters unspecified. Shared by all six conditions.
+decision_status = "APPROVED"
+mode = "min"
+factor = 0.5
+patience = 3
+threshold = 0.0001
+threshold_mode = "rel"
+cooldown = 0
+min_lr = 0.0000001
+eps = 0.00000001
+
+[evaluation]
+primary_threshold = 0.5
+bootstrap_resamples = 2000
+metrics = [
+    "accuracy",
+    "precision",
+    "recall",
+    "specificity",
+    "f1",
+    "roc_auc",
+    "pr_auc",
+]
+
+[efficiency]
+inference_batch_size = 1
+input_shape = [1, 3, 128, 128]
+data_type = "float32"
+warmup_iterations = 10
+measurement_repetitions = 100
+latency_standard_deviation = "sample"
+p95_percentile_interpolation = "linear"
+mac_flop_tool = "torch.fx"
+mac_flop_convention = "1 MAC = 2 FLOPs for Conv2d and Linear arithmetic only"
+
+[explainability]
+cardiac_roi_development_images = [30, 50]
+roi_review_sample_count = 40
+roi_review_seed = 42
+
+[explainability.roi]
+# Provisional starting geometry in normalized x/(width-1), y/(height-1)
+# coordinates. These values require human review and are not anatomically
+# validated or frozen.
+status = "PROVISIONAL"
+image_width = 128
+image_height = 128
+center_x = 0.5
+center_y = 0.58
+radius_x = 0.32
+radius_y = 0.36
+epsilon = 0.00000001
+
+[statistics]
+familywise_alpha = 0.05
+pairwise_classifier_comparisons = 3
+planned_car_contrasts = 6
