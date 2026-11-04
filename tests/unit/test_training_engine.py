@@ -2,10 +2,11 @@
 
 import tomllib
 import unittest
+from dataclasses import asdict
 from pathlib import Path
 from subprocess import CompletedProcess
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import torch
 from PIL import __version__ as pillow_version
@@ -27,7 +28,13 @@ from cardiomegaly.training.loss import BCEWithLogitsLossManager
 from cardiomegaly.training.optimizer import create_adam_optimizer
 from cardiomegaly.training.reproducibility import create_seeded_model, seed_everything
 from cardiomegaly.training.scheduler import create_plateau_scheduler
-from cardiomegaly.training.trainer import _is_better
+from cardiomegaly.training.trainer import (
+    Trainer,
+    _capture_random_states,
+    _is_better,
+    _restore_random_states,
+    _validate_checkpoint_device,
+)
 from cardiomegaly.training.validation import ValidationEngine
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -76,6 +83,234 @@ def _partitioned_loader(
     dataset = TensorDataset(inputs, labels)
     dataset.partition = partition  # type: ignore[attr-defined]
     return DataLoader(dataset, batch_size=len(dataset))
+
+
+class RandomStateRecoveryTests(unittest.TestCase):
+    def test_cpu_rng_capture_and_restore(self) -> None:
+        torch.manual_seed(19)
+        generator = torch.Generator().manual_seed(19)
+        expected_generator_state = generator.get_state().clone()
+        payload = _capture_random_states("cpu", generator)
+        self.assertEqual(payload["training_device"]["type"], "cpu")
+        self.assertIsNone(payload["cuda_rng_state"])
+        expected_next_values = torch.rand(3)
+        self.assertFalse(torch.equal(payload["torch_rng_state"], torch.get_rng_state()))
+        generator.manual_seed(20)
+
+        _restore_random_states(
+            {"checkpoint_schema_version": 2, **payload},
+            device="cpu",
+            training_loader_generator=generator,
+        )
+        self.assertTrue(torch.equal(torch.rand(3), expected_next_values))
+        self.assertTrue(torch.equal(generator.get_state(), expected_generator_state))
+
+    def test_cuda_capture_uses_only_selected_device_with_multiple_visible_gpus(
+        self,
+    ) -> None:
+        selected_state = torch.tensor([1, 2], dtype=torch.uint8)
+        with (
+            patch(
+                "cardiomegaly.training.trainer.torch.cuda.is_available",
+                return_value=True,
+            ),
+            patch(
+                "cardiomegaly.training.trainer.torch.cuda.get_device_name",
+                return_value="NVIDIA Tesla T4",
+            ),
+            patch(
+                "cardiomegaly.training.trainer.torch.cuda.get_device_capability",
+                return_value=(7, 5),
+            ),
+            patch(
+                "cardiomegaly.training.trainer.torch.cuda.device_count",
+                return_value=2,
+            ),
+            patch(
+                "cardiomegaly.training.trainer.torch.cuda.get_rng_state",
+                return_value=selected_state,
+            ) as get_cuda_state,
+        ):
+            payload = _capture_random_states("cuda:0", None)
+
+        get_cuda_state.assert_called_once_with(torch.device("cuda:0"))
+        self.assertEqual(payload["training_device"]["index"], 0)
+        self.assertTrue(torch.equal(payload["cuda_rng_state"], selected_state))
+
+    def test_cuda_rng_restoration_targets_selected_device_with_one_visible_gpu(
+        self,
+    ) -> None:
+        payload = {
+            "checkpoint_schema_version": 2,
+            **_capture_random_states("cpu", None),
+            "training_device": {
+                "type": "cuda",
+                "index": 1,
+                "name": "NVIDIA Tesla T4",
+                "capability": [7, 5],
+            },
+            "cuda_rng_state": torch.tensor([3, 4], dtype=torch.uint8),
+        }
+        with (
+            patch(
+                "cardiomegaly.training.trainer.torch.cuda.is_available",
+                return_value=True,
+            ),
+            patch(
+                "cardiomegaly.training.trainer.torch.cuda.get_device_name",
+                return_value="NVIDIA Tesla T4",
+            ),
+            patch(
+                "cardiomegaly.training.trainer.torch.cuda.get_device_capability",
+                return_value=(7, 5),
+            ),
+            patch(
+                "cardiomegaly.training.trainer.torch.cuda.device_count",
+                return_value=1,
+            ),
+            patch("cardiomegaly.training.trainer.torch.set_rng_state"),
+            patch(
+                "cardiomegaly.training.trainer.torch.cuda.set_rng_state"
+            ) as set_cuda_state,
+            patch(
+                "cardiomegaly.training.trainer.torch.cuda.set_rng_state_all"
+            ) as set_all,
+        ):
+            _restore_random_states(payload, device="cuda:0")
+
+        set_cuda_state.assert_called_once()
+        args, kwargs = set_cuda_state.call_args
+        self.assertTrue(torch.equal(args[0], payload["cuda_rng_state"]))
+        self.assertEqual(kwargs["device"], torch.device("cuda:0"))
+        set_all.assert_not_called()
+
+    def test_legacy_multi_gpu_rng_state_is_rejected_as_ambiguous(self) -> None:
+        with self.assertRaisesRegex(ValueError, "Legacy checkpoint.*ambiguous"):
+            _validate_checkpoint_device(
+                {
+                    "torch_rng_state": torch.get_rng_state(),
+                    "cuda_rng_state": [torch.tensor([1]), torch.tensor([2])],
+                },
+                "cuda:0",
+            )
+
+    def test_cpu_cuda_cross_device_resume_is_rejected(self) -> None:
+        cpu_payload = {
+            "checkpoint_schema_version": 2,
+            **_capture_random_states("cpu", None),
+        }
+        with self.assertRaisesRegex(ValueError, "CPU-to-CUDA RNG continuity"):
+            _validate_checkpoint_device(cpu_payload, "cuda:0")
+
+    def test_cuda_cpu_cross_device_resume_is_rejected(self) -> None:
+        payload = {
+            "checkpoint_schema_version": 2,
+            **_capture_random_states("cpu", None),
+            "training_device": {
+                "type": "cuda",
+                "index": 0,
+                "name": "NVIDIA Tesla T4",
+                "capability": [7, 5],
+            },
+            "cuda_rng_state": torch.tensor([1], dtype=torch.uint8),
+        }
+        with self.assertRaisesRegex(ValueError, "cross-device RNG continuity"):
+            _validate_checkpoint_device(payload, "cpu")
+
+    def test_seed_mismatch_is_rejected_before_restoring_checkpoint(self) -> None:
+        configuration = load_training_configuration(CONFIG_PATH)
+        trainer = object.__new__(Trainer)
+        trainer.device = torch.device("cpu")
+        trainer.model = Mock(architecture="resnet18")
+        trainer.training_loader = Mock(generator=None)
+        trainer.horizontal_flip_enabled = False
+        trainer.experiment_id = "run"
+        trainer.configuration = configuration
+        trainer.scheduler_settings = configuration.scheduler_settings
+        payload = {
+            "checkpoint_schema_version": 2,
+            **_capture_random_states("cpu", None),
+            "architecture": "resnet18",
+            "horizontal_flip_enabled": False,
+            "experiment_id": "run",
+            "training_configuration": asdict(configuration),
+            "scheduler_settings": asdict(configuration.scheduler_settings),
+            "random_seed": configuration.seed + 1,
+        }
+        with self.assertRaisesRegex(ValueError, "random seed"):
+            trainer._restore(payload)
+        payload.pop("random_seed")
+        with self.assertRaisesRegex(ValueError, "missing its configured random seed"):
+            trainer._restore(payload)
+        trainer.model.load_state_dict.assert_not_called()
+
+    def test_phase_two_optimizer_and_scheduler_state_recover_without_training(
+        self,
+    ) -> None:
+        configuration = load_training_configuration(CONFIG_PATH)
+        model = _tiny_model()
+        configure_phase2(model)
+        source_optimizer = create_adam_optimizer(
+            model,
+            learning_rate=configuration.phase2_learning_rate,
+        )
+        optimizer_state = source_optimizer.state_dict()
+        for parameter_id, parameter in zip(
+            optimizer_state["param_groups"][0]["params"],
+            (parameter for parameter in model.parameters() if parameter.requires_grad),
+            strict=True,
+        ):
+            optimizer_state["state"][parameter_id] = {
+                "step": torch.tensor(3.0),
+                "exp_avg": torch.full_like(parameter, 0.25),
+                "exp_avg_sq": torch.full_like(parameter, 0.5),
+            }
+        source_scheduler = create_plateau_scheduler(
+            source_optimizer,
+            configuration.scheduler_settings,
+        )
+        source_scheduler.step(0.75)
+        generator = torch.Generator().manual_seed(7)
+        payload = {
+            "checkpoint_schema_version": 2,
+            **_capture_random_states("cpu", generator),
+            "architecture": "tiny",
+            "horizontal_flip_enabled": False,
+            "experiment_id": "run",
+            "training_configuration": asdict(configuration),
+            "scheduler_settings": asdict(configuration.scheduler_settings),
+            "random_seed": configuration.seed,
+            "phase": 2,
+            "epoch": 4,
+            "model_state_dict": model.state_dict(),
+            "optimizer_state_dict": optimizer_state,
+            "scheduler_state_dict": source_scheduler.state_dict(),
+            "best_by_phase": {1: None, 2: (0.8, 0.4)},
+            "best_overall": (0.8, 0.4),
+            "phase_durations": {1: 1.0, 2: 2.0},
+            "dataset_manifest_hash": None,
+            "split_manifest_hash": None,
+        }
+        trainer = object.__new__(Trainer)
+        trainer.device = torch.device("cpu")
+        trainer.model = _tiny_model()
+        trainer.training_loader = Mock(generator=generator)
+        trainer.horizontal_flip_enabled = False
+        trainer.experiment_id = "run"
+        trainer.configuration = configuration
+        trainer.scheduler_settings = configuration.scheduler_settings
+        trainer.metadata = {}
+
+        phase, epoch, optimizer, scheduler = trainer._restore(payload)
+
+        self.assertEqual((phase, epoch), (2, 5))
+        self.assertIsNotNone(optimizer)
+        self.assertIsNotNone(scheduler)
+        assert optimizer is not None
+        assert scheduler is not None
+        self.assertEqual(optimizer.param_groups[0]["lr"], 0.0001)
+        self.assertEqual(len(optimizer.state), len(optimizer.param_groups[0]["params"]))
+        self.assertEqual(scheduler.state_dict(), source_scheduler.state_dict())
 
 
 class TrainingLossTests(unittest.TestCase):

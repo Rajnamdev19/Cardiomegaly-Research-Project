@@ -38,6 +38,8 @@ from cardiomegaly.training.reproducibility import seed_everything
 from cardiomegaly.training.scheduler import PlateauScheduler, create_plateau_scheduler
 from cardiomegaly.training.validation import ValidationEngine, ValidationResult
 
+CHECKPOINT_SCHEMA_VERSION = 2
+
 
 @dataclass(frozen=True)
 class ExperimentResult:
@@ -497,6 +499,7 @@ class Trainer:
         validation: ValidationResult,
     ) -> dict[str, Any]:
         return {
+            "checkpoint_schema_version": CHECKPOINT_SCHEMA_VERSION,
             "model_state_dict": self.model.state_dict(),
             "optimizer_state_dict": optimizer.state_dict(),
             "scheduler_state_dict": (
@@ -523,16 +526,9 @@ class Trainer:
             "best_by_phase": self._best_by_phase,
             "best_overall": self._best_overall,
             "phase_durations": self._phase_durations,
-            "python_rng_state": random.getstate(),
-            "numpy_rng_state": np.random.get_state(),
-            "torch_rng_state": torch.get_rng_state(),
-            "cuda_rng_state": (
-                torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None
-            ),
-            "training_loader_generator_state": (
-                self.training_loader.generator.get_state()
-                if self.training_loader.generator is not None
-                else None
+            **_capture_random_states(
+                self.device,
+                self.training_loader.generator,
             ),
         }
 
@@ -540,6 +536,11 @@ class Trainer:
         self,
         payload: dict[str, Any],
     ) -> tuple[int, int, torch.optim.Adam | None, PlateauScheduler | None]:
+        _validate_checkpoint_device(
+            payload,
+            self.device,
+            training_loader_generator=self.training_loader.generator,
+        )
         if payload.get("architecture") != self.model.architecture:
             raise ValueError("Checkpoint architecture does not match model")
         if payload.get("horizontal_flip_enabled") != self.horizontal_flip_enabled:
@@ -550,10 +551,9 @@ class Trainer:
             raise ValueError("Checkpoint training configuration does not match run")
         if payload.get("scheduler_settings") != asdict(self.scheduler_settings):
             raise ValueError("Checkpoint scheduler settings do not match run")
-        if (
-            int(payload.get("random_seed", self.configuration.seed))
-            != self.configuration.seed
-        ):
+        if "random_seed" not in payload:
+            raise ValueError("Checkpoint is missing its configured random seed")
+        if int(payload["random_seed"]) != self.configuration.seed:
             raise ValueError("Checkpoint random seed does not match run")
         for manifest in ("dataset", "split"):
             checkpoint_hash = payload.get(f"{manifest}_manifest_hash")
@@ -587,10 +587,11 @@ class Trainer:
         self._best_by_phase = payload.get("best_by_phase", {1: None, 2: None})
         self._best_overall = payload.get("best_overall")
         self._phase_durations = payload.get("phase_durations", {1: 0.0, 2: 0.0})
-        _restore_random_states(payload)
-        generator_state = payload.get("training_loader_generator_state")
-        if generator_state is not None and self.training_loader.generator is not None:
-            self.training_loader.generator.set_state(generator_state)
+        _restore_random_states(
+            payload,
+            device=self.device,
+            training_loader_generator=self.training_loader.generator,
+        )
         next_epoch = epoch + 1
         if phase == 1 and next_epoch > self.configuration.phase1_epochs:
             return 2, 1, None, None
@@ -608,12 +609,180 @@ def _is_better(
     )
 
 
-def _restore_random_states(payload: dict[str, Any]) -> None:
-    if "python_rng_state" in payload:
-        random.setstate(payload["python_rng_state"])
-    if "numpy_rng_state" in payload:
-        np.random.set_state(payload["numpy_rng_state"])
-    if "torch_rng_state" in payload:
-        torch.set_rng_state(payload["torch_rng_state"])
-    if torch.cuda.is_available() and payload.get("cuda_rng_state") is not None:
-        torch.cuda.set_rng_state_all(payload["cuda_rng_state"])
+def _training_device_metadata(device: str | torch.device) -> dict[str, Any]:
+    selected_device = torch.device(device)
+    if selected_device.type == "cuda":
+        if not torch.cuda.is_available():
+            raise RuntimeError("CUDA checkpoint requested but CUDA is unavailable")
+        index = (
+            torch.cuda.current_device()
+            if selected_device.index is None
+            else selected_device.index
+        )
+        return {
+            "type": "cuda",
+            "index": index,
+            "name": torch.cuda.get_device_name(index),
+            "capability": list(torch.cuda.get_device_capability(index)),
+        }
+    return {"type": selected_device.type, "index": None, "name": None}
+
+
+def _capture_random_states(
+    device: str | torch.device,
+    training_loader_generator: torch.Generator | None,
+) -> dict[str, Any]:
+    selected_device = torch.device(device)
+    device_metadata = _training_device_metadata(selected_device)
+    cuda_rng_state = (
+        torch.cuda.get_rng_state(torch.device("cuda", device_metadata["index"]))
+        if selected_device.type == "cuda"
+        else None
+    )
+    return {
+        "training_device": device_metadata,
+        "python_rng_state": random.getstate(),
+        "numpy_rng_state": np.random.get_state(),
+        "torch_rng_state": torch.get_rng_state(),
+        "cuda_rng_state": cuda_rng_state,
+        "training_loader_generator_state": (
+            training_loader_generator.get_state()
+            if training_loader_generator is not None
+            else None
+        ),
+    }
+
+
+def _validate_checkpoint_device(
+    payload: dict[str, Any],
+    device: str | torch.device,
+    *,
+    training_loader_generator: torch.Generator | None = None,
+) -> None:
+    selected_device = torch.device(device)
+    schema_version = payload.get("checkpoint_schema_version")
+    saved_cuda_state = payload.get("cuda_rng_state")
+    if schema_version is None:
+        if saved_cuda_state is not None:
+            raise ValueError(
+                "Legacy checkpoint contains CUDA RNG state without selected-device "
+                "metadata; refusing ambiguous CUDA RNG restoration."
+            )
+        if selected_device.type != "cpu":
+            raise ValueError(
+                "Legacy checkpoint has no selected-device metadata or CUDA RNG "
+                "state; exact CPU-to-CUDA RNG continuity cannot be established."
+            )
+        for state_name in (
+            "python_rng_state",
+            "numpy_rng_state",
+            "torch_rng_state",
+            "training_loader_generator_state",
+        ):
+            if state_name not in payload or (
+                state_name != "training_loader_generator_state"
+                and payload[state_name] is None
+            ):
+                raise ValueError(f"Legacy checkpoint is missing {state_name}")
+        if (payload["training_loader_generator_state"] is not None) != (
+            training_loader_generator is not None
+        ):
+            raise ValueError(
+                "Legacy checkpoint DataLoader generator configuration differs; "
+                "exact RNG continuity cannot be established."
+            )
+        return
+    if schema_version != CHECKPOINT_SCHEMA_VERSION:
+        raise ValueError(f"Unsupported checkpoint schema version: {schema_version!r}")
+
+    saved_device = payload.get("training_device")
+    if not isinstance(saved_device, dict) or saved_device.get("type") is None:
+        raise ValueError(
+            "Checkpoint is missing selected training-device metadata; "
+            "RNG continuity cannot be verified."
+        )
+    if saved_device["type"] not in {"cpu", "cuda"}:
+        raise ValueError(
+            f"Unsupported checkpoint training device type: {saved_device['type']!r}"
+        )
+    if saved_device["type"] != selected_device.type:
+        if saved_device["type"] == "cpu" and selected_device.type == "cuda":
+            raise ValueError(
+                "Checkpoint has no selected CUDA RNG state; exact "
+                "CPU-to-CUDA RNG continuity cannot be established."
+            )
+        raise ValueError(
+            "Checkpoint training device "
+            f"{saved_device['type']!r} is incompatible with selected device "
+            f"{selected_device.type!r}; cross-device RNG continuity is not "
+            "supported."
+        )
+    current_device = _training_device_metadata(selected_device)
+    if payload.get("torch_rng_state") is None:
+        raise ValueError("Checkpoint is missing its CPU PyTorch RNG state")
+    if (
+        payload.get("python_rng_state") is None
+        or payload.get("numpy_rng_state") is None
+    ):
+        raise ValueError("Checkpoint is missing Python or NumPy RNG state")
+    if "training_loader_generator_state" not in payload:
+        raise ValueError("Checkpoint is missing DataLoader generator state metadata")
+    if (payload["training_loader_generator_state"] is not None) != (
+        training_loader_generator is not None
+    ):
+        raise ValueError(
+            "Checkpoint DataLoader generator configuration differs; "
+            "exact RNG continuity cannot be established."
+        )
+
+    if selected_device.type == "cuda":
+        if not isinstance(saved_cuda_state, torch.Tensor):
+            raise ValueError(
+                "CUDA checkpoint is missing a single selected-device RNG tensor."
+            )
+        if (
+            not isinstance(saved_device.get("index"), int)
+            or not isinstance(saved_device.get("name"), str)
+            or not isinstance(saved_device.get("capability"), list)
+        ):
+            raise ValueError("CUDA checkpoint has incomplete selected-device metadata")
+        if (
+            saved_device.get("name") != current_device["name"]
+            or saved_device.get("capability") != current_device["capability"]
+        ):
+            raise ValueError(
+                "Checkpoint CUDA device is incompatible with the selected GPU "
+                f"({saved_device.get('name')!r} vs {current_device['name']!r}, "
+                f"capability {saved_device.get('capability')!r} vs "
+                f"{current_device['capability']!r})."
+            )
+    elif saved_cuda_state is not None:
+        raise ValueError(
+            "Checkpoint has CUDA RNG state but the selected training device is CPU."
+        )
+
+
+def _restore_random_states(
+    payload: dict[str, Any],
+    *,
+    device: str | torch.device,
+    training_loader_generator: torch.Generator | None = None,
+) -> None:
+    selected_device = torch.device(device)
+    _validate_checkpoint_device(
+        payload,
+        selected_device,
+        training_loader_generator=training_loader_generator,
+    )
+    random.setstate(payload["python_rng_state"])
+    np.random.set_state(payload["numpy_rng_state"])
+    torch.set_rng_state(payload["torch_rng_state"].cpu())
+    if selected_device.type == "cuda":
+        device_metadata = _training_device_metadata(selected_device)
+        torch.cuda.set_rng_state(
+            payload["cuda_rng_state"].cpu(),
+            device=torch.device("cuda", device_metadata["index"]),
+        )
+    generator_state = payload.get("training_loader_generator_state")
+    if generator_state is not None and training_loader_generator is not None:
+        training_loader_generator.set_state(generator_state.cpu())
