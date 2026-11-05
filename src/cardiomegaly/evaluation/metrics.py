@@ -85,6 +85,18 @@ class ClassificationMetrics:
 
 
 @dataclass(frozen=True)
+class CalibrationMetrics:
+    """Probability calibration and scoring metrics at a fixed bin count."""
+
+    expected_calibration_error: float
+    maximum_calibration_error: float
+    brier_score: float
+    log_loss: float
+    bin_count: int
+    log_loss_probability_clip: float
+
+
+@dataclass(frozen=True)
 class SelectedThreshold:
     """A threshold selected from validation data with recorded provenance."""
 
@@ -266,6 +278,57 @@ def calculate_metrics(
         roc_auc=roc.area,
         average_precision=pr.average_precision,
         confusion_matrix=counts,
+    )
+
+
+def calculate_calibration_metrics(
+    labels: Tensor,
+    probabilities: Tensor,
+    *,
+    bin_count: int = 10,
+) -> CalibrationMetrics:
+    """Calculate fixed-width ECE/MCE, Brier score, and clipped binary log loss."""
+    if bin_count <= 0:
+        raise ValueError("bin_count must be greater than zero")
+    truth, scores = _validated_inputs(labels, probabilities)
+    bin_indices = torch.clamp(
+        torch.floor(scores * bin_count).to(torch.int64),
+        max=bin_count - 1,
+    )
+    expected_error = 0.0
+    maximum_error = 0.0
+    for index in range(bin_count):
+        selected = bin_indices == index
+        count = int(selected.sum())
+        if not count:
+            continue
+        confidence = float(scores[selected].mean())
+        accuracy = float(truth[selected].to(torch.float64).mean())
+        error = abs(confidence - accuracy)
+        expected_error += (count / truth.numel()) * error
+        maximum_error = max(maximum_error, error)
+
+    probability_clip = 1e-15
+    clipped_scores = torch.clamp(
+        scores,
+        min=probability_clip,
+        max=1.0 - probability_clip,
+    )
+    labels_float = truth.to(torch.float64)
+    brier_score = float(torch.mean((scores - labels_float) ** 2))
+    log_loss = float(
+        -torch.mean(
+            labels_float * torch.log(clipped_scores)
+            + (1.0 - labels_float) * torch.log1p(-clipped_scores)
+        )
+    )
+    return CalibrationMetrics(
+        expected_calibration_error=expected_error,
+        maximum_calibration_error=maximum_error,
+        brier_score=brier_score,
+        log_loss=log_loss,
+        bin_count=bin_count,
+        log_loss_probability_clip=probability_clip,
     )
 
 

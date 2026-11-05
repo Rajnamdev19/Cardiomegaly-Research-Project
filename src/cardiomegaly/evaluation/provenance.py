@@ -561,11 +561,8 @@ def _completed_experiment_record(
         )
     summary = _read_json(directory / "experiment_summary.json", "experiment summary")
     config = _read_json(directory / "effective_config.json", "effective configuration")
-    effective_run = config.get("effective_run")
-    if not isinstance(effective_run, dict):
-        raise ProvenanceError(f"Experiment {directory} has no effective run settings")
-    architecture = effective_run.get("architecture")
-    flip = effective_run.get("horizontal_flip_enabled")
+    architecture = config.get("architecture")
+    flip = config.get("horizontal_flip_enabled")
     experiment_id = summary.get("experiment_id")
     if (
         architecture not in _ARCHITECTURES

@@ -1,0 +1,80 @@
+[
+  {
+    "experiment_id": "resnet18_no_flip_84379f5ec71e",
+    "archive_exists": true,
+    "required_files_present": true,
+    "history_rows": 15,
+    "all_epochs_completed": true,
+    "test_evaluated": false,
+    "config_sha256": "026f2378b8b811b8b978495db8b6e5deef38de4423385f8438f359d61ec2a88e",
+    "history_sha256": "99aceb60308a23a19f0e42042c421bc7efbde1951e1550d2ce1dc1facfd34911",
+    "summary_sha256": "141224f701f4723291b92c1dfd51eeef276a27d8d3232bba319046002691e975",
+    "zip_size_MB": 334.91,
+    "best_auc_matches_history": true
+  },
+  {
+    "experiment_id": "resnet18_horizontal_flip_06a436565256",
+    "archive_exists": true,
+    "required_files_present": true,
+    "history_rows": 15,
+    "all_epochs_completed": true,
+    "test_evaluated": false,
+    "config_sha256": "42a4654f6c3f274b4a6fdafdb5fdceaa0cbfabebb802043af17fb75133933139",
+    "history_sha256": "39ef36c5a9ed1a0c49341d3354adc4887fc18684cd65ef47a57cc98ade98bf3b",
+    "summary_sha256": "4065569c668080bb352fe1e4bfa5ac580ff168d255b98b04efc9101d0bb29ceb",
+    "zip_size_MB": 334.9,
+    "best_auc_matches_history": true
+  },
+  {
+    "experiment_id": "efficientnet_b0_no_flip_172a343a928e",
+    "archive_exists": true,
+    "required_files_present": true,
+    "history_rows": 15,
+    "all_epochs_completed": true,
+    "test_evaluated": false,
+    "config_sha256": "bbc35c5b46df49b28e7e1e57480006228a0830123bef3fe9dacc950e9a9e30c0",
+    "history_sha256": "4985acf1d04b514431e6c6ca2a614d9bea3aa318fb2eaf2467c55f3e590bf679",
+    "summary_sha256": "ead7bab08bb2a2ae9219cc5b7cb653cb51ff97b25ffe53feb952067df878a306",
+    "zip_size_MB": 81.4,
+    "best_auc_matches_history": true
+  },
+  {
+    "experiment_id": "efficientnet_b0_horizontal_flip_6a975bd7d674",
+    "archive_exists": true,
+    "required_files_present": true,
+    "history_rows": 15,
+    "all_epochs_completed": true,
+    "test_evaluated": false,
+    "config_sha256": "c718c88060a39bd4194a30ddd841d419f2af70b92fd460e70a982df8d73a8272",
+    "history_sha256": "c11a8b2e4f84f6278ecbee2a87ce271b06528e01472f253a83c4d123b9064725",
+    "summary_sha256": "2e875759d891f17884f71d7a0a81f633a48d7e1ed6106e73fec53869bf92709e",
+    "zip_size_MB": 81.4,
+    "best_auc_matches_history": true
+  },
+  {
+    "experiment_id": "mobilenet_v2_no_flip_42c7dd238088",
+    "archive_exists": true,
+    "required_files_present": true,
+    "history_rows": 15,
+    "all_epochs_completed": true,
+    "test_evaluated": false,
+    "config_sha256": "4cd0428acd442274de51d38c2600a9c51dfc6d5351f9b93308fe92360807d60f",
+    "history_sha256": "53703400b96d6dda0c28f14b9ecc2ccd28ca2a3fe59afc16328b01a8c3a8d806",
+    "summary_sha256": "4ed381ee614a118fbecfd2a4ee48b7579ac0cbb0a186e17ab62cc634a6573fab",
+    "zip_size_MB": 50.89,
+    "best_auc_matches_history": true
+  },
+  {
+    "experiment_id": "mobilenet_v2_horizontal_flip_98e1f9823674",
+    "archive_exists": true,
+    "required_files_present": true,
+    "history_rows": 15,
+    "all_epochs_completed": true,
+    "test_evaluated": false,
+    "config_sha256": "0b5a15fee20e055e5664b06f494b69cc4a58fd019a0d92f260d1edf874140610",
+    "history_sha256": "ca56e7044ba2cf2aca7ba2bd672e37d2d22bb0339ef315a9a1ff4c34be3641cc",
+    "summary_sha256": "5f3758a807be00132508c650111fdce61d002beff4411454c4552090c94cc1ba",
+    "zip_size_MB": 50.87,
+    "best_auc_matches_history": true
+  }
+]

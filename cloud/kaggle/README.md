@@ -70,3 +70,42 @@ The package records provenance, not permission to redistribute. Dataset
 licensing and redistribution rights remain unverified. Keep all datasets and
 the notebook private, and do not claim patient-level independence or clinical
 validity.
+
+## Gated validation workflow
+
+The read-only source package is not modified for validation work. The separate
+`_validation_common.py`, `validation_checkpoint_compatibility.py`, and
+`validation_inference.py` scripts must be staged together outside
+`source_package/`.
+
+First run `validation_checkpoint_compatibility.py` in the exact recorded
+Kaggle runtime. It verifies the source manifest and all six checkpoint hashes,
+then loads each checkpoint through the original `CheckpointManager` and
+strictly checks the original model factory, classifier head, and state
+dictionary. For the existing extracted folders, pass
+`--experiments-dir /kaggle/input/datasets/rajnamdev19/cardiomegaly-validation-checkpoints/experiment_exports`.
+The original ZIP input remains available through `--archives-dir`. Exactly one
+of these two experiment-source options is required. The verifier checks the
+actual `artifact_provenance.json`, `experiment_summary.json`,
+`effective_config.json`, and `environment.json` metadata fields; it loads only
+`best_overall.pth`. It never runs a forward pass. Its JSON report retains the
+checkpoint-integrity key required by the separately gated inference runner.
+
+Do not run validation inference unless the compatibility report is `PASS`,
+the remaining Phase A requirements have been explicitly cleared, and
+validation inference has been separately authorized. The inference runner
+accepts the extracted experiment folders through `--experiments-dir`, uses
+only the fixed development-data mount, and validates the approved split/image
+manifest hashes and the selected validation image hashes before loading
+images. It requires the exact Python 3.13.16 / PyTorch 2.11.0+cu130 /
+Torchvision 0.26.0+cu130 / CUDA 13.0 Tesla T4 environment, a matching
+compatibility report, and both `--confirm-phase-a-pass` and
+`--authorize-validation-inference` flags. Its exact inputs and future command
+are documented in the
+[`validation compatibility staging README`](./validation_compatibility_staging/README.md#separately-gated-validation-inference).
+It does not use the test-only statistical CLI.
+
+The separate exploratory analysis protocol is documented in
+[`../../docs/validation_statistical_analysis_plan.md`](../../docs/validation_statistical_analysis_plan.md).
+Validation results remain exploratory because these records selected the
+checkpoints. CAR remains blocked pending explicit human ROI approval.

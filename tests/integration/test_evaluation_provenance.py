@@ -51,6 +51,108 @@ def _model() -> TransferLearningModel:
 
 
 class EvaluationProvenanceIntegrationTests(unittest.TestCase):
+    def test_experiment_lock_accepts_flat_trainer_effective_configuration(
+        self,
+    ) -> None:
+        with TemporaryDirectory() as temporary:
+            fixture = _Fixture(Path(temporary))
+            fixture.write_experiments()
+
+            lock_path = create_experiment_lock(
+                experiment_directories=fixture.experiment_directories,
+                dataset_audit_manifest_path=fixture.audit_report,
+                image_manifest_path=fixture.image_manifest,
+                split_manifest_path=fixture.split_manifest,
+                output_path=fixture.lock_path,
+            )
+
+            lock = json.loads(lock_path.read_text(encoding="utf-8"))
+            self.assertEqual(len(lock["experiments"]), 6)
+
+    def test_experiment_lock_rejects_missing_flat_run_fields(self) -> None:
+        for missing_field in ("architecture", "horizontal_flip_enabled"):
+            with self.subTest(missing_field=missing_field):
+                with TemporaryDirectory() as temporary:
+                    fixture = _Fixture(Path(temporary))
+                    fixture.write_experiments()
+                    config_path = (
+                        fixture.experiment_directories[0] / "effective_config.json"
+                    )
+                    config = json.loads(config_path.read_text(encoding="utf-8"))
+                    del config[missing_field]
+                    config_path.write_text(json.dumps(config), encoding="utf-8")
+
+                    with self.assertRaisesRegex(ProvenanceError, "summary/config"):
+                        create_experiment_lock(
+                            experiment_directories=fixture.experiment_directories,
+                            dataset_audit_manifest_path=fixture.audit_report,
+                            image_manifest_path=fixture.image_manifest,
+                            split_manifest_path=fixture.split_manifest,
+                            output_path=fixture.lock_path,
+                        )
+
+    def test_experiment_lock_rejects_mismatched_flat_architecture(self) -> None:
+        with TemporaryDirectory() as temporary:
+            fixture = _Fixture(Path(temporary))
+            fixture.write_experiments()
+            config_path = (
+                fixture.experiment_directories[0] / "effective_config.json"
+            )
+            config = json.loads(config_path.read_text(encoding="utf-8"))
+            config["architecture"] = "efficientnet_b0"
+            config_path.write_text(json.dumps(config), encoding="utf-8")
+
+            with self.assertRaisesRegex(ProvenanceError, "summary/config"):
+                create_experiment_lock(
+                    experiment_directories=fixture.experiment_directories,
+                    dataset_audit_manifest_path=fixture.audit_report,
+                    image_manifest_path=fixture.image_manifest,
+                    split_manifest_path=fixture.split_manifest,
+                    output_path=fixture.lock_path,
+                )
+
+    def test_experiment_lock_rejects_mismatched_flat_flip_condition(self) -> None:
+        with TemporaryDirectory() as temporary:
+            fixture = _Fixture(Path(temporary))
+            fixture.write_experiments()
+            config_path = (
+                fixture.experiment_directories[0] / "effective_config.json"
+            )
+            config = json.loads(config_path.read_text(encoding="utf-8"))
+            config["horizontal_flip_enabled"] = True
+            config_path.write_text(json.dumps(config), encoding="utf-8")
+
+            with self.assertRaisesRegex(ProvenanceError, "summary/config"):
+                create_experiment_lock(
+                    experiment_directories=fixture.experiment_directories,
+                    dataset_audit_manifest_path=fixture.audit_report,
+                    image_manifest_path=fixture.image_manifest,
+                    split_manifest_path=fixture.split_manifest,
+                    output_path=fixture.lock_path,
+                )
+
+    def test_experiment_lock_rejects_summary_that_records_test_evaluation(
+        self,
+    ) -> None:
+        with TemporaryDirectory() as temporary:
+            fixture = _Fixture(Path(temporary))
+            fixture.write_experiments()
+            summary_path = (
+                fixture.experiment_directories[0] / "experiment_summary.json"
+            )
+            summary = json.loads(summary_path.read_text(encoding="utf-8"))
+            summary["test_evaluated"] = True
+            summary_path.write_text(json.dumps(summary), encoding="utf-8")
+
+            with self.assertRaisesRegex(ProvenanceError, "summary/config"):
+                create_experiment_lock(
+                    experiment_directories=fixture.experiment_directories,
+                    dataset_audit_manifest_path=fixture.audit_report,
+                    image_manifest_path=fixture.image_manifest,
+                    split_manifest_path=fixture.split_manifest,
+                    output_path=fixture.lock_path,
+                )
+
     def test_statistical_authorization_reuses_verified_lock_and_authorization(
         self,
     ) -> None:
@@ -158,7 +260,12 @@ class EvaluationProvenanceIntegrationTests(unittest.TestCase):
                 batch_size=2,
             )
             self.assertEqual(len(result.predictions), 2)
+            self.assertTrue(
+                all(record.raw_logit is not None for record in result.predictions)
+            )
             self.assertTrue(result.metadata_path.is_file())
+            self.assertEqual(result.missing_state_dict_keys, ())
+            self.assertEqual(result.unexpected_state_dict_keys, ())
             output_metadata = json.loads(
                 result.metadata_path.read_text(encoding="utf-8")
             )
@@ -169,6 +276,9 @@ class EvaluationProvenanceIntegrationTests(unittest.TestCase):
             self.assertEqual(output_metadata["architecture"], "resnet18")
             self.assertFalse(output_metadata["horizontal_flip_enabled"])
             self.assertEqual(len(output_metadata["checkpoint_sha256"]), 64)
+            self.assertTrue(output_metadata["strict_state_dict_loading"])
+            self.assertEqual(output_metadata["missing_state_dict_keys"], "[]")
+            self.assertEqual(output_metadata["unexpected_state_dict_keys"], "[]")
             self.assertTrue(
                 (
                     fixture.results / "resnet18_0" / "test_evaluation_completed.json"
@@ -489,11 +599,32 @@ class _Fixture:
                 directory.mkdir()
                 self.experiment_directories.append(directory)
                 config = {
-                    "configuration": {"training": {"phase1_epochs": 1}},
-                    "effective_run": {
-                        "architecture": architecture,
-                        "horizontal_flip_enabled": flip,
+                    "experiment_id": experiment_id,
+                    "architecture": architecture,
+                    "initialization": "imagenet",
+                    "horizontal_flip_enabled": flip,
+                    "seed": 42,
+                    "batch_size": 4,
+                    "configuration": {
+                        "configuration": {
+                            "experiment": {
+                                "name": "cardiomegaly-cnn-comparison",
+                                "seed": 42,
+                            },
+                            "training": {
+                                "phase1_epochs": 1,
+                                "phase2_epochs": 1,
+                                "batch_size": 4,
+                            },
+                        },
+                        "source_config": "experiment.toml",
+                        "source_config_sha256": (
+                            "ec17ec83cf7436cc3fe7202fcda052824bb902f5"
+                            "a82ca7862ee652005bd0bfa4"
+                        ),
                     },
+                    "dataset_manifest_hash": manifest_hash,
+                    "split_manifest_hash": split_hash,
                 }
                 config_path = directory / "effective_config.json"
                 config_path.write_text(json.dumps(config), encoding="utf-8")

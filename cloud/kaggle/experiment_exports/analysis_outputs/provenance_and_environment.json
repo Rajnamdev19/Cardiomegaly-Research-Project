@@ -1,0 +1,614 @@
+[
+  {
+    "experiment_id": "resnet18_no_flip_84379f5ec71e",
+    "artifact_provenance": {
+      "experiment_id": "resnet18_no_flip_84379f5ec71e",
+      "files": [
+        {
+          "path": "best_overall.pth",
+          "size_bytes": 111988257,
+          "sha256": "0994f13ff50e230ed0f042b0fe5f67394b33d58b926e45b8737d9bfe189f1c48"
+        },
+        {
+          "path": "best_phase1.pth",
+          "size_bytes": 44824411,
+          "sha256": "d065777c5b6da0364d134ea11fd9f087ce96a1b0f4562ae22959b504d368137f"
+        },
+        {
+          "path": "best_phase2.pth",
+          "size_bytes": 111988075,
+          "sha256": "22ee7dd5707c55237217cdccc25834a488e9fa1cc6b63011401037dc3af05769"
+        },
+        {
+          "path": "effective_config.json",
+          "size_bytes": 4619,
+          "sha256": "026f2378b8b811b8b978495db8b6e5deef38de4423385f8438f359d61ec2a88e"
+        },
+        {
+          "path": "environment.json",
+          "size_bytes": 2164,
+          "sha256": "43c1dcff2c1919a68e6ac55fc5939d2fe68c765046f20595fb4d3f788394c1d3"
+        },
+        {
+          "path": "experiment_summary.json",
+          "size_bytes": 316,
+          "sha256": "141224f701f4723291b92c1dfd51eeef276a27d8d3232bba319046002691e975"
+        },
+        {
+          "path": "latest_checkpoint.pth",
+          "size_bytes": 111989167,
+          "sha256": "1b645a700d88bdeef37da21cd3051d81017aeb9c5fee86305a46269ac2228b67"
+        },
+        {
+          "path": "training_history.csv",
+          "size_bytes": 2872,
+          "sha256": "99aceb60308a23a19f0e42042c421bc7efbde1951e1550d2ce1dc1facfd34911"
+        }
+      ]
+    },
+    "environment": {
+      "python": "3.13.16",
+      "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_thread_count": 2,
+      "ram_total_bytes": 33658155008,
+      "gpu_model": "Tesla T4",
+      "gpu_memory_bytes": 15636037632,
+      "logical_cpu_count": 4,
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130",
+      "numpy": "2.1.3",
+      "pillow": "13.0.0",
+      "project": "0.1.0",
+      "cuda_available": true,
+      "cuda_version": "13.0",
+      "cuda_devices": [
+        "Tesla T4",
+        "Tesla T4"
+      ],
+      "requested_device": "cuda:0",
+      "git_commit": null,
+      "git_commit_status": "not_in_git_worktree",
+      "git_worktree_dirty": null,
+      "git_worktree_status": "not_checked",
+      "source_git_commit": "862b348bd0123006a8977fa732a9ef9b67d1b305",
+      "source_manifest_sha256": "60aae9e07cfd75a42bf6d176dc111735a50ee85a41dea3fe8492389a11550423",
+      "original_source_config_sha256": "42bc40bbdfd24a33a13ed81b16327f26d452553195caeb090e280aaeab3297ed",
+      "kaggle_gpu_name": "Tesla T4",
+      "kaggle_cuda_version": "13.0",
+      "deployment_source_manifest_sha256": "60aae9e07cfd75a42bf6d176dc111735a50ee85a41dea3fe8492389a11550423",
+      "verified_pretrained_weights": {
+        "resnet18": {
+          "filename": "resnet18-f37072fd.pth",
+          "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+          "size_bytes": 46830571,
+          "url": "https://download.pytorch.org/models/resnet18-f37072fd.pth"
+        },
+        "efficientnet_b0": {
+          "filename": "efficientnet_b0_rwightman-7f5810bc.pth",
+          "sha256": "7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934",
+          "size_bytes": 21444401,
+          "url": "https://download.pytorch.org/models/efficientnet_b0_rwightman-7f5810bc.pth"
+        },
+        "mobilenet_v2": {
+          "filename": "mobilenet_v2-7ebf99e0.pth",
+          "sha256": "7ebf99e03e254b273379b23edca7ec0da9f48273b23a332b93c1c99d49e86e8f",
+          "size_bytes": 14258573,
+          "url": "https://download.pytorch.org/models/mobilenet_v2-7ebf99e0.pth"
+        }
+      },
+      "development_split_manifest_sha256": "12f2eca66411719680e6da0659a36e45e9def46cdf9e683e3d0f3e7cc70fb59a",
+      "development_image_manifest_sha256": "06d27664abba6e1de274851deca9b263cf5836aecca434f112205607dd70d7d8"
+    }
+  },
+  {
+    "experiment_id": "resnet18_horizontal_flip_06a436565256",
+    "artifact_provenance": {
+      "experiment_id": "resnet18_horizontal_flip_06a436565256",
+      "files": [
+        {
+          "path": "best_overall.pth",
+          "size_bytes": 111988257,
+          "sha256": "fc6a34320c80f21daf35565530101efeed9b5267f6e7a9ea8e37e56aee518998"
+        },
+        {
+          "path": "best_phase1.pth",
+          "size_bytes": 44824411,
+          "sha256": "17fe2720acd3c8d8583da65b7c1fb57931537e6b41239217b1139e1670c63fa5"
+        },
+        {
+          "path": "best_phase2.pth",
+          "size_bytes": 111988075,
+          "sha256": "217205f13c07dfe5a5b4c279e96ec122c9afaedb59f8ccf3e292b3ef5ab3be7c"
+        },
+        {
+          "path": "effective_config.json",
+          "size_bytes": 4626,
+          "sha256": "42a4654f6c3f274b4a6fdafdb5fdceaa0cbfabebb802043af17fb75133933139"
+        },
+        {
+          "path": "environment.json",
+          "size_bytes": 2164,
+          "sha256": "43c1dcff2c1919a68e6ac55fc5939d2fe68c765046f20595fb4d3f788394c1d3"
+        },
+        {
+          "path": "experiment_summary.json",
+          "size_bytes": 325,
+          "sha256": "4065569c668080bb352fe1e4bfa5ac580ff168d255b98b04efc9101d0bb29ceb"
+        },
+        {
+          "path": "latest_checkpoint.pth",
+          "size_bytes": 111989167,
+          "sha256": "efeec334b4e0d144052e5a6ca6a3c3d618b757e47120a689d0208ad59fe0fbd4"
+        },
+        {
+          "path": "training_history.csv",
+          "size_bytes": 2977,
+          "sha256": "39ef36c5a9ed1a0c49341d3354adc4887fc18684cd65ef47a57cc98ade98bf3b"
+        }
+      ]
+    },
+    "environment": {
+      "python": "3.13.16",
+      "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_thread_count": 2,
+      "ram_total_bytes": 33658155008,
+      "gpu_model": "Tesla T4",
+      "gpu_memory_bytes": 15636037632,
+      "logical_cpu_count": 4,
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130",
+      "numpy": "2.1.3",
+      "pillow": "13.0.0",
+      "project": "0.1.0",
+      "cuda_available": true,
+      "cuda_version": "13.0",
+      "cuda_devices": [
+        "Tesla T4",
+        "Tesla T4"
+      ],
+      "requested_device": "cuda:0",
+      "git_commit": null,
+      "git_commit_status": "not_in_git_worktree",
+      "git_worktree_dirty": null,
+      "git_worktree_status": "not_checked",
+      "source_git_commit": "862b348bd0123006a8977fa732a9ef9b67d1b305",
+      "source_manifest_sha256": "60aae9e07cfd75a42bf6d176dc111735a50ee85a41dea3fe8492389a11550423",
+      "original_source_config_sha256": "42bc40bbdfd24a33a13ed81b16327f26d452553195caeb090e280aaeab3297ed",
+      "kaggle_gpu_name": "Tesla T4",
+      "kaggle_cuda_version": "13.0",
+      "deployment_source_manifest_sha256": "60aae9e07cfd75a42bf6d176dc111735a50ee85a41dea3fe8492389a11550423",
+      "verified_pretrained_weights": {
+        "resnet18": {
+          "filename": "resnet18-f37072fd.pth",
+          "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+          "size_bytes": 46830571,
+          "url": "https://download.pytorch.org/models/resnet18-f37072fd.pth"
+        },
+        "efficientnet_b0": {
+          "filename": "efficientnet_b0_rwightman-7f5810bc.pth",
+          "sha256": "7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934",
+          "size_bytes": 21444401,
+          "url": "https://download.pytorch.org/models/efficientnet_b0_rwightman-7f5810bc.pth"
+        },
+        "mobilenet_v2": {
+          "filename": "mobilenet_v2-7ebf99e0.pth",
+          "sha256": "7ebf99e03e254b273379b23edca7ec0da9f48273b23a332b93c1c99d49e86e8f",
+          "size_bytes": 14258573,
+          "url": "https://download.pytorch.org/models/mobilenet_v2-7ebf99e0.pth"
+        }
+      },
+      "development_split_manifest_sha256": "12f2eca66411719680e6da0659a36e45e9def46cdf9e683e3d0f3e7cc70fb59a",
+      "development_image_manifest_sha256": "06d27664abba6e1de274851deca9b263cf5836aecca434f112205607dd70d7d8"
+    }
+  },
+  {
+    "experiment_id": "efficientnet_b0_no_flip_172a343a928e",
+    "artifact_provenance": {
+      "experiment_id": "efficientnet_b0_no_flip_172a343a928e",
+      "files": [
+        {
+          "path": "best_overall.pth",
+          "size_bytes": 25436258,
+          "sha256": "1b0a46b4db8eda4b01619215baa4ef8cfd6f75c211e1ea203cb8f2eec8e2071d"
+        },
+        {
+          "path": "best_phase1.pth",
+          "size_bytes": 16385979,
+          "sha256": "a41f993094a8aaea09947b830347ef0491dfbbe2b577f4030188753d774754c5"
+        },
+        {
+          "path": "best_phase2.pth",
+          "size_bytes": 25435835,
+          "sha256": "4ee139728d7e02df43c0cf5e55b6748d67520f738f1db8ae3d9a8aeb5dc4f798"
+        },
+        {
+          "path": "effective_config.json",
+          "size_bytes": 4633,
+          "sha256": "bbc35c5b46df49b28e7e1e57480006228a0830123bef3fe9dacc950e9a9e30c0"
+        },
+        {
+          "path": "environment.json",
+          "size_bytes": 2164,
+          "sha256": "43c1dcff2c1919a68e6ac55fc5939d2fe68c765046f20595fb4d3f788394c1d3"
+        },
+        {
+          "path": "experiment_summary.json",
+          "size_bytes": 332,
+          "sha256": "ead7bab08bb2a2ae9219cc5b7cb653cb51ff97b25ffe53feb952067df878a306"
+        },
+        {
+          "path": "latest_checkpoint.pth",
+          "size_bytes": 25438565,
+          "sha256": "854381f06a6380fd1c5c5d3d2bf497015ebfeb0423f0e5ec61034d3aa29ba31a"
+        },
+        {
+          "path": "training_history.csv",
+          "size_bytes": 3086,
+          "sha256": "4985acf1d04b514431e6c6ca2a614d9bea3aa318fb2eaf2467c55f3e590bf679"
+        }
+      ]
+    },
+    "environment": {
+      "python": "3.13.16",
+      "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_thread_count": 2,
+      "ram_total_bytes": 33658155008,
+      "gpu_model": "Tesla T4",
+      "gpu_memory_bytes": 15636037632,
+      "logical_cpu_count": 4,
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130",
+      "numpy": "2.1.3",
+      "pillow": "13.0.0",
+      "project": "0.1.0",
+      "cuda_available": true,
+      "cuda_version": "13.0",
+      "cuda_devices": [
+        "Tesla T4",
+        "Tesla T4"
+      ],
+      "requested_device": "cuda:0",
+      "git_commit": null,
+      "git_commit_status": "not_in_git_worktree",
+      "git_worktree_dirty": null,
+      "git_worktree_status": "not_checked",
+      "source_git_commit": "862b348bd0123006a8977fa732a9ef9b67d1b305",
+      "source_manifest_sha256": "60aae9e07cfd75a42bf6d176dc111735a50ee85a41dea3fe8492389a11550423",
+      "original_source_config_sha256": "42bc40bbdfd24a33a13ed81b16327f26d452553195caeb090e280aaeab3297ed",
+      "kaggle_gpu_name": "Tesla T4",
+      "kaggle_cuda_version": "13.0",
+      "deployment_source_manifest_sha256": "60aae9e07cfd75a42bf6d176dc111735a50ee85a41dea3fe8492389a11550423",
+      "verified_pretrained_weights": {
+        "resnet18": {
+          "filename": "resnet18-f37072fd.pth",
+          "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+          "size_bytes": 46830571,
+          "url": "https://download.pytorch.org/models/resnet18-f37072fd.pth"
+        },
+        "efficientnet_b0": {
+          "filename": "efficientnet_b0_rwightman-7f5810bc.pth",
+          "sha256": "7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934",
+          "size_bytes": 21444401,
+          "url": "https://download.pytorch.org/models/efficientnet_b0_rwightman-7f5810bc.pth"
+        },
+        "mobilenet_v2": {
+          "filename": "mobilenet_v2-7ebf99e0.pth",
+          "sha256": "7ebf99e03e254b273379b23edca7ec0da9f48273b23a332b93c1c99d49e86e8f",
+          "size_bytes": 14258573,
+          "url": "https://download.pytorch.org/models/mobilenet_v2-7ebf99e0.pth"
+        }
+      },
+      "development_split_manifest_sha256": "12f2eca66411719680e6da0659a36e45e9def46cdf9e683e3d0f3e7cc70fb59a",
+      "development_image_manifest_sha256": "06d27664abba6e1de274851deca9b263cf5836aecca434f112205607dd70d7d8"
+    }
+  },
+  {
+    "experiment_id": "efficientnet_b0_horizontal_flip_6a975bd7d674",
+    "artifact_provenance": {
+      "experiment_id": "efficientnet_b0_horizontal_flip_6a975bd7d674",
+      "files": [
+        {
+          "path": "best_overall.pth",
+          "size_bytes": 25436322,
+          "sha256": "b2e48ada981ee95a57c69093036e6ba72d19a80a09e388bfc3c2bc8bba57d3e6"
+        },
+        {
+          "path": "best_phase1.pth",
+          "size_bytes": 16385979,
+          "sha256": "d5d68159083fb2a658903f312c6480ae83ba791796c457d4feb5f6fbcf3423ed"
+        },
+        {
+          "path": "best_phase2.pth",
+          "size_bytes": 25435899,
+          "sha256": "5dbd6633096c8ccf7a8dbb537bc807ee1f83f9c7b6b9a5369994b7cd9fa53845"
+        },
+        {
+          "path": "effective_config.json",
+          "size_bytes": 4640,
+          "sha256": "c718c88060a39bd4194a30ddd841d419f2af70b92fd460e70a982df8d73a8272"
+        },
+        {
+          "path": "environment.json",
+          "size_bytes": 2164,
+          "sha256": "43c1dcff2c1919a68e6ac55fc5939d2fe68c765046f20595fb4d3f788394c1d3"
+        },
+        {
+          "path": "experiment_summary.json",
+          "size_bytes": 339,
+          "sha256": "2e875759d891f17884f71d7a0a81f633a48d7e1ed6106e73fec53869bf92709e"
+        },
+        {
+          "path": "latest_checkpoint.pth",
+          "size_bytes": 25438565,
+          "sha256": "c6f39282219b29fb4ee502c923ea5dd090b93d4ad3480f7d6f5d0192c5ba0bdd"
+        },
+        {
+          "path": "training_history.csv",
+          "size_bytes": 3190,
+          "sha256": "c11a8b2e4f84f6278ecbee2a87ce271b06528e01472f253a83c4d123b9064725"
+        }
+      ]
+    },
+    "environment": {
+      "python": "3.13.16",
+      "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_thread_count": 2,
+      "ram_total_bytes": 33658155008,
+      "gpu_model": "Tesla T4",
+      "gpu_memory_bytes": 15636037632,
+      "logical_cpu_count": 4,
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130",
+      "numpy": "2.1.3",
+      "pillow": "13.0.0",
+      "project": "0.1.0",
+      "cuda_available": true,
+      "cuda_version": "13.0",
+      "cuda_devices": [
+        "Tesla T4",
+        "Tesla T4"
+      ],
+      "requested_device": "cuda:0",
+      "git_commit": null,
+      "git_commit_status": "not_in_git_worktree",
+      "git_worktree_dirty": null,
+      "git_worktree_status": "not_checked",
+      "source_git_commit": "862b348bd0123006a8977fa732a9ef9b67d1b305",
+      "source_manifest_sha256": "60aae9e07cfd75a42bf6d176dc111735a50ee85a41dea3fe8492389a11550423",
+      "original_source_config_sha256": "42bc40bbdfd24a33a13ed81b16327f26d452553195caeb090e280aaeab3297ed",
+      "kaggle_gpu_name": "Tesla T4",
+      "kaggle_cuda_version": "13.0",
+      "deployment_source_manifest_sha256": "60aae9e07cfd75a42bf6d176dc111735a50ee85a41dea3fe8492389a11550423",
+      "verified_pretrained_weights": {
+        "resnet18": {
+          "filename": "resnet18-f37072fd.pth",
+          "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+          "size_bytes": 46830571,
+          "url": "https://download.pytorch.org/models/resnet18-f37072fd.pth"
+        },
+        "efficientnet_b0": {
+          "filename": "efficientnet_b0_rwightman-7f5810bc.pth",
+          "sha256": "7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934",
+          "size_bytes": 21444401,
+          "url": "https://download.pytorch.org/models/efficientnet_b0_rwightman-7f5810bc.pth"
+        },
+        "mobilenet_v2": {
+          "filename": "mobilenet_v2-7ebf99e0.pth",
+          "sha256": "7ebf99e03e254b273379b23edca7ec0da9f48273b23a332b93c1c99d49e86e8f",
+          "size_bytes": 14258573,
+          "url": "https://download.pytorch.org/models/mobilenet_v2-7ebf99e0.pth"
+        }
+      },
+      "development_split_manifest_sha256": "12f2eca66411719680e6da0659a36e45e9def46cdf9e683e3d0f3e7cc70fb59a",
+      "development_image_manifest_sha256": "06d27664abba6e1de274851deca9b263cf5836aecca434f112205607dd70d7d8"
+    }
+  },
+  {
+    "experiment_id": "mobilenet_v2_no_flip_42c7dd238088",
+    "artifact_provenance": {
+      "experiment_id": "mobilenet_v2_no_flip_42c7dd238088",
+      "files": [
+        {
+          "path": "best_overall.pth",
+          "size_bytes": 16295112,
+          "sha256": "dee7bf8508e7fe67824c4e74b100cbd5e9b9242dc586a8d61dcd743209e97a96"
+        },
+        {
+          "path": "best_phase1.pth",
+          "size_bytes": 9194971,
+          "sha256": "ef9d206d520a8dbe41320c96f0c631be181601110d4d3f012c664be09ae78d6f"
+        },
+        {
+          "path": "best_phase2.pth",
+          "size_bytes": 16294747,
+          "sha256": "5883976f1fc25801e0fc06d1730f1079997ca0d839c782353d2f8b7ccd894e29"
+        },
+        {
+          "path": "effective_config.json",
+          "size_bytes": 4627,
+          "sha256": "4cd0428acd442274de51d38c2600a9c51dfc6d5351f9b93308fe92360807d60f"
+        },
+        {
+          "path": "environment.json",
+          "size_bytes": 2164,
+          "sha256": "43c1dcff2c1919a68e6ac55fc5939d2fe68c765046f20595fb4d3f788394c1d3"
+        },
+        {
+          "path": "experiment_summary.json",
+          "size_bytes": 325,
+          "sha256": "4ed381ee614a118fbecfd2a4ee48b7579ac0cbb0a186e17ab62cc634a6573fab"
+        },
+        {
+          "path": "latest_checkpoint.pth",
+          "size_bytes": 16296937,
+          "sha256": "bc1fef1107630c946dd86d0163a21c72d334e8f146d9ecd65f74f708e4a876c2"
+        },
+        {
+          "path": "training_history.csv",
+          "size_bytes": 2988,
+          "sha256": "53703400b96d6dda0c28f14b9ecc2ccd28ca2a3fe59afc16328b01a8c3a8d806"
+        }
+      ]
+    },
+    "environment": {
+      "python": "3.13.16",
+      "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_thread_count": 2,
+      "ram_total_bytes": 33658155008,
+      "gpu_model": "Tesla T4",
+      "gpu_memory_bytes": 15636037632,
+      "logical_cpu_count": 4,
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130",
+      "numpy": "2.1.3",
+      "pillow": "13.0.0",
+      "project": "0.1.0",
+      "cuda_available": true,
+      "cuda_version": "13.0",
+      "cuda_devices": [
+        "Tesla T4",
+        "Tesla T4"
+      ],
+      "requested_device": "cuda:0",
+      "git_commit": null,
+      "git_commit_status": "not_in_git_worktree",
+      "git_worktree_dirty": null,
+      "git_worktree_status": "not_checked",
+      "source_git_commit": "862b348bd0123006a8977fa732a9ef9b67d1b305",
+      "source_manifest_sha256": "60aae9e07cfd75a42bf6d176dc111735a50ee85a41dea3fe8492389a11550423",
+      "original_source_config_sha256": "42bc40bbdfd24a33a13ed81b16327f26d452553195caeb090e280aaeab3297ed",
+      "kaggle_gpu_name": "Tesla T4",
+      "kaggle_cuda_version": "13.0",
+      "deployment_source_manifest_sha256": "60aae9e07cfd75a42bf6d176dc111735a50ee85a41dea3fe8492389a11550423",
+      "verified_pretrained_weights": {
+        "resnet18": {
+          "filename": "resnet18-f37072fd.pth",
+          "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+          "size_bytes": 46830571,
+          "url": "https://download.pytorch.org/models/resnet18-f37072fd.pth"
+        },
+        "efficientnet_b0": {
+          "filename": "efficientnet_b0_rwightman-7f5810bc.pth",
+          "sha256": "7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934",
+          "size_bytes": 21444401,
+          "url": "https://download.pytorch.org/models/efficientnet_b0_rwightman-7f5810bc.pth"
+        },
+        "mobilenet_v2": {
+          "filename": "mobilenet_v2-7ebf99e0.pth",
+          "sha256": "7ebf99e03e254b273379b23edca7ec0da9f48273b23a332b93c1c99d49e86e8f",
+          "size_bytes": 14258573,
+          "url": "https://download.pytorch.org/models/mobilenet_v2-7ebf99e0.pth"
+        }
+      },
+      "development_split_manifest_sha256": "12f2eca66411719680e6da0659a36e45e9def46cdf9e683e3d0f3e7cc70fb59a",
+      "development_image_manifest_sha256": "06d27664abba6e1de274851deca9b263cf5836aecca434f112205607dd70d7d8"
+    }
+  },
+  {
+    "experiment_id": "mobilenet_v2_horizontal_flip_98e1f9823674",
+    "artifact_provenance": {
+      "experiment_id": "mobilenet_v2_horizontal_flip_98e1f9823674",
+      "files": [
+        {
+          "path": "best_overall.pth",
+          "size_bytes": 16295112,
+          "sha256": "aaae3fee9efdd06caa197f26bc85a475f1e99f67608c5b365c85f4654de3a168"
+        },
+        {
+          "path": "best_phase1.pth",
+          "size_bytes": 9195035,
+          "sha256": "0e48eb7aa46df6909c431200ef5403747e6cc00f13d673f4eac9016039aa389b"
+        },
+        {
+          "path": "best_phase2.pth",
+          "size_bytes": 16294747,
+          "sha256": "b65ef33b1cae24ca463d1bd5daa92a964b31371d1f39a6dcc45b28b734665b5f"
+        },
+        {
+          "path": "effective_config.json",
+          "size_bytes": 4634,
+          "sha256": "0b5a15fee20e055e5664b06f494b69cc4a58fd019a0d92f260d1edf874140610"
+        },
+        {
+          "path": "environment.json",
+          "size_bytes": 2164,
+          "sha256": "43c1dcff2c1919a68e6ac55fc5939d2fe68c765046f20595fb4d3f788394c1d3"
+        },
+        {
+          "path": "experiment_summary.json",
+          "size_bytes": 333,
+          "sha256": "5f3758a807be00132508c650111fdce61d002beff4411454c4552090c94cc1ba"
+        },
+        {
+          "path": "latest_checkpoint.pth",
+          "size_bytes": 16296937,
+          "sha256": "72d036bfa5e426af00c10e42718c046388f87c673f40084375797fc5290ab8ab"
+        },
+        {
+          "path": "training_history.csv",
+          "size_bytes": 3086,
+          "sha256": "ca56e7044ba2cf2aca7ba2bd672e37d2d22bb0339ef315a9a1ff4c34be3641cc"
+        }
+      ]
+    },
+    "environment": {
+      "python": "3.13.16",
+      "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+      "processor": "x86_64",
+      "cpu_thread_count": 2,
+      "ram_total_bytes": 33658155008,
+      "gpu_model": "Tesla T4",
+      "gpu_memory_bytes": 15636037632,
+      "logical_cpu_count": 4,
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130",
+      "numpy": "2.1.3",
+      "pillow": "13.0.0",
+      "project": "0.1.0",
+      "cuda_available": true,
+      "cuda_version": "13.0",
+      "cuda_devices": [
+        "Tesla T4",
+        "Tesla T4"
+      ],
+      "requested_device": "cuda:0",
+      "git_commit": null,
+      "git_commit_status": "not_in_git_worktree",
+      "git_worktree_dirty": null,
+      "git_worktree_status": "not_checked",
+      "source_git_commit": "862b348bd0123006a8977fa732a9ef9b67d1b305",
+      "source_manifest_sha256": "60aae9e07cfd75a42bf6d176dc111735a50ee85a41dea3fe8492389a11550423",
+      "original_source_config_sha256": "42bc40bbdfd24a33a13ed81b16327f26d452553195caeb090e280aaeab3297ed",
+      "kaggle_gpu_name": "Tesla T4",
+      "kaggle_cuda_version": "13.0",
+      "deployment_source_manifest_sha256": "60aae9e07cfd75a42bf6d176dc111735a50ee85a41dea3fe8492389a11550423",
+      "verified_pretrained_weights": {
+        "resnet18": {
+          "filename": "resnet18-f37072fd.pth",
+          "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+          "size_bytes": 46830571,
+          "url": "https://download.pytorch.org/models/resnet18-f37072fd.pth"
+        },
+        "efficientnet_b0": {
+          "filename": "efficientnet_b0_rwightman-7f5810bc.pth",
+          "sha256": "7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934",
+          "size_bytes": 21444401,
+          "url": "https://download.pytorch.org/models/efficientnet_b0_rwightman-7f5810bc.pth"
+        },
+        "mobilenet_v2": {
+          "filename": "mobilenet_v2-7ebf99e0.pth",
+          "sha256": "7ebf99e03e254b273379b23edca7ec0da9f48273b23a332b93c1c99d49e86e8f",
+          "size_bytes": 14258573,
+          "url": "https://download.pytorch.org/models/mobilenet_v2-7ebf99e0.pth"
+        }
+      },
+      "development_split_manifest_sha256": "12f2eca66411719680e6da0659a36e45e9def46cdf9e683e3d0f3e7cc70fb59a",
+      "development_image_manifest_sha256": "06d27664abba6e1de274851deca9b263cf5836aecca434f112205607dd70d7d8"
+    }
+  }
+]

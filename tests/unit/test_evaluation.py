@@ -2,6 +2,7 @@
 
 import csv
 import json
+import math
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -13,6 +14,7 @@ from cardiomegaly.evaluation.comparison import (
     export_comparison_csv,
 )
 from cardiomegaly.evaluation.metrics import (
+    calculate_calibration_metrics,
     calculate_metrics,
     precision_recall_curve_data,
     roc_curve_data,
@@ -53,12 +55,31 @@ class ClassificationMetricTests(unittest.TestCase):
             ((1, 1), (0, 2)),
         )
 
+    def test_fixed_bin_calibration_metrics(self) -> None:
+        metrics = calculate_calibration_metrics(self.labels, self.probabilities)
+
+        self.assertAlmostEqual(metrics.expected_calibration_error, 0.125)
+        self.assertAlmostEqual(metrics.maximum_calibration_error, 0.15)
+        self.assertAlmostEqual(metrics.brier_score, 0.1675)
+        self.assertAlmostEqual(
+            metrics.log_loss,
+            -(
+                math.log(0.9)
+                + math.log(0.3)
+                + math.log(0.6)
+                + math.log(0.9)
+            )
+            / 4,
+        )
+        self.assertEqual(metrics.bin_count, 10)
+
     def test_prediction_groups_include_tp_tn_fp_fn(self) -> None:
         records = build_prediction_records(
             image_ids=("a", "b", "c", "d"),
             relative_paths=("a.png", "b.png", "c.png", "d.png"),
             true_labels=self.labels,
             probabilities=self.probabilities,
+            raw_logits=torch.tensor([-2.0, 1.0, 0.4, 3.0]),
             threshold=0.5,
             threshold_provenance="primary_protocol",
         )
@@ -68,6 +89,10 @@ class ClassificationMetricTests(unittest.TestCase):
             ["TN", "FP", "TP", "TP"],
         )
         self.assertEqual([record.predicted_label for record in records], [0, 1, 1, 1])
+        self.assertEqual(records[0].raw_logit, -2.0)
+        self.assertEqual(records[1].raw_logit, 1.0)
+        self.assertAlmostEqual(records[2].raw_logit, 0.4)
+        self.assertEqual(records[3].raw_logit, 3.0)
 
     def test_curves_and_average_precision(self) -> None:
         roc = roc_curve_data(self.labels, self.probabilities)
@@ -153,6 +178,7 @@ class ClassificationMetricTests(unittest.TestCase):
             ),
             true_labels=self.labels,
             probabilities=self.probabilities,
+            raw_logits=torch.tensor([-2.0, 1.0, 0.4, 3.0]),
             threshold=0.5,
             threshold_provenance="primary_protocol",
         )
@@ -190,6 +216,7 @@ class ClassificationMetricTests(unittest.TestCase):
             self.assertEqual(exported[0]["image_id"], "image-1")
             self.assertEqual(exported[0]["relative_path"], "folder/a.png")
             self.assertEqual(exported[0]["classification_threshold"], "0.5")
+            self.assertEqual(exported[0]["raw_logit"], "-2")
             with comparison_path.open(encoding="utf-8", newline="") as comparison_file:
                 comparison_rows = list(csv.DictReader(comparison_file))
             self.assertEqual(len(comparison_rows), 6)

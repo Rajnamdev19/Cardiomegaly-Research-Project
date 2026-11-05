@@ -22,6 +22,7 @@ PREDICTION_COLUMNS = (
     "image_id",
     "relative_path",
     "true_label",
+    "raw_logit",
     "predicted_probability",
     "predicted_label",
     "classification_threshold",
@@ -40,6 +41,7 @@ class PredictionRecord:
     predicted_label: int
     classification_threshold: float
     prediction_group: str
+    raw_logit: float | None = None
 
 
 @dataclass(frozen=True)
@@ -58,6 +60,7 @@ def build_prediction_records(
     relative_paths: tuple[str, ...] | list[str],
     true_labels: Tensor,
     probabilities: Tensor,
+    raw_logits: Tensor | None = None,
     threshold: float = PRIMARY_THRESHOLD,
     threshold_provenance: str,
 ) -> list[PredictionRecord]:
@@ -67,18 +70,23 @@ def build_prediction_records(
         raise ValueError("threshold_provenance must be explicitly provided")
     labels = _vector(true_labels, "true_labels")
     scores = _vector(probabilities, "probabilities")
+    logits = None if raw_logits is None else _vector(raw_logits, "raw_logits")
     if len(image_ids) != len(relative_paths) or len(image_ids) != labels.numel():
         raise ValueError("image IDs, paths, labels, and probabilities must align")
     if scores.numel() != labels.numel():
         raise ValueError("image IDs, paths, labels, and probabilities must align")
+    if logits is not None and logits.numel() != labels.numel():
+        raise ValueError("raw logits must align with image IDs, labels, and scores")
     if not torch.all((labels == 0) | (labels == 1)):
         raise ValueError("true_labels must contain only 0 and 1")
     if not torch.isfinite(scores).all() or not torch.all((scores >= 0) & (scores <= 1)):
         raise ValueError("probabilities must be finite and between 0 and 1")
+    if logits is not None and not torch.isfinite(logits).all():
+        raise ValueError("raw logits must be finite")
 
     records: list[PredictionRecord] = []
-    for image_id, relative_path, label, probability in zip(
-        image_ids, relative_paths, labels, scores, strict=True
+    for index, (image_id, relative_path, label, probability) in enumerate(
+        zip(image_ids, relative_paths, labels, scores, strict=True)
     ):
         if not image_id or not relative_path:
             raise ValueError("image IDs and relative paths must not be empty")
@@ -102,6 +110,7 @@ def build_prediction_records(
                 predicted_label=predicted,
                 classification_threshold=threshold,
                 prediction_group=group,
+                raw_logit=None if logits is None else float(logits[index]),
             )
         )
     return records
@@ -124,6 +133,11 @@ def export_predictions_csv(
                         "image_id": record.image_id,
                         "relative_path": record.relative_path,
                         "true_label": record.true_label,
+                        "raw_logit": (
+                            ""
+                            if record.raw_logit is None
+                            else format(record.raw_logit, ".17g")
+                        ),
                         "predicted_probability": format(
                             record.predicted_probability, ".17g"
                         ),
@@ -186,6 +200,7 @@ def _partition_predictions(
     model.to(torch.device(device))
     model.eval()
     labels_seen: list[Tensor] = []
+    logits_seen: list[Tensor] = []
     probabilities_seen: list[Tensor] = []
     with torch.inference_mode():
         for inputs, labels in data_loader:
@@ -194,6 +209,7 @@ def _partition_predictions(
             if not torch.isfinite(logits).all():
                 raise ValueError("Model produced non-finite logits")
             labels_seen.append(labels.detach().reshape(-1).cpu())
+            logits_seen.append(logits.detach().reshape(-1).cpu())
             probabilities_seen.append(torch.sigmoid(logits.reshape(-1)).cpu())
     if not labels_seen:
         raise ValueError("Evaluation loader produced no samples")
@@ -224,6 +240,7 @@ def _partition_predictions(
         relative_paths=relative_paths,
         true_labels=labels,
         probabilities=probabilities,
+        raw_logits=torch.cat(logits_seen),
         threshold=threshold,
         threshold_provenance=threshold_provenance,
     )

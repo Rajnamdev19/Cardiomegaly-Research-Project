@@ -1,0 +1,7 @@
+﻿experiment_id,architecture,horizontal_flip_enabled,best_validation_roc_auc,best_validation_loss,epochs_recorded,best_checkpoint,test_evaluated,seed,batch_size,initialization,history_rows,best_auc_matches_history
+resnet18_no_flip_84379f5ec71e,resnet18,False,0.82406054703352,0.8073763933267679,15,best_overall.pth,False,42,32,imagenet,15,True
+resnet18_horizontal_flip_06a436565256,resnet18,True,0.8054946838730622,0.7139675821269955,15,best_overall.pth,False,42,32,imagenet,15,True
+efficientnet_b0_no_flip_172a343a928e,efficientnet_b0,False,0.7964856748640532,0.5531080123540517,15,best_overall.pth,False,42,32,imagenet,15,True
+efficientnet_b0_horizontal_flip_6a975bd7d674,efficientnet_b0,True,0.7977842707572438,0.5600457191467285,15,best_overall.pth,False,42,32,imagenet,15,True
+mobilenet_v2_no_flip_42c7dd238088,mobilenet_v2,False,0.792427562697833,0.5594673403748521,15,best_overall.pth,False,42,32,imagenet,15,True
+mobilenet_v2_horizontal_flip_98e1f9823674,mobilenet_v2,True,0.7856505153802451,0.5601450478708422,15,best_overall.pth,False,42,32,imagenet,15,True
