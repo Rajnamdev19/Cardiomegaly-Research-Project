@@ -4,19 +4,25 @@ This repository implements a controlled research pipeline for comparing
 ResNet18, EfficientNet-B0, and MobileNetV2 on binary cardiomegaly
 classification from chest X-rays. The protocol evaluates diagnostic
 performance, computational efficiency, and explainability separately; it does
-not combine them into a composite score. The infrastructure is implemented,
-but no research training or final-test evaluation has been performed.
+not combine them into a composite score. Research training and the frozen
+Stage 13 test evaluation are complete. Stage 14, Research Paper Preparation,
+is in progress; see [`RESEARCH_LOG.md`](RESEARCH_LOG.md) for the authoritative
+14-stage status and evidence links.
 
 **Research software only. Not for clinical use or diagnosis.**
 
-## Current status
+## Current research status
 
-Milestones 0–12 are implemented. The software is awaiting human
-release-readiness review. Patient-level overlap remains unknown and the split
-unit is image; model architectures and training code exist, but no research
-models have been trained. No repository license has been declared, and the
-dataset's license and redistribution rights remain unverified. See
-[`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md).
+Stages 1–13 are complete; Stage 14 is in progress. ResNet18 without horizontal
+flip is the approved primary model, and EfficientNet-B0 without horizontal
+flip is the approved secondary model. Stage 13 evaluated all six frozen
+conditions; its report and provenance are linked from [`RESEARCH_LOG.md`](RESEARCH_LOG.md).
+Patient-level independence remains unknown. Dataset identity and label
+provenance are uncertain, and external and clinical validation have not been
+performed. See [`PROJECT_MASTER_REFERENCE.md`](PROJECT_MASTER_REFERENCE.md)
+for the documentation hierarchy. Engineering milestone notes in
+[`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) are historical records, not
+the current research-stage ledger.
 
 ## Dataset
 
@@ -24,10 +30,10 @@ The local dataset was audited at `cardiomegaly_set/cardiomegaly_set/`; keep
 the raw data immutable and out of version control. The dataset source
 specified by the protocol is
 [Zenodo record 17937122](https://doi.org/10.5281/zenodo.17937122). The audit
-found 5,552 valid 128 x 128 grayscale PNGs and no exact duplicates. The input
-mapping is `true` → positive and `false` → negative, based on reported
-external-publication context; archive identity, label semantics, license, and
-patient-level split integrity remain unverified. See
+found 5,552 valid 128 x 128 grayscale PNGs and no exact duplicates. The operational input mapping is `true` → positive and `false` → negative,
+based on reported external-publication context. This does not establish that
+the negative class is clinically normal. Archive identity, label provenance,
+license, and patient-level split integrity remain uncertain. See
 [`docs/data_card.md`](docs/data_card.md).
 
 ## Setup
@@ -67,12 +73,12 @@ resolve open methodological decisions using test results.
 
 ## Experimental workflow
 
-Milestones and completion status are tracked in
-[`docs/implementation_plan.md`](docs/implementation_plan.md). The dataset
-audit and split verification are complete. Patient overlap remains unknown,
-so no patient-level independence claim is justified. Research training is
-not yet run; test evaluation requires all six completed experiment records,
-a verified experiment lock, and explicit final-test authorization.
+The fixed research roadmap and its completion status are tracked in
+[`RESEARCH_LOG.md`](RESEARCH_LOG.md); engineering milestones are listed in
+[`docs/implementation_plan.md`](docs/implementation_plan.md). Patient overlap
+remains unknown, so no patient-level independence claim is justified. The
+Stage 13 evaluation is complete and must not be rerun or changed; its frozen
+results and provenance are preserved and linked from the research log.
 
 No standalone training command is provided; training is exposed through the
 Python API. The following dataset audit is read-only and writes new reports

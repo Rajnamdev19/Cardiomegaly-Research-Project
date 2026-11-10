@@ -114,17 +114,15 @@ not read. `results/` had 300 files at inventory time.
   `results/final_test_authorization.json`,
   `MODEL_SELECTION_DECISION.md`.
 
-## Scope and known stale descriptions
+## Scope and documentation hierarchy
 
-The root `README.md`, `docs/PROJECT_STATUS.md`, `docs/model_card.md`,
-`docs/experiment_log.md`, `MODEL_SELECTION_DECISION.md`, and parts of
-`docs/methodology.md` include pre-experiment status text (for example, no
-research training or Stage 13 not started). The current user-approved stage
-record is `RESEARCH_LOG.md`: Stages 1–13 complete and Stage 14 not started.
-Do not treat historical status paragraphs as current execution evidence.
-The model-selection decision also says detailed report copies/backups were
-unverified and Stage 13 not started; this is superseded by later verified
-artifacts and the research log, but has not been edited.
+The authoritative status is `RESEARCH_LOG.md`: Stages 1–13 are complete and
+Stage 14, Research Paper Preparation, is in progress. The Stage 12 selection
+decision is preserved in `MODEL_SELECTION_DECISION.md`; Stage 13 execution
+and results are in the report linked from the research log. Historical
+validation summaries and engineering milestone entries retain statements
+that were accurate at their recorded time; they are not current status
+claims. See `PROJECT_MASTER_REFERENCE.md` for the full reading hierarchy.
 
 No manuscript prose should claim patient-level independence, clinical
 validity, or verified source-dataset identity. Specific unresolved items are

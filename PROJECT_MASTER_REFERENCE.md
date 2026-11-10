@@ -1,15 +1,37 @@
 # Cardiomegaly Project Master Reference
 
-This index organizes the read-only Stage 14 preparation audit. It is not a
-manuscript and does not replace the approved 14-stage roadmap. The active
-roadmap is in [`RESEARCH_LOG.md`](./RESEARCH_LOG.md): Stages 1–13
-COMPLETE; Stage 14 NOT STARTED.
+This index organizes Stage 14 Research Paper Preparation. It is not a
+manuscript and does not replace the approved 14-stage roadmap. The
+authoritative stage ledger is [`RESEARCH_LOG.md`](./RESEARCH_LOG.md): Stages
+1–13 COMPLETE; Stage 14 IN PROGRESS.
+
+## Documentation hierarchy
+
+1. [`RESEARCH_LOG.md`](./RESEARCH_LOG.md) is authoritative for the fixed
+   14-stage roadmap, stage status, and evidence/provenance links.
+2. Machine-readable manifests and outputs, plus their verified backups, are
+   primary evidence for counts, results, and reproducibility. The research
+   log identifies the relevant artifacts; do not rerun Stage 13.
+3. [`MODEL_SELECTION_DECISION.md`](./MODEL_SELECTION_DECISION.md) preserves
+   the Stage 12 model-selection decision and frozen test protocol. Stage 13
+   execution and results are recorded in the report linked from the research
+   log.
+4. [`docs/methodology.md`](./docs/methodology.md) and
+   [`configs/experiment.toml`](./configs/experiment.toml) describe the
+   methodology and configuration, not stage status or result authority.
+5. The manuscript-preparation documents synthesize evidence for Stage 14;
+   verify their claims against the artifacts above before publication.
+6. [`README.md`](./README.md) is the user-facing overview.
+   [`docs/PROJECT_STATUS.md`](./docs/PROJECT_STATUS.md) and
+   [`docs/implementation_plan.md`](./docs/implementation_plan.md) retain
+   historical engineering-milestone records and are not current research
+   status authorities.
 
 ## Reading order
 
 1. [`00_complete_project_structure.md`](./docs/manuscript_preparation/00_complete_project_structure.md) —
    repository/Git state, directory purposes, generated and ignored areas,
-   catalogue, and stale documentation warnings.
+   catalogue, and historical documentation context.
 2. [`01_dataset_and_data_provenance.md`](./docs/manuscript_preparation/01_dataset_and_data_provenance.md) —
    dataset source evidence, split, label semantics, IDs, manifests, and
    patient-identity limitations.
@@ -71,8 +93,8 @@ COMPLETE; Stage 14 NOT STARTED.
 3. Frozen protocol/configuration and source implementation.
 4. User-approved research log for stage completion and user-provided
    confirmations (for example, second-laptop copy).
-5. Historical README/status documents; these may predate execution and must
-   not override later artifacts.
+5. Historical milestone notes and validation-phase summaries, which describe
+   their recorded point in time and must not override later evidence.
 
 Keep three Stage 13 artifact classes distinct:
 
@@ -95,10 +117,9 @@ It contains no image or checkpoint payloads.
 - The local archive's source identity, label semantics, license, and
   redistribution rights are not independently established by the available
   records.
-- `MODEL_SELECTION_DECISION.md` still carries an outdated Stage 13
-  not-started statement and stale “local backup unverified” wording. Use the
-  artifacts and `RESEARCH_LOG.md` for current status; do not silently edit or
-  cite stale lines as present status.
+- The Stage 13 authorization wording in `MODEL_SELECTION_DECISION.md` is a
+  historical protocol snapshot. Stage 13 is complete; use the execution
+  report linked in `RESEARCH_LOG.md` for its outcome and results.
 - No document in this directory is publication-ready scientific prose. Check
   every numerical value against the linked machine-readable artifact before
   submission.

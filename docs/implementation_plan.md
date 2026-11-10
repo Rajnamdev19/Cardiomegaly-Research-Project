@@ -1,7 +1,10 @@
 # Implementation plan
 
-Milestones are sequential. Dataset-dependent model work remains blocked until
-the audit and split checks are complete.
+This is the historical engineering implementation plan, not the fixed
+14-stage research roadmap or a source of current stage status. Its original
+dataset-audit and split-verification prerequisites are complete. See
+[`../RESEARCH_LOG.md`](../RESEARCH_LOG.md) for the authoritative research
+ledger and current evidence.
 
 | Milestone | Objective and acceptance criteria |
 |---|---|
@@ -19,9 +22,10 @@ the audit and split checks are complete.
 | 11. Visualization and reporting | Generate diagnostic, efficiency, Pareto, explainability, statistical, and reproducibility outputs without a composite score; report unavailable analyses explicitly and gate CAR on a frozen, hash-verified ROI. |
 | 12. Reproducibility and release | Verify documentation, licensing, artifact handling, tests, and traceability; prepare release without claiming clinical readiness. |
 
-## Current completion
+## Historical completion record
 
-Milestones 0–12 implementation work is complete and awaits human
-release-readiness review. This does not authorize distribution, research
-training, ROI approval, or final-test evaluation. No research model has been
-trained and no final-test evaluation has been run.
+The engineering milestones 0–12 were recorded complete at the time of this
+plan's last status update. The statements in that historical update about
+training and final-test evaluation predate the completed research runs and
+Stage 13 evaluation. They do not supersede `RESEARCH_LOG.md` or authorize
+rerunning Stage 13.

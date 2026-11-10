@@ -75,7 +75,10 @@ independent measurements.
 ## Limitations
 
 The current environment is CPU-only, so CUDA measurements are unavailable.
-No completed experiment directories or training histories are currently
-present; no training duration or selected research-checkpoint size is
-fabricated. The runner is intended for use after the execution environment is
-selected and six experiments are complete. No new dependency is proposed.
+When this decision was recorded, no completed experiment directories or
+training histories were available in the workspace; no training duration or
+selected research-checkpoint size was fabricated. The six research training
+conditions have since completed, with run artifacts and provenance indexed
+from [`../../RESEARCH_LOG.md`](../../RESEARCH_LOG.md). This decision specifies
+profiling methodology; it does not assert that every efficiency measurement
+has been performed. No new dependency is proposed.

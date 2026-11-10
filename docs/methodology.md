@@ -1,7 +1,11 @@
 # Methodology
 
-This document records the supplied research protocol. It is not evidence that
-the experiments have been run.
+This document records the supplied research protocol and its implementation.
+It is not the authority for stage status or result values; consult
+[`../RESEARCH_LOG.md`](../RESEARCH_LOG.md) and its linked reports for execution
+evidence. The approved six-condition training and frozen Stage 13 evaluation
+are complete. No inference or evaluation should be rerun to update this
+documentation.
 
 ## Dataset and split integrity
 
@@ -43,10 +47,10 @@ patient overlap is unknown, and the prescribed image-level fallback is in
 effect. Seed 42 is frozen as an implementation choice for this benchmark;
 the protocol did not specify a seed value.
 
-The dataset audit and split verification are complete. No research training
-has been performed; seed 42 remains an implementation choice rather than a
-protocol-specified value. Any future research execution requires human review
-of the outstanding protocol, dataset, and authorization limitations.
+The dataset audit and split verification are complete. Seed 42 remains an
+implementation choice rather than a protocol-specified value. Research
+execution and results are recorded in the research log and linked evidence;
+dataset provenance and patient-independence limitations remain in force.
 
 ## Preprocessing and augmentation
 
@@ -109,9 +113,11 @@ For each architecture and each horizontal-flip condition:
    `ReduceLROnPlateau` on validation loss.
 3. Select the checkpoint by validation ROC-AUC.
 
-These are planned experiment settings; Milestone 5 implements model
-construction and freeze controls; Milestone 6 implements their reusable
-training engine. The research methodology specifies
+These frozen experiment settings were used for the six archived training
+conditions; their run records and results are summarized in
+[`../RESEARCH_LOG.md`](../RESEARCH_LOG.md) and
+[`../MODEL_SELECTION_DECISION.md`](../MODEL_SELECTION_DECISION.md). The
+research methodology specifies
 `ReduceLROnPlateau` on validation loss but does not specify its parameters.
 Accordingly, these are explicit implementation decisions, shared by every
 architecture and augmentation condition: `mode="min"`, `factor=0.5`,

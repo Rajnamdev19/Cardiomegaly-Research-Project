@@ -1,8 +1,16 @@
-# Experiment log
+# Experiment log index
 
-No research training or final-test evaluation experiments have been run.
+Six research training conditions and the Stage 13 held-out test evaluation
+have been completed. This file is an index/template, not the complete run
+record: the stage ledger, approved model decision, results, and provenance
+are linked from [`../RESEARCH_LOG.md`](../RESEARCH_LOG.md) and
+[`../MODEL_SELECTION_DECISION.md`](../MODEL_SELECTION_DECISION.md). The
+validation export summary is a historical validation-phase record; its
+statement that test evaluation had not yet occurred predates Stage 13.
+
 Implementation tests use synthetic fixtures and are not research runs or
-research results.
+research results. Preserve original run records and result artifacts; do not
+overwrite them.
 
 | Run ID | Purpose | Configuration | Results | Decision |
 |---|---|---|---|---|

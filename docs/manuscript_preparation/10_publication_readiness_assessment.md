@@ -391,13 +391,12 @@ submission; it does not mean every item requires new model experiments.
 - **Missing or uncertain:** A final manuscript has not been drafted; exact
   dataset provenance, label construction, ethics, rights, demographics/site
   characteristics, full definitive citation for the derivative, and lawful
-  data/code availability statements remain unresolved. Historical project
-  documentation contains stale “not started/no training” text; the current
-  roadmap is `RESEARCH_LOG.md`. Some validation individual statistics are
-  summarized rather than reproduced in the preparation docs.
-- **Recommended action:** Before submission, reconcile historical status
-  statements in manuscript wording (do not silently edit research records),
-  verify every number against machine-readable outputs, include the
+  data/code availability statements remain unresolved. Historical milestone
+  notes remain time-scoped; the current roadmap is `RESEARCH_LOG.md`. Some
+  validation individual statistics are summarized rather than reproduced in
+  the preparation docs.
+- **Recommended action:** Before submission, verify every number against
+  machine-readable outputs, include the
   offline-ID-correction disclosure, provide a reporting checklist
   appropriate to the eventual venue/design, and prepare a reproducibility
   supplement from lawful artifacts only.

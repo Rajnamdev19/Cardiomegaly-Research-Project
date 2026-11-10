@@ -1,13 +1,14 @@
 # Final Model-Selection Decision — Approved
 
-**Status: APPROVED. Stage 12 is COMPLETE. Stage 13 is AUTHORIZED / NOT
-STARTED.**
+**Status: APPROVED. Stage 12 is COMPLETE. Stage 13 is COMPLETE; this document
+preserves its frozen authorization protocol.**
 
-This decision uses the detailed validation results reviewed from Kaggle
-outputs in the research execution history and supplied for this revision.
-Those result values are distinguished from their local report copies and
-backup, which were not verified in this workspace. No new performance
-estimates were computed for this document.
+This document records the approved Stage 12 model-selection decision and the
+frozen Stage 13 protocol. The validation results supporting selection were
+reviewed from Kaggle outputs. Stage 13 was subsequently completed; its
+execution, results, and provenance are recorded in the report linked from
+[`RESEARCH_LOG.md`](./RESEARCH_LOG.md). This decision record does not replace
+that report or alter the frozen selection.
 
 ## Evidence and provenance
 
@@ -15,18 +16,22 @@ The approved methodology and exploratory validation statistical plan were
 reviewed alongside the user-provided Kaggle results. The local archived
 experiment summary, [`analysis_summary.md`](./cloud/kaggle/experiment_exports/analysis_outputs/analysis_summary.md),
 independently states that six experiments have 15 completed history entries,
-the highest validation ROC-AUC is 0.824061 for ResNet18 without flip, and no
-held-out test evaluation was performed.
+the highest validation ROC-AUC is 0.824061 for ResNet18 without flip, and
+held-out test evaluation had not yet been performed when that validation
+summary was created.
 
-The detailed per-model performance, calibration, error-analysis, and
-statistical values below were supplied as verified results reviewed from
-Kaggle outputs. The corresponding report files were not present at their
-expected exact-name paths in the current local workspace, and this work did
-not verify the local consolidated backup contents. Therefore:
+At the time this Stage 12 decision was prepared, the detailed per-model
+performance, calibration, error-analysis, and statistical values below were
+supplied from results reviewed in Kaggle outputs; corresponding detailed
+reports were not present at their expected exact-name paths. This preserves
+the decision's original result provenance. Subsequent validation-backup and
+Stage 13 verification is recorded in [`RESEARCH_LOG.md`](./RESEARCH_LOG.md).
+Therefore:
 
 - The numbers are recorded as **Kaggle-reviewed, user-supplied results**.
-- Their local copies, file SHA-256 values, and backup completeness are **not
-  locally verified**.
+- This decision does not claim that its individual validation tables were
+  recomputed or independently hash-verified here; consult the verified
+  validation archives and manifests referenced by the research log.
 - The statistical summary includes no individual raw/adjusted p-values or
   numeric bootstrap limits; only the supplied family-level findings are
   recorded. Do not infer missing individual values.
@@ -34,8 +39,8 @@ not verify the local consolidated backup contents. Therefore:
   that record the `best_overall.pth` SHA-256 values listed in the test
   protocol below. All six provenance-recorded values were cross-checked
   against the successful Kaggle compatibility report and match. Checkpoint
-  bytes were not rehashed or loaded for this decision; Stage 13 must rehash
-  each checkpoint immediately before loading it.
+  bytes were not rehashed or loaded for the Stage 12 decision; the frozen
+  protocol required a pre-load rehash, completed and recorded for Stage 13.
 
 ## Validation performance comparison
 
@@ -145,9 +150,10 @@ clinical suitability.
 ## Frozen independent-test protocol
 
 The user approved this protocol and authorized Stage 13 evaluation of all
-six existing checkpoints on the 1,114 held-out test images. Stage 13 is
-**AUTHORIZED / NOT STARTED**. This documentation update did not access test
-data, load checkpoints, run inference, or modify model artifacts.
+six existing checkpoints on the 1,114 held-out test images. This section
+preserves the frozen authorization and procedure; Stage 13 is now
+**COMPLETE**. The resulting report and provenance are linked from
+[`RESEARCH_LOG.md`](./RESEARCH_LOG.md).
 
 ### Checkpoints
 
@@ -209,14 +215,7 @@ before loading it and fail closed on any mismatch.
 
 The user explicitly approved ResNet18 without horizontal flip as primary,
 EfficientNet-B0 without horizontal flip as secondary, and the frozen Stage 13
-protocol evaluating all six listed checkpoints on the 1,114-image held-out
-test dataset. Stage 12 is **COMPLETE**; Stage 13 is **AUTHORIZED / NOT
-STARTED**. The pre-load checkpoint rehash requirement remains mandatory.
-
-The detailed analysis results above were reviewed from Kaggle outputs; the
-exact detailed report files and consolidated analysis backup were not
-verified in this workspace. Provenance hashes were read from six local ZIP
-metadata files, but checkpoint bytes were not rehashed or loaded in this
-documentation task. Patient-level independence is **UNKNOWN**, and no
-independent test results exist. No clinical requirements or suitability
-claims are made.
+protocol evaluating all six listed checkpoints. Stage 12 and Stage 13 are
+**COMPLETE**. Stage 13 results and provenance are recorded in the linked
+execution report; test findings are image-level, and patient-level
+independence is **UNKNOWN**. No clinical suitability claims are made.

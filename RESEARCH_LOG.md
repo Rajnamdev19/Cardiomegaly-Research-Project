@@ -23,7 +23,7 @@ The stage names and order below are authoritative and are preserved exactly:
 11. Statistical comparative analysis — **COMPLETE**
 12. Final model-selection decision — **COMPLETE**
 13. Independent test evaluation — **COMPLETE**
-14. Research paper preparation — **NOT STARTED**
+14. Research paper preparation — **IN PROGRESS**
 
 Stage 13 evaluated all six approved checkpoints on the 1,114-image held-out
 test dataset under the frozen protocol in
@@ -32,7 +32,7 @@ originated in the first authorized inference attempt; canonical image IDs
 were corrected offline from the approved manifest, and the failed first
 attempt was preserved unchanged. The final report and analysis-output
 inventory hashes are recorded below. Stage 9 backup verification is
-complete; Stage 14 has NOT STARTED.
+complete; Stage 14 is IN PROGRESS.
 
 ## Stage evidence and record
 
@@ -301,12 +301,11 @@ complete; Stage 14 has NOT STARTED.
   establish patient-level independence or broader generalization. Test
   results did not change model selection or the frozen threshold.
 
-### Stage 14. Research paper preparation — NOT STARTED
+### Stage 14. Research paper preparation — IN PROGRESS
 
-- No paper claims, final tables, or final performance conclusions are
-  prepared by this log. Drafting must reflect the completed analyses and
-  limitations without overstating independence, significance, or clinical
-  applicability.
+- Documentation reconciliation and paper preparation are underway. Drafting
+  must reflect the completed analyses and limitations without overstating
+  independence, significance, or clinical applicability.
 
 ## Current-work restrictions and provenance
 

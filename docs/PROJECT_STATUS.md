@@ -1,17 +1,25 @@
 # Project status
 
-## Current milestone
+## Current research status
 
-Milestone 12: reproducibility, documentation, and release-readiness
-preparation implemented; human review pending. This is readiness for review,
-not permission to publish, distribute data/results, train research models, or
-evaluate the final test partition.
+The authoritative roadmap is the fixed 14-stage ledger in
+[`../RESEARCH_LOG.md`](../RESEARCH_LOG.md): Stages 1–13 are COMPLETE and Stage
+14, Research Paper Preparation, is IN PROGRESS. The approved primary model is
+ResNet18 without horizontal flip; the approved secondary model is
+EfficientNet-B0 without horizontal flip. Stage 13 test evaluation is complete
+and its outputs are preserved; do not rerun inference or alter its results.
 
-- Baseline at the start of Milestone 12: `c98c5c1` (Milestone 11); the
-  worktree was clean before this milestone's changes.
-- Current changes are uncommitted. No Git history was changed.
-- No research training, final-test access/evaluation, ROI approval/freeze, or
-  research-result generation was performed.
+Dataset identity and label provenance remain uncertain. Patient-level
+independence is UNKNOWN, and external and clinical validation have not been
+performed. This status document is an engineering-history record, not the
+authority for research-stage status or results.
+
+## Historical engineering milestone record (through Milestone 12)
+
+The following milestone entries preserve their recorded point-in-time state.
+Statements that research training or final-test evaluation had not occurred
+describe those earlier milestones and are superseded by the current status
+above and the evidence linked from `RESEARCH_LOG.md`.
 
 ## Historical reconnaissance findings (Milestone 0)
 
