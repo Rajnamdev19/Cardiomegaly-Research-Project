@@ -3,7 +3,6 @@
 \usepackage[T1]{fontenc}
 \usepackage{cite}
 \usepackage{graphicx}
-\usepackage{svg}
 \usepackage[caption=false,font=footnotesize]{subfig}
 \usepackage{url}
 \usepackage{microtype}
@@ -277,9 +276,9 @@ MobileNetV2, flip & 0.739309--0.792023 & 0.719561--0.792972 & 0.675045--0.727110
 
 Intervals are unadjusted 95\% percentile bootstrap intervals from 2,000 image-level resamples (seed 42). They are not patient-clustered intervals and do not incorporate between-seed variability.
 
-\begin{figure}[t]\centering\includesvg[width=\columnwidth]{figures/roc_curves}\caption{ROC curves for the held-out test sample, using the existing approved analysis artifact.}\label{fig:roc}\end{figure}
-\begin{figure}[t]\centering\includesvg[width=\columnwidth]{figures/precision_recall_curves}\caption{Precision--recall curves for the held-out test sample. Average precision is prevalence-sensitive, and the test sample is balanced.}\label{fig:pr}\end{figure}
-\begin{figure*}[t]\centering\subfloat[ResNet18, no flip]{\includesvg[width=0.31\textwidth]{figures/confusion_resnet18_no_flip}}\hfill\subfloat[ResNet18, horizontal flip]{\includesvg[width=0.31\textwidth]{figures/confusion_resnet18_horizontal_flip}}\hfill\subfloat[EfficientNet-B0, no flip]{\includesvg[width=0.31\textwidth]{figures/confusion_efficientnet_b0_no_flip}}\\[4pt]\subfloat[EfficientNet-B0, horizontal flip]{\includesvg[width=0.31\textwidth]{figures/confusion_efficientnet_b0_horizontal_flip}}\hfill\subfloat[MobileNetV2, no flip]{\includesvg[width=0.31\textwidth]{figures/confusion_mobilenet_v2_no_flip}}\hfill\subfloat[MobileNetV2, horizontal flip]{\includesvg[width=0.31\textwidth]{figures/confusion_mobilenet_v2_horizontal_flip}}\caption{Confusion matrices for all six conditions at probability threshold 0.5 using operational labels.}\label{fig:confusion}\end{figure*}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/latex/roc_curves.pdf}\caption{ROC curves for the held-out test sample, using the existing approved analysis artifact.}\label{fig:roc}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/latex/precision_recall_curves.pdf}\caption{Precision--recall curves for the held-out test sample. Average precision is prevalence-sensitive, and the test sample is balanced.}\label{fig:pr}\end{figure}
+\begin{figure*}[t]\centering\subfloat[ResNet18, no flip]{\includegraphics[width=0.31\textwidth]{figures/latex/confusion_resnet18_no_flip.pdf}}\hfill\subfloat[ResNet18, horizontal flip]{\includegraphics[width=0.31\textwidth]{figures/latex/confusion_resnet18_horizontal_flip.pdf}}\hfill\subfloat[EfficientNet-B0, no flip]{\includegraphics[width=0.31\textwidth]{figures/latex/confusion_efficientnet_b0_no_flip.pdf}}\\[4pt]\subfloat[EfficientNet-B0, horizontal flip]{\includegraphics[width=0.31\textwidth]{figures/latex/confusion_efficientnet_b0_horizontal_flip.pdf}}\hfill\subfloat[MobileNetV2, no flip]{\includegraphics[width=0.31\textwidth]{figures/latex/confusion_mobilenet_v2_no_flip.pdf}}\hfill\subfloat[MobileNetV2, horizontal flip]{\includegraphics[width=0.31\textwidth]{figures/latex/confusion_mobilenet_v2_horizontal_flip.pdf}}\caption{Confusion matrices for all six conditions at probability threshold 0.5 using operational labels.}\label{fig:confusion}\end{figure*}
 
 \section{Calibration Analysis}
 
@@ -308,7 +307,7 @@ MobileNetV2, flip & 0.033361 & 0.111206 & 0.197441 & 0.576238 \\
 
 MobileNetV2 with flip had the lowest test ECE. EfficientNet-B0 without flip had the lowest MCE, Brier score, and log loss. No condition led every calibration metric. ECE and MCE depend on binning; all calibration results describe the balanced test sample and do not establish calibration at deployment prevalence. No recalibration was performed.
 
-\begin{figure}[t]\centering\includesvg[width=\columnwidth]{figures/calibration_reliability}\caption{Calibration reliability for the held-out test sample using ten equal-width bins.}\label{fig:calibration}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/latex/calibration_reliability.pdf}\caption{Calibration reliability for the held-out test sample using ten equal-width bins.}\label{fig:calibration}\end{figure}
 
 \section{Statistical Analysis}
 
