@@ -18,7 +18,7 @@ htmlcov/
 
 # Research data and generated artifacts
 cardiomegaly_set/
-data/
+/data/
 results/
 *.pt
 *.pth
