@@ -5,9 +5,17 @@ from __future__ import annotations
 import ctypes
 import os
 import platform
-from typing import Any
+from typing import Any, Protocol, cast
 
 import torch
+
+
+class _Kernel32(Protocol):
+    def GlobalMemoryStatusEx(self, status: object, /) -> int: ...
+
+
+class _WindowsDLL(Protocol):
+    kernel32: _Kernel32
 
 
 def collect_hardware_metadata(
@@ -80,7 +88,11 @@ def _ram_total_bytes() -> int | None:
 
         status = MemoryStatus()
         status.length = ctypes.sizeof(status)
-        if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)):
+        windll = getattr(ctypes, "windll", None)
+        if windll is None:
+            return None
+        windows_dll = cast(_WindowsDLL, windll)
+        if windows_dll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)):
             return int(status.total_physical)
         return None
     if hasattr(os, "sysconf"):
