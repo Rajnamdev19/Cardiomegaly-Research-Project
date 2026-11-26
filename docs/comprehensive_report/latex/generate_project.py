@@ -6,7 +6,6 @@ import shutil
 import zipfile
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[3]
 REPORT = ROOT / "docs" / "comprehensive_report"
 OUT = Path(__file__).resolve().parent
@@ -83,7 +82,9 @@ def inline(value: str, source: Path) -> str:
             tokens.append(token)
         elif token.startswith("`"):
             code = token[1:-1]
-            if re.match(r"^[A-Za-z0-9_./\\:-]+$", code) and ("/" in code or "\\" in code or "." in code):
+            if re.match(r"^[A-Za-z0-9_./\\:-]+$", code) and (
+                "/" in code or "\\" in code or "." in code
+            ):
                 tokens.append(path_tex(code))
             else:
                 tokens.append(r"\texttt{" + breakable_code(code) + "}")
@@ -116,7 +117,9 @@ def table_cell_tex(value: str, source: Path) -> str:
 
 def link_tex(label: str, target: str, source: Path) -> str:
     if target.startswith(("http://", "https://", "mailto:")):
-        return r"\href{" + target.replace("%", r"\%") + "}{" + inline(label, source) + "}"
+        return (
+            r"\href{" + target.replace("%", r"\%") + "}{" + inline(label, source) + "}"
+        )
     if target.startswith("#"):
         return inline(label, source)
     resolved = (source.parent / target.split("#", 1)[0]).resolve()
@@ -124,7 +127,11 @@ def link_tex(label: str, target: str, source: Path) -> str:
         relative = resolved.relative_to(REPORT.resolve())
     except ValueError:
         return inline(label, source) + " (" + path_tex(target) + ")"
-    if relative.as_posix() in ("EVIDENCE_REGISTER.md", "VISUAL_ASSET_REGISTER.md", "REPORT_README.md"):
+    if relative.as_posix() in (
+        "EVIDENCE_REGISTER.md",
+        "VISUAL_ASSET_REGISTER.md",
+        "REPORT_README.md",
+    ):
         base = relative.name
         ref = {
             "EVIDENCE_REGISTER.md": "frontmatter-evidence-register",
@@ -135,10 +142,14 @@ def link_tex(label: str, target: str, source: Path) -> str:
     if relative.suffix.lower() == ".md":
         name = MD_TARGETS.get(relative.name)
         if name:
-            ref = "md-" + re.sub(r"[^a-zA-Z0-9]+", "-", relative.stem).strip("-").lower()
+            ref = (
+                "md-" + re.sub(r"[^a-zA-Z0-9]+", "-", relative.stem).strip("-").lower()
+            )
             return r"\hyperref[" + ref + "]{" + inline(label, source) + "}"
     if relative.suffix.lower() == ".csv":
-        return r"\hyperref[tab:csv-" + relative.stem + "]{" + inline(label, source) + "}"
+        return (
+            r"\hyperref[tab:csv-" + relative.stem + "]{" + inline(label, source) + "}"
+        )
     if relative.parts and relative.parts[0] == "figures":
         return r"\path{" + relative.as_posix() + "}"
     return inline(label, source) + " (" + path_tex(relative.as_posix()) + ")"
@@ -171,7 +182,10 @@ def visual_asset_metadata() -> dict[int, tuple[str, str, str]]:
         for number in range(first, last + 1):
             metadata[number] = (asset, underlying, status)
     if not metadata or set(metadata) != set(range(1, max(metadata) + 1)):
-        raise ValueError(f"Visual register figure numbers must be contiguous from 1; found {sorted(metadata)}")
+        raise ValueError(
+            "Visual register figure numbers must be contiguous from 1; "
+            f"found {sorted(metadata)}"
+        )
     return metadata
 
 
@@ -209,7 +223,9 @@ def figure_line(line: str, source: Path) -> tuple[str, list[str]] | None:
         ]
         entries = [
             (
-                re.sub(r"^confusion_", "Confusion matrix: ", Path(name).stem).replace("_", " "),
+                re.sub(r"^confusion_", "Confusion matrix: ", Path(name).stem).replace(
+                    "_", " "
+                ),
                 (REPORT / "figures" / "stage13" / name).relative_to(REPORT).as_posix(),
             )
             for name in confusion_order
@@ -224,7 +240,7 @@ def figure_line(line: str, source: Path) -> tuple[str, list[str]] | None:
     tail = re.sub(r"^\s*[,.]\s*", "", tail).strip()
     body = ""
     figures: list[str] = []
-    for number, (title, rel) in zip(nums, entries):
+    for number, (title, rel) in zip(nums, entries, strict=True):
         title_tex = inline(title.rstrip(". "), source)
         label = f"fig:report-{number}"
         body += rf"Figure~\ref{{{label}}}: {title_tex}. "
@@ -233,13 +249,23 @@ def figure_line(line: str, source: Path) -> tuple[str, list[str]] | None:
             continue
         if figure_file.suffix.lower() == ".svg":
             source_rel = Path(rel).relative_to("figures")
-            raster_rel = Path("figures/raster") / source_rel.with_suffix(source_rel.suffix + ".png")
+            raster_rel = Path("figures/raster") / source_rel.with_suffix(
+                source_rel.suffix + ".png"
+            )
             raster = OUT / raster_rel
             if not raster.is_file():
-                raise FileNotFoundError(f"Required pre-rendered SVG asset is missing: {raster}")
-            graphic = r"\includegraphics[width=\linewidth]{" + raster_rel.as_posix() + "}"
+                raise FileNotFoundError(
+                    f"Required pre-rendered SVG asset is missing: {raster}"
+                )
+            graphic = (
+                r"\includegraphics[width=\linewidth]{" + raster_rel.as_posix() + "}"
+            )
         else:
-            graphic = r"\includegraphics[width=\linewidth]{figures/" + rel.removeprefix("figures/") + "}"
+            graphic = (
+                r"\includegraphics[width=\linewidth]{figures/"
+                + rel.removeprefix("figures/")
+                + "}"
+            )
         caption = title_tex
         if number == nums[-1] and tail:
             caption += ". " + inline(tail.rstrip(". "), source)
@@ -258,25 +284,34 @@ def figure_line(line: str, source: Path) -> tuple[str, list[str]] | None:
             + r".\par\normalsize"
         )
         figures.append(
-            rf"\begin{{figure}}[tbp]" "\n"
-            r"\centering" "\n"
-            + graphic
-            + "\n"
-            + rf"\setcounter{{figure}}{{{number - 1}}}" "\n"
-            + r"\caption[" + short_caption + "]{" + caption + "}\n"
-            + rf"\label{{{label}}}" "\n"
-            + source_note
-            + "\n"
-            + r"\end{figure}" "\n"
+            r"\begin{figure}[tbp]"
+            "\n"
+            r"\centering"
+            "\n" + graphic + "\n" + rf"\setcounter{{figure}}{{{number - 1}}}"
+            "\n"
+            + r"\caption["
+            + short_caption
+            + "]{"
+            + caption
+            + "}\n"
+            + rf"\label{{{label}}}"
+            "\n" + source_note + "\n" + r"\end{figure}"
+            "\n"
         )
     return body.strip(), figures
 
 
 def heading_label(source: Path, text: str, number: int) -> str:
-    return "md-" + re.sub(r"[^a-zA-Z0-9]+", "-", source.stem).strip("-").lower() + (f"-{number}" if number else "")
+    return (
+        "md-"
+        + re.sub(r"[^a-zA-Z0-9]+", "-", source.stem).strip("-").lower()
+        + (f"-{number}" if number else "")
+    )
 
 
-def convert_markdown(source: Path, output: Path, top_kind: str = "chapter") -> list[tuple[str, str]]:
+def convert_markdown(
+    source: Path, output: Path, top_kind: str = "chapter"
+) -> list[tuple[str, str]]:
     text = source.read_text(encoding="utf-8-sig")
     if source.name == "EVIDENCE_REGISTER.md":
         text = text.replace(
@@ -284,17 +319,36 @@ def convert_markdown(source: Path, output: Path, top_kind: str = "chapter") -> l
             "`results/data_audit/milestone2-final/image_manifest.csv`",
         )
         text = text.replace(
-            "`.../statistics/paired_delong.csv`, `exact_mcnemar.csv`, `model_bootstrap_intervals.csv`, `paired_auc_accuracy_bootstrap.csv`",
-            "`results/stage13_independent_test_evaluation_analysis/statistics/paired_delong.csv`, `results/stage13_independent_test_evaluation_analysis/statistics/exact_mcnemar.csv`, `results/stage13_independent_test_evaluation_analysis/statistics/model_bootstrap_intervals.csv`, `results/stage13_independent_test_evaluation_analysis/statistics/paired_auc_accuracy_bootstrap.csv`",
+            "`.../statistics/paired_delong.csv`, `exact_mcnemar.csv`, "
+            "`model_bootstrap_intervals.csv`, `paired_auc_accuracy_bootstrap.csv`",
+            (
+                "`results/stage13_independent_test_evaluation_analysis/statistics/"
+                "paired_delong.csv`, "
+                "`results/stage13_independent_test_evaluation_analysis/statistics/"
+                "exact_mcnemar.csv`, "
+                "`results/stage13_independent_test_evaluation_analysis/statistics/"
+                "model_bootstrap_intervals.csv`, "
+                "`results/stage13_independent_test_evaluation_analysis/statistics/"
+                "paired_auc_accuracy_bootstrap.csv`"
+            ),
         )
         text = text.replace(
-            "`.../provenance/analysis_metadata.json`; `output_inventory.json`; `stage13_test_evaluation_report.md`",
-            "`results/stage13_independent_test_evaluation_analysis/provenance/analysis_metadata.json`; `results/stage13_independent_test_evaluation_analysis/provenance/output_inventory.json`; `results/stage13_independent_test_evaluation_analysis/reports/stage13_test_evaluation_report.md`",
+            "`.../provenance/analysis_metadata.json`; `output_inventory.json`; "
+            "`stage13_test_evaluation_report.md`",
+            (
+                "`results/stage13_independent_test_evaluation_analysis/provenance/"
+                "analysis_metadata.json`; "
+                "`results/stage13_independent_test_evaluation_analysis/provenance/"
+                "output_inventory.json`; "
+                "`results/stage13_independent_test_evaluation_analysis/reports/"
+                "stage13_test_evaluation_report.md`"
+            ),
         )
     if source.name == "06_dataset_provenance_governance.md":
         text = text.replace(
             "`results/reports/split_integrity_report.json` and `.md`.",
-            "`results/reports/split_integrity_report.json`; no companion Markdown report was found in the repository.",
+            "`results/reports/split_integrity_report.json`; no companion Markdown "
+            "report was found in the repository.",
         )
     if source.name == "07_software_architecture_implementation.md":
         module_paths = {
@@ -351,30 +405,54 @@ def convert_markdown(source: Path, output: Path, top_kind: str = "chapter") -> l
     if source.name in {"02_executive_summary.md", "13_independent_test_evaluation.md"}:
         text = text.replace(
             "`results/stage13_independent_test_evaluation*/`",
-            "`results/stage13_independent_test_evaluation/` (Attempt 01) and `results/stage13_independent_test_evaluation_attempt_02/`",
+            "`results/stage13_independent_test_evaluation/` (Attempt 01) and "
+            "`results/stage13_independent_test_evaluation_attempt_02/`",
         )
     if source.name == "13_independent_test_evaluation.md":
         text = text.replace(
-            "raw p=0.006808760 and adjusted p=0.040852562 without flip; raw p=0.000273172 and adjusted p=0.001639033 with flip",
-            "raw p=0.006808760416428255 and Bonferroni-adjusted p=0.04085256249856953 without flip; raw p=0.0002731721180144233 and Bonferroni-adjusted p=0.0016390327080865398 with flip",
+            "raw p=0.006808760 and adjusted p=0.040852562 without flip; "
+            "raw p=0.000273172 and adjusted p=0.001639033 with flip",
+            "raw p=0.006808760416428255 and Bonferroni-adjusted "
+            "p=0.04085256249856953 without flip; "
+            "raw p=0.0002731721180144233 and Bonferroni-adjusted "
+            "p=0.0016390327080865398 with flip",
         )
     if source.name == "REPORT_README.md":
         text = text.replace(
-            "The main entry point is [COMPREHENSIVE_RESEARCH_PROJECT_REPORT.md](COMPREHENSIVE_RESEARCH_PROJECT_REPORT.md). It links 16 chapters in reading order, appendices A–I, and both registers. All content is Markdown; there is no required build tool. Relative links assume the directory structure is preserved.",
-            "The compiled report's master document is `docs/comprehensive_report/latex/main.tex`. The original Markdown report, chapters, appendices, and registers are retained unchanged under `docs/comprehensive_report/` and in the LaTeX archive at `source/markdown/`. Compile with pdfLaTeX, BibTeX, then pdfLaTeX twice.",
+            "The main entry point is "
+            "[COMPREHENSIVE_RESEARCH_PROJECT_REPORT.md]"
+            "(COMPREHENSIVE_RESEARCH_PROJECT_REPORT.md). It links 16 chapters "
+            "in reading order, appendices A–I, and both registers. All content "
+            "is Markdown; there is no required build tool. Relative links "
+            "assume the directory structure is preserved.",
+            "The compiled report's master document is "
+            "`docs/comprehensive_report/latex/main.tex`. The original Markdown "
+            "report, chapters, appendices, and registers are retained unchanged "
+            "under `docs/comprehensive_report/` and in the LaTeX archive at "
+            "`source/markdown/`. Compile with pdfLaTeX, BibTeX, then pdfLaTeX twice.",
         )
         text = text.replace(
-            "This report is Markdown and can be read directly in GitHub or a Markdown viewer; no LaTeX compilation is required. Links and included assets should remain relative to this directory.",
-            "The Markdown source remains available as an archived, readable reference; the compiled deliverable is built from `main.tex`. Report figures are embedded in their corresponding chapters.",
+            "This report is Markdown and can be read directly in GitHub or a "
+            "Markdown viewer; no LaTeX compilation is required. Links and "
+            "included assets should remain relative to this directory.",
+            "The Markdown source remains available as an archived, readable "
+            "reference; the compiled deliverable is built from `main.tex`. "
+            "Report figures are embedded in their corresponding chapters.",
         )
         text = text.replace(
-            "This first report edition creates the requested chapter and appendix structure and includes the preserved machine-readable summary tables and figures identified in the inventory.",
-            "The LaTeX project contains the complete chapter and appendix structure and includes the preserved machine-readable summary tables and embedded report figures.",
+            "This first report edition creates the requested chapter and "
+            "appendix structure and includes the preserved machine-readable "
+            "summary tables and figures identified in the inventory.",
+            "The LaTeX project contains the complete chapter and appendix "
+            "structure and includes the preserved machine-readable summary "
+            "tables and embedded report figures.",
         )
     if source.name == "COMPREHENSIVE_RESEARCH_PROJECT_REPORT.md":
         text = text.replace(
-            "They are linked from the relevant chapters and individually traceable in the Visual Asset Register.",
-            "They are embedded in the corresponding compiled chapters and individually traceable in the Visual Asset Register.",
+            "They are linked from the relevant chapters and individually "
+            "traceable in the Visual Asset Register.",
+            "They are embedded in the corresponding compiled chapters and "
+            "individually traceable in the Visual Asset Register.",
         )
     lines = text.splitlines()
     out: list[str] = []
@@ -387,7 +465,9 @@ def convert_markdown(source: Path, output: Path, top_kind: str = "chapter") -> l
 
     def flush_paragraph() -> None:
         if paragraph:
-            out.append(inline(" ".join(part.strip() for part in paragraph), source) + "\n\n")
+            out.append(
+                inline(" ".join(part.strip() for part in paragraph), source) + "\n\n"
+            )
             paragraph.clear()
 
     def append_longtable(
@@ -401,13 +481,17 @@ def convert_markdown(source: Path, output: Path, top_kind: str = "chapter") -> l
     ) -> None:
         column_count = len(widths)
         if any(len(row) != column_count for row in rows):
-            raise ValueError(f"{table_label} has rows inconsistent with its column widths")
+            raise ValueError(
+                f"{table_label} has rows inconsistent with its column widths"
+            )
         rendered_headers = column_headers or rows[0]
         specs = [
             rf">{{\raggedright\arraybackslash}}p{{{width:.4f}\linewidth}}"
             for width in widths
         ]
-        header_row = " & ".join(r"\textbf{" + table_cell(value) + "}" for value in rendered_headers)
+        header_row = " & ".join(
+            r"\textbf{" + table_cell(value) + "}" for value in rendered_headers
+        )
         out.append(r"\begin{landscape}" + "\n")
         out.append(
             r"\noindent\footnotesize\textit{Source file:} "
@@ -418,19 +502,33 @@ def convert_markdown(source: Path, output: Path, top_kind: str = "chapter") -> l
         out.append(r"\small" + "\n")
         out.append(r"\begin{longtable}{" + "".join(specs) + "}\n")
         out.append(
-            r"\caption{" + inline(table_caption, source) + r"}\label{" + table_label + r"}\\"
+            r"\caption{"
+            + inline(table_caption, source)
+            + r"}\label{"
+            + table_label
+            + r"}\\"
             + "\n"
         )
         out.append(r"\hline " + header_row + r" \\ \hline" "\n")
         out.append(r"\endfirsthead" + "\n")
-        out.append(r"\multicolumn{" + str(column_count) + r"}{c}{\tablename\ \thetable{} -- continued}\\")
+        out.append(
+            r"\multicolumn{"
+            + str(column_count)
+            + r"}{c}{\tablename\ \thetable{} -- continued}\\"
+        )
         out.append("\n" + r"\hline " + header_row + r" \\ \hline" "\n")
         out.append(r"\endhead" + "\n")
-        out.append(r"\hline \multicolumn{" + str(column_count) + r"}{r}{Continued on next page}\\")
+        out.append(
+            r"\hline \multicolumn{"
+            + str(column_count)
+            + r"}{r}{Continued on next page}\\"
+        )
         out.append("\n" + r"\endfoot" + "\n")
         out.append(r"\hline" + "\n" + r"\endlastfoot" + "\n")
         for row in rows:
-            out.append(" & ".join(table_cell(value) for value in row) + r" \\ \hline" "\n")
+            out.append(
+                " & ".join(table_cell(value) for value in row) + r" \\ \hline" "\n"
+            )
         out.append(r"\end{longtable}" "\n")
         out.append(r"\normalsize" + "\n")
         out.append(r"\end{landscape}" + "\n\n")
@@ -467,11 +565,25 @@ def convert_markdown(source: Path, output: Path, top_kind: str = "chapter") -> l
             elif depth == 1:
                 out.append(r"\chapter*{" + inline(title, source) + "}\n")
                 out.append(r"\phantomsection" + "\n")
-                out.append(r"\addcontentsline{toc}{chapter}{" + inline(title, source) + "}\n")
+                out.append(
+                    r"\addcontentsline{toc}{chapter}{" + inline(title, source) + "}\n"
+                )
                 out.append(r"\label{" + label + "}\n\n")
             elif top_kind == "frontmatter":
-                command = "section" if depth == 2 else "subsection" if depth == 3 else "subsubsection"
-                toc_level = "section" if depth == 2 else "subsection" if depth == 3 else "subsubsection"
+                command = (
+                    "section"
+                    if depth == 2
+                    else "subsection"
+                    if depth == 3
+                    else "subsubsection"
+                )
+                toc_level = (
+                    "section"
+                    if depth == 2
+                    else "subsection"
+                    if depth == 3
+                    else "subsubsection"
+                )
                 out.append("\\" + command + "*{" + inline(title, source) + "}\n")
                 out.append(r"\phantomsection" + "\n")
                 out.append(
@@ -483,17 +595,30 @@ def convert_markdown(source: Path, output: Path, top_kind: str = "chapter") -> l
                 )
                 out.append(r"\label{" + label + "}\n\n")
             else:
-                command = "section" if depth == 2 else "subsection" if depth == 3 else "subsubsection"
+                command = (
+                    "section"
+                    if depth == 2
+                    else "subsection"
+                    if depth == 3
+                    else "subsubsection"
+                )
                 out.append("\\" + command + "{" + inline(title, source) + "}\n")
                 out.append(r"\label{" + label + "}\n\n")
             i += 1
             continue
-        if line.lstrip().startswith("|") and i + 1 < len(lines) and re.match(r"\s*\|?[\s:|-]+\|?\s*$", lines[i + 1]):
+        if (
+            line.lstrip().startswith("|")
+            and i + 1 < len(lines)
+            and re.match(r"\s*\|?[\s:|-]+\|?\s*$", lines[i + 1])
+        ):
             flush_paragraph()
             table_index += 1
             raw_rows = [split_md_row(line)]
             expected = len(raw_rows[0])
-            if source.name == "G_visual_catalog.md" and raw_rows[0][-1].strip() == "Numerical source / origin":
+            if (
+                source.name == "G_visual_catalog.md"
+                and raw_rows[0][-1].strip() == "Numerical source / origin"
+            ):
                 raw_rows[0][-1:] = ["Numerical source", "Origin / status"]
                 expected += 1
             i += 2
@@ -511,30 +636,45 @@ def convert_markdown(source: Path, output: Path, top_kind: str = "chapter") -> l
                 max((len(re.sub(r"[`*_]", "", row[j])) for row in raw_rows), default=1)
                 for j in range(expected)
             ]
-            weights = [max(1.0, min(10.0, length ** 0.5)) for length in longest]
+            weights = [max(1.0, min(10.0, length**0.5)) for length in longest]
             weight_sum = sum(weights)
             landscape = expected >= 6
             width_fraction = max(0.82, 0.98 - 0.0055 * expected)
             colwidths = [
-                rf">{{\raggedright\arraybackslash}}p{{{width_fraction * weight / weight_sum:.4f}\linewidth}}"
+                rf">{{\raggedright\arraybackslash}}p{{"
+                rf"{width_fraction * weight / weight_sum:.4f}\linewidth}}"
                 for weight in weights
             ]
 
             def table_cell(value: str) -> str:
                 return table_cell_tex(value, source)
 
-            heading = next((title for title, _ in reversed(headings)), source.stem.replace("_", " "))
+            heading = next(
+                (title for title, _ in reversed(headings)),
+                source.stem.replace("_", " "),
+            )
             caption = inline(heading + " (source Markdown table)", source)
-            label = "tab:md-" + re.sub(r"[^a-zA-Z0-9]+", "-", source.stem).strip("-").lower() + f"-{table_index}"
+            label = (
+                "tab:md-"
+                + re.sub(r"[^a-zA-Z0-9]+", "-", source.stem).strip("-").lower()
+                + f"-{table_index}"
+            )
             source_rel = source.relative_to(REPORT).as_posix()
             if source.name == "G_visual_catalog.md" and raw_rows[0][0] == "Exact path":
                 record_rows = raw_rows[1:]
                 if len(record_rows) != 321 or any(len(row) != 6 for row in record_rows):
-                    raise ValueError(f"Appendix G visual-path inventory must contain 321 six-field records; found {len(record_rows)}")
-                indexed = [[str(index), *row] for index, row in enumerate(record_rows, 1)]
+                    raise ValueError(
+                        "Appendix G visual-path inventory must contain 321 "
+                        f"six-field records; found {len(record_rows)}"
+                    )
+                indexed = [
+                    [str(index), *row] for index, row in enumerate(record_rows, 1)
+                ]
                 out.append(
-                    "The following coordinated tables share a stable record number in source inventory order. "
-                    "Together they retain each visual path record and all descriptive, numerical-source, and origin/status fields.\n\n"
+                    "The following coordinated tables share a stable record "
+                    "number in source inventory order. "
+                    "Together they retain each visual path record and all "
+                    "descriptive, numerical-source, and origin/status fields.\n\n"
                 )
                 appendix_g_tables = [
                     (
@@ -547,7 +687,11 @@ def convert_markdown(source: Path, output: Path, top_kind: str = "chapter") -> l
                     (
                         "Visual asset catalog: descriptions and suitability",
                         "tab:md-g-visual-catalog-descriptions",
-                        ["Record", "Visualization / stage", "What it demonstrates; inclusion suitability"],
+                        [
+                            "Record",
+                            "Visualization / stage",
+                            "What it demonstrates; inclusion suitability",
+                        ],
                         [0.07, 0.23, 0.65],
                         [[row[0], row[3], row[4]] for row in indexed],
                     ),
@@ -559,17 +703,33 @@ def convert_markdown(source: Path, output: Path, top_kind: str = "chapter") -> l
                         [[row[0], row[5], row[6]] for row in indexed],
                     ),
                 ]
-                for table_caption, table_label, headers, widths, rows in appendix_g_tables:
-                    append_longtable(rows, widths, table_caption, table_label, source_rel, headers)
+                for (
+                    table_caption,
+                    table_label,
+                    headers,
+                    widths,
+                    rows,
+                ) in appendix_g_tables:
+                    append_longtable(
+                        rows, widths, table_caption, table_label, source_rel, headers
+                    )
                 continue
-            if source.name == "I_auxiliary_research_engineering_ledger.md" and raw_rows[0][0] == "Activity":
+            if (
+                source.name == "I_auxiliary_research_engineering_ledger.md"
+                and raw_rows[0][0] == "Activity"
+            ):
                 record_rows = raw_rows[1:]
                 if any(len(row) != 9 for row in record_rows):
-                    raise ValueError("Appendix I activity rows must contain nine source fields")
-                indexed = [[str(index), *row] for index, row in enumerate(record_rows, 1)]
+                    raise ValueError(
+                        "Appendix I activity rows must contain nine source fields"
+                    )
+                indexed = [
+                    [str(index), *row] for index, row in enumerate(record_rows, 1)
+                ]
                 out.append(
                     "The four coordinated tables below share a stable activity number. "
-                    "Together they preserve purpose, roadmap or engineering milestone, implementation and execution evidence, "
+                    "Together they preserve purpose, roadmap or engineering "
+                    "milestone, implementation and execution evidence, "
                     "outputs, status, evidence strength, and report mapping.\n\n"
                 )
                 appendix_i_tables = [
@@ -581,7 +741,8 @@ def convert_markdown(source: Path, output: Path, top_kind: str = "chapter") -> l
                         [[row[0], row[1], row[2], row[3]] for row in indexed],
                     ),
                     (
-                        "Auxiliary activity ledger: implementation and execution evidence",
+                        "Auxiliary activity ledger: implementation and "
+                        "execution evidence",
                         "tab:md-i-auxiliary-ledger-evidence",
                         ["ID", "Implementation evidence", "Execution evidence"],
                         [0.06, 0.40, 0.47],
@@ -602,8 +763,16 @@ def convert_markdown(source: Path, output: Path, top_kind: str = "chapter") -> l
                         [[row[0], row[7], row[8]] for row in indexed],
                     ),
                 ]
-                for table_caption, table_label, headers, widths, rows in appendix_i_tables:
-                    append_longtable(rows, widths, table_caption, table_label, source_rel, headers)
+                for (
+                    table_caption,
+                    table_label,
+                    headers,
+                    widths,
+                    rows,
+                ) in appendix_i_tables:
+                    append_longtable(
+                        rows, widths, table_caption, table_label, source_rel, headers
+                    )
                 continue
             if landscape:
                 out.append(r"\begin{landscape}" + "\n")
@@ -618,17 +787,24 @@ def convert_markdown(source: Path, output: Path, top_kind: str = "chapter") -> l
             if source.name == "I_auxiliary_research_engineering_ledger.md":
                 out.append(r"\small" + "\n")
             out.append(r"\begin{longtable}{" + "".join(colwidths) + "}\n")
-            out.append(
-                r"\caption{" + caption + r"}\label{" + label + r"}\\"
-                + "\n"
+            out.append(r"\caption{" + caption + r"}\label{" + label + r"}\\" + "\n")
+            header_row = " & ".join(
+                r"\textbf{" + table_cell(c) + "}" for c in raw_rows[0]
             )
-            header_row = " & ".join(r"\textbf{" + table_cell(c) + "}" for c in raw_rows[0])
             out.append(r"\hline " + header_row + r" \\ \hline" "\n")
             out.append(r"\endfirsthead" + "\n")
-            out.append(r"\multicolumn{" + str(expected) + r"}{c}{\tablename\ \thetable{} -- continued}\\")
+            out.append(
+                r"\multicolumn{"
+                + str(expected)
+                + r"}{c}{\tablename\ \thetable{} -- continued}\\"
+            )
             out.append("\n" + r"\hline " + header_row + r" \\ \hline" "\n")
             out.append(r"\endhead" + "\n")
-            out.append(r"\hline \multicolumn{" + str(expected) + r"}{r}{Continued on next page}\\")
+            out.append(
+                r"\hline \multicolumn{"
+                + str(expected)
+                + r"}{r}{Continued on next page}\\"
+            )
             out.append("\n" + r"\endfoot" + "\n")
             out.append(r"\hline" + "\n" + r"\endlastfoot" + "\n")
             for row in raw_rows[1:]:
@@ -645,13 +821,20 @@ def convert_markdown(source: Path, output: Path, top_kind: str = "chapter") -> l
             while i < len(lines) and lines[i].startswith(">"):
                 quote.append(lines[i].lstrip("> "))
                 i += 1
-            out.append(r"\begin{quote}" + inline(" ".join(quote), source) + r"\end{quote}" "\n\n")
+            out.append(
+                r"\begin{quote}" + inline(" ".join(quote), source) + r"\end{quote}"
+                "\n\n"
+            )
             continue
         if re.match(r"\s*[-*]\s+", line):
             flush_paragraph()
             out.append(r"\begin{itemize}" "\n")
             while i < len(lines) and re.match(r"\s*[-*]\s+", lines[i]):
-                out.append(r"\item " + inline(re.sub(r"^\s*[-*]\s+", "", lines[i]), source) + "\n")
+                out.append(
+                    r"\item "
+                    + inline(re.sub(r"^\s*[-*]\s+", "", lines[i]), source)
+                    + "\n"
+                )
                 i += 1
             out.append(r"\end{itemize}" "\n\n")
             continue
@@ -659,7 +842,11 @@ def convert_markdown(source: Path, output: Path, top_kind: str = "chapter") -> l
             flush_paragraph()
             out.append(r"\begin{enumerate}" "\n")
             while i < len(lines) and re.match(r"\s*\d+\.\s+", lines[i]):
-                out.append(r"\item " + inline(re.sub(r"^\s*\d+\.\s+", "", lines[i]), source) + "\n")
+                out.append(
+                    r"\item "
+                    + inline(re.sub(r"^\s*\d+\.\s+", "", lines[i]), source)
+                    + "\n"
+                )
                 i += 1
             out.append(r"\end{enumerate}" "\n\n")
             continue
@@ -669,26 +856,67 @@ def convert_markdown(source: Path, output: Path, top_kind: str = "chapter") -> l
 
     # Add formal literature citations to the converted copy only.
     rendered = "".join(out)
-    rendered = rendered.replace("Best validation loss", "Validation loss at selected checkpoint")
-    rendered = rendered.replace("best validation loss", "validation loss at selected checkpoint")
+    rendered = rendered.replace(
+        "Best validation loss", "Validation loss at selected checkpoint"
+    )
+    rendered = rendered.replace(
+        "best validation loss", "validation loss at selected checkpoint"
+    )
     if source.name == "05_literature_methodological_rationale.md":
         replacements = [
-            ("weak/uncertain labels.", r"weak/uncertain labels \citep{wang2017chestxray8,irvin2019chexpert}."),
-            ("This is a controlled comparison of implemented model families,", r"This is a controlled comparison of implemented model families \citep{he2016resnet,tan2019efficientnet,sandler2018mobilenetv2,tajbakhsh2016cnn},"),
-            ("not a universally valid transformation for chest radiographs.", r"not a universally valid transformation for chest radiographs \citep{shorten2019augmentation,szczepanski2022pother}."),
-            ("ROC-AUC and Average Precision characterize", r"ROC-AUC and Average Precision characterize"),
-            ("Paired DeLong compares ROC-AUC for predictions on the same images;", r"Paired DeLong compares ROC-AUC for predictions on the same images \citep{delong1988roc};"),
-            ("exact McNemar compares paired correctness at the fixed threshold.", r"exact McNemar compares paired correctness at the fixed threshold \citep{mcnemar1947sampling}."),
-            ("probability calibration or scoring. They are not interchangeable.", r"probability calibration or scoring \citep{guo2017calibration,vancalster2019calibration}. They are not interchangeable."),
-            ("The project cites the intended Zenodo record 17937122", r"The project cites the intended Zenodo record \citep{zenodoCardiomegaly} (17937122)"),
-            ("reported Guo (2026) paper", r"reported Guo (2026) paper \citep{guo2026cardiographformer}"),
+            (
+                "weak/uncertain labels.",
+                r"weak/uncertain labels \citep{wang2017chestxray8,irvin2019chexpert}.",
+            ),
+            (
+                "This is a controlled comparison of implemented model families,",
+                r"This is a controlled comparison of implemented model families "
+                r"\citep{he2016resnet,tan2019efficientnet,sandler2018mobilenetv2,tajbakhsh2016cnn},",
+            ),
+            (
+                "not a universally valid transformation for chest radiographs.",
+                r"not a universally valid transformation for chest radiographs "
+                r"\citep{shorten2019augmentation,szczepanski2022pother}.",
+            ),
+            (
+                "ROC-AUC and Average Precision characterize",
+                r"ROC-AUC and Average Precision characterize",
+            ),
+            (
+                "Paired DeLong compares ROC-AUC for predictions on the same images;",
+                r"Paired DeLong compares ROC-AUC for predictions on the same "
+                r"images \citep{delong1988roc};",
+            ),
+            (
+                "exact McNemar compares paired correctness at the fixed threshold.",
+                r"exact McNemar compares paired correctness at the fixed "
+                r"threshold \citep{mcnemar1947sampling}.",
+            ),
+            (
+                "probability calibration or scoring. They are not interchangeable.",
+                r"probability calibration or scoring "
+                r"\citep{guo2017calibration,vancalster2019calibration}. "
+                "They are not interchangeable.",
+            ),
+            (
+                "The project cites the intended Zenodo record 17937122",
+                r"The project cites the intended Zenodo record "
+                r"\citep{zenodoCardiomegaly} (17937122)",
+            ),
+            (
+                "reported Guo (2026) paper",
+                r"reported Guo (2026) paper \citep{guo2026cardiographformer}",
+            ),
         ]
         for old, new in replacements:
             rendered = rendered.replace(old, new)
     if source.name == "03_background_research_questions.md":
         rendered = rendered.replace(
-            "NIH ChestX-ray8/14 and CheXpert demonstrate the scale and label complexities of chest-radiograph research;",
-            r"NIH ChestX-ray8/14 and CheXpert demonstrate the scale and label complexities of chest-radiograph research \citep{wang2017chestxray8,irvin2019chexpert};",
+            "NIH ChestX-ray8/14 and CheXpert demonstrate the scale and label "
+            "complexities of chest-radiograph research;",
+            r"NIH ChestX-ray8/14 and CheXpert demonstrate the scale and label "
+            r"complexities of chest-radiograph research "
+            r"\citep{wang2017chestxray8,irvin2019chexpert};",
         )
         rendered = rendered.replace(
             "A 2026 CardioGraphFormer report",
@@ -696,23 +924,35 @@ def convert_markdown(source: Path, output: Path, top_kind: str = "chapter") -> l
         )
         rendered = rendered.replace(
             "The detailed focused literature review is",
-            r"Other reviewed cardiomegaly approaches include segmentation-based cardiothoracic ratio, computer-assisted report generation, ensemble learning, lightweight CNNs, and prototype-tree methods \citep{thiam2024cardiomegaly,zhu2025cad,yanar2025celm,yen2024cxr,chen2024prototype}. The detailed focused literature review is",
+            r"Other reviewed cardiomegaly approaches include segmentation-based "
+            r"cardiothoracic ratio, computer-assisted report generation, "
+            r"ensemble learning, lightweight CNNs, and prototype-tree methods "
+            r"\citep{thiam2024cardiomegaly,zhu2025cad,yanar2025celm,yen2024cxr,"
+            r"chen2024prototype}. The detailed focused literature review is",
         )
     if source.name == "10_validation_results.md":
         rendered += (
             "\n\\paragraph{Validation versus test calibration.} "
-            "The EfficientNet-B0 no-flip validation ECE is 0.04581247015671621 (reported as 0.045812 "
-            "in the rounded validation summary) on the checkpoint-selection validation partition. This is "
-            "distinct from the MobileNetV2 flip Stage 13 test ECE of 0.03336134707953118 (reported as "
-            "0.033361) on the separate held-out test sample. These values come from different partitions "
-            "and model conditions; neither should be substituted for the other. The full-precision values "
+            "The EfficientNet-B0 no-flip validation ECE is 0.04581247015671621 "
+            "(reported as 0.045812 "
+            "in the rounded validation summary) on the checkpoint-selection "
+            "validation partition. This is "
+            "distinct from the MobileNetV2 flip Stage 13 test ECE of "
+            "0.03336134707953118 (reported as "
+            "0.033361) on the separate held-out test sample. These values come "
+            "from different partitions "
+            "and model conditions; neither should be substituted for the other. "
+            "The full-precision values "
             "are transcribed from the corresponding aggregate metric CSVs.\n"
         )
     if source.name == "08_protocol_reproducibility.md":
         rendered += (
-            "\n\\paragraph{Checkpoint loss terminology.} References to loss-based checkpoint selection mean "
-            "validation loss at the selected checkpoint (the tie-break value for a validation ROC-AUC tie), "
-            "not the minimum validation loss over all epochs unless that minimum is explicitly stated.\n"
+            "\n\\paragraph{Checkpoint loss terminology.} References to "
+            "loss-based checkpoint selection mean "
+            "validation loss at the selected checkpoint (the tie-break value for "
+            "a validation ROC-AUC tie), "
+            "not the minimum validation loss over all epochs unless that "
+            "minimum is explicitly stated.\n"
         )
     if generated_figures:
         rendered += "\n" + "\n".join(generated_figures)
@@ -729,12 +969,15 @@ def csv_tex(csv_path: Path, tex_path: Path) -> None:
     if not rows:
         raise ValueError(f"Empty CSV: {csv_path}")
     n = len(rows[0])
-    maxlens = [max(len(row[j]) if j < len(row) else 0 for row in rows) for j in range(n)]
+    maxlens = [
+        max(len(row[j]) if j < len(row) else 0 for row in rows) for j in range(n)
+    ]
     weights = [max(1.0, min(10.0, length * 0.42)) for length in maxlens]
     total = sum(weights)
     width_fraction = max(0.90, 0.99 - 0.0028 * n)
     widths = [
-        rf">{{\raggedright\arraybackslash}}p{{{width_fraction * w / total:.4f}\linewidth}}"
+        rf">{{\raggedright\arraybackslash}}p{{"
+        rf"{width_fraction * w / total:.4f}\linewidth}}"
         for w in weights
     ]
 
@@ -756,8 +999,11 @@ def csv_tex(csv_path: Path, tex_path: Path) -> None:
         + path_tex("docs/comprehensive_report/tables/" + csv_path.name)
         + r"\par\scriptsize",
         r"\begin{longtable}{" + "".join(widths) + "}",
-        r"\caption{" + tex_escape(table_title)
-        + r" (verbatim CSV values)}\label{tab:csv-" + csv_path.stem + r"}\\",
+        r"\caption{"
+        + tex_escape(table_title)
+        + r" (verbatim CSV values)}\label{tab:csv-"
+        + csv_path.stem
+        + r"}\\",
         r"\hline",
         " & ".join(header_cell(value) for value in rows[0]) + r" \\ \hline",
         r"\endfirsthead",
@@ -768,7 +1014,9 @@ def csv_tex(csv_path: Path, tex_path: Path) -> None:
     ]
     for row_number, row in enumerate(rows[1:], 2):
         if len(row) != n:
-            raise ValueError(f"{csv_path.name}:{row_number} has {len(row)} cells; expected {n}")
+            raise ValueError(
+                f"{csv_path.name}:{row_number} has {len(row)} cells; expected {n}"
+            )
         lines.append(" & ".join(cell(value) for value in row) + r" \\ \hline")
     lines.extend([r"\end{longtable}", r"\end{landscape}", ""])
     tex_path.write_text("\n".join(lines), encoding="utf-8", newline="\n")
@@ -776,11 +1024,23 @@ def csv_tex(csv_path: Path, tex_path: Path) -> None:
 
 TABLE_REPAIRS: dict[str, int] = {}
 OUT.mkdir(parents=True, exist_ok=True)
-for directory in ("chapters", "appendices", "frontmatter", "figures", "tables", "evidence", "source/markdown"):
+for directory in (
+    "chapters",
+    "appendices",
+    "frontmatter",
+    "figures",
+    "tables",
+    "evidence",
+    "source/markdown",
+):
     (OUT / directory).mkdir(parents=True, exist_ok=True)
 
 # Preserve every report Markdown file byte-for-byte in the conversion bundle.
-source_files = sorted(REPORT.glob("*.md")) + sorted((REPORT / "chapters").glob("*.md")) + sorted((REPORT / "appendices").glob("*.md"))
+source_files = (
+    sorted(REPORT.glob("*.md"))
+    + sorted((REPORT / "chapters").glob("*.md"))
+    + sorted((REPORT / "appendices").glob("*.md"))
+)
 heading_map: dict[str, list[tuple[str, str]]] = {}
 for src in source_files:
     dest_copy = OUT / "source" / "markdown" / src.relative_to(REPORT)
@@ -788,7 +1048,13 @@ for src in source_files:
     shutil.copy2(src, dest_copy)
     relative = src.relative_to(REPORT)
     target = MD_TARGETS[src.name]
-    kind = "chapter" if relative.parts and relative.parts[0] == "chapters" else "appendix" if relative.parts and relative.parts[0] == "appendices" else "frontmatter"
+    kind = (
+        "chapter"
+        if relative.parts and relative.parts[0] == "chapters"
+        else "appendix"
+        if relative.parts and relative.parts[0] == "appendices"
+        else "frontmatter"
+    )
     heading_map[relative.as_posix()] = convert_markdown(src, OUT / target, kind)
 
 # Add explicit source labels to navigation targets.
@@ -820,7 +1086,9 @@ for source in figure_files:
     if relative.as_posix() not in PRESERVE_VISUAL_CORRECTIONS:
         shutil.copy2(source, dest)
     elif not dest.is_file():
-        raise FileNotFoundError(f"Corrected report-local visual asset is missing: {dest}")
+        raise FileNotFoundError(
+            f"Corrected report-local visual asset is missing: {dest}"
+        )
 
 # Include compact report evidence sidecars without treating them as aggregate tables.
 evidence_files = sorted(p for p in (REPORT / "evidence").rglob("*") if p.is_file())
@@ -832,68 +1100,141 @@ for source in evidence_files:
 
 # A report title page; metadata remain as recorded in the unchanged Markdown sources.
 (OUT / "frontmatter" / "title.tex").write_text(
-    r"""\begin{titlepage}
-\centering
-\vspace*{2cm}
-{\Huge\bfseries Cardiomegaly Classification Research Project\par}
-\vspace{1.2cm}
-{\Large Comprehensive Evidence-Based Project Report\par}
-\vspace{1cm}
-{\large Stage 14 deliverable; Stages 1--13 documented\par}
-\vfill
-\begin{minipage}{0.82\textwidth}
-\centering
-This research and engineering record documents the available project evidence. It is not a clinical validation or a claim of diagnostic effectiveness. No research analyses were rerun to prepare this LaTeX conversion.
-\end{minipage}
-\vfill
-{\large Repository-root-relative evidence paths; report-local source materials included\par}
-\end{titlepage}
-""",
+    (
+        r"\begin{titlepage}"
+        "\n"
+        r"\centering"
+        "\n"
+        r"\vspace*{2cm}"
+        "\n"
+        r"{\Huge\bfseries Cardiomegaly Classification Research Project\par}"
+        "\n"
+        r"\vspace{1.2cm}"
+        "\n"
+        r"{\Large Comprehensive Evidence-Based Project Report\par}"
+        "\n"
+        r"\vspace{1cm}"
+        "\n"
+        r"{\large Stage 14 deliverable; Stages 1--13 documented\par}"
+        "\n"
+        r"\vfill"
+        "\n"
+        r"\begin{minipage}{0.82\textwidth}"
+        "\n"
+        r"\centering"
+        "\n"
+        "This research and engineering record documents the available project "
+        "evidence. It is not a clinical validation or a claim of diagnostic "
+        "effectiveness. No research analyses were rerun to prepare this LaTeX "
+        "conversion.\n"
+        r"\end{minipage}"
+        "\n"
+        r"\vfill"
+        "\n"
+        r"{\large Repository-root-relative evidence paths; "
+        r"report-local source materials included\par}"
+        "\n"
+        r"\end{titlepage}"
+        "\n"
+    ),
     encoding="utf-8",
 )
 (OUT / "frontmatter" / "abstract.tex").write_text(
-    r"""\chapter*{Abstract}
+    (
+        r"""\chapter*{Abstract}
 \phantomsection
 \addcontentsline{toc}{chapter}{Abstract}
-This report documents the Cardiomegaly Classification Research Project from dataset preparation through the completed Stage 13 independent image-level evaluation and current Stage 14 work. It records the fixed 14-stage chronology; dataset and provenance limitations; software implementation; all six 15-epoch CNN experiment conditions; validation performance, calibration, comparative error and paired statistical analyses; the validation-based Stage 12 model-selection decision; the frozen Stage 13 evaluation and its offline identifier correction; engineering history; and unresolved limitations. Machine-readable aggregate results, preserved figures, provenance records, and source traceability are included. Dataset identity and label provenance remain uncertain, patient-level independence and overlap are unknown, and no external or clinical validation was performed. The report makes no diagnostic-effectiveness or clinical-deployment claim.
-
-\vspace{0.5em}
-\noindent\textbf{Keywords:} chest radiography; image classification; model evaluation; calibration; provenance; reproducibility; research documentation.
-""",
+"""
+        "This report documents the Cardiomegaly Classification Research Project "
+        "from dataset preparation through the completed Stage 13 independent "
+        "image-level evaluation and current Stage 14 work. It records the fixed "
+        "14-stage chronology; dataset and provenance limitations; software "
+        "implementation; all six 15-epoch CNN experiment conditions; validation "
+        "performance, calibration, comparative error and paired statistical "
+        "analyses; the validation-based Stage 12 model-selection decision; the "
+        "frozen Stage 13 evaluation and its offline identifier correction; "
+        "engineering history; and unresolved limitations. Machine-readable "
+        "aggregate results, preserved figures, provenance records, and source "
+        "traceability are included. Dataset identity and label provenance remain "
+        "uncertain, patient-level independence and overlap are unknown, and no "
+        "external or clinical validation was performed. The report makes no "
+        "diagnostic-effectiveness or clinical-deployment claim.\n\n"
+        r"""\vspace{0.5em}
+\noindent\textbf{Keywords:} """
+        "chest radiography; image classification; model evaluation; "
+        "calibration; provenance; reproducibility; research documentation.\n"
+    ),
     encoding="utf-8",
 )
 (OUT / "frontmatter" / "declarations.tex").write_text(
-    r"""\chapter*{Author and Governance Declarations}
+    (
+        r"""\chapter*{Author and Governance Declarations}
 \phantomsection
 \addcontentsline{toc}{chapter}{Author and Governance Declarations}
 \begin{description}[leftmargin=4.2cm,style=nextline]
-\item[Authors and affiliations] Author names, order, affiliations, location, and corresponding-author details require author input.
-\item[Funding] Funding sources or an author-approved no-funding declaration remain to be supplied.
-\item[Conflicts of interest] Author declarations remain outstanding.
-\item[Ethics and data use] Institutional ethics/data-use determination and supporting references remain outstanding.
-\item[Privacy] Privacy authorization and any applicable waiver/consent documentation remain outstanding.
-\item[Data availability] Rights-cleared access route, restrictions, and release scope remain unresolved.
-\item[Author contributions] Author contributions require author input.
-\item[Acknowledgments] Acknowledgments require author input.
-\end{description}
-No declaration is invented in this conversion.
-""",
+"""
+        r"\item[Authors and affiliations] Author names, order, affiliations, "
+        "location, and corresponding-author details require author input.\n"
+        r"\item[Funding] Funding sources or an author-approved no-funding "
+        "declaration remain to be supplied.\n"
+        r"\item[Conflicts of interest] Author declarations remain outstanding."
+        "\n"
+        r"\item[Ethics and data use] Institutional ethics/data-use determination "
+        "and supporting references remain outstanding.\n"
+        r"\item[Privacy] Privacy authorization and any applicable waiver/consent "
+        "documentation remain outstanding.\n"
+        r"\item[Data availability] Rights-cleared access route, restrictions, "
+        "and release scope remain unresolved.\n"
+        r"\item[Author contributions] Author contributions require author input."
+        "\n"
+        r"\item[Acknowledgments] Acknowledgments require author input."
+        "\n\\end{description}\n"
+        "No declaration is invented in this conversion.\n"
+    ),
     encoding="utf-8",
 )
 
 # Place each full CSV table in the appendix most relevant to its content.
 table_groups = {
-    "appendix_B": ["all_training_history", "consolidated_experiment_results", "horizontal_flip_comparison", "training_curve_diagnostics"],
-    "appendix_C": ["stage13_classification_comparison", "stage13_per_model_metrics", "stage13_reliability_bins", "validation_calibration_bins", "validation_calibration_metrics", "validation_confusion_matrices", "validation_per_model_error_summary", "validation_per_model_metrics", "validation_flip_comparison"],
-    "appendix_D": ["stage13_exact_mcnemar", "stage13_model_bootstrap_intervals", "stage13_paired_bootstrap_differences", "stage13_paired_delong", "validation_bootstrap_results", "validation_statistical_comparisons"],
+    "appendix_B": [
+        "all_training_history",
+        "consolidated_experiment_results",
+        "horizontal_flip_comparison",
+        "training_curve_diagnostics",
+    ],
+    "appendix_C": [
+        "stage13_classification_comparison",
+        "stage13_per_model_metrics",
+        "stage13_reliability_bins",
+        "validation_calibration_bins",
+        "validation_calibration_metrics",
+        "validation_confusion_matrices",
+        "validation_per_model_error_summary",
+        "validation_per_model_metrics",
+        "validation_flip_comparison",
+    ],
+    "appendix_D": [
+        "stage13_exact_mcnemar",
+        "stage13_model_bootstrap_intervals",
+        "stage13_paired_bootstrap_differences",
+        "stage13_paired_delong",
+        "validation_bootstrap_results",
+        "validation_statistical_comparisons",
+    ],
 }
 for target, names in table_groups.items():
     path = OUT / "appendices" / (target.replace("appendix_", "appendix_") + ".tex")
     with path.open("a", encoding="utf-8") as stream:
         stream.write("\n\\section{Complete machine-readable CSV tables}\n")
-        stream.write("The following long tables preserve each copied CSV header, row, and numeric precision. The companion CSV files in \\path{tables/} remain authoritative machine-readable copies.\n")
+        stream.write(
+            "The following long tables preserve each copied CSV header, row, "
+            "and numeric precision. The companion CSV files in "
+            "\\path{tables/} remain authoritative machine-readable copies.\n"
+        )
         for name in names:
-            stream.write("\\subsection{" + tex_escape(name.replace("_", " ").title()) + "}\n")
+            stream.write(
+                "\\subsection{" + tex_escape(name.replace("_", " ").title()) + "}\n"
+            )
             stream.write("\\input{tables/" + name + ".tex}\n")
 
 # Build the master TeX document.
@@ -951,10 +1292,20 @@ for chapter in chapters:
 tex_main += r"\appendix" + "\n"
 for appendix in appendices:
     tex_main += rf"\input{{{appendix}}}" + "\n"
-tex_main += r"\backmatter" + "\n" + r"\bibliographystyle{plainnat}" + "\n" + r"\bibliography{references}" + "\n" + r"\end{document}" + "\n"
+tex_main += (
+    r"\backmatter"
+    + "\n"
+    + r"\bibliographystyle{plainnat}"
+    + "\n"
+    + r"\bibliography{references}"
+    + "\n"
+    + r"\end{document}"
+    + "\n"
+)
 (OUT / "main.tex").write_text(tex_main, encoding="utf-8", newline="\n")
 
-# Use the existing local bibliography copy; this build does not depend on manuscript files.
+# Use the existing local bibliography copy; this build does not depend on
+# manuscript files.
 references_path = OUT / "references.bib"
 if not references_path.is_file():
     raise FileNotFoundError("The local references.bib copy is required.")
@@ -972,14 +1323,25 @@ missing_citations = sorted(used_citations - bibliography_keys)
 if missing_citations:
     raise ValueError(f"Unresolved citation keys: {', '.join(missing_citations)}")
 master_content = (OUT / "main.tex").read_text(encoding="utf-8")
-if r"\bibliographystyle{plainnat}" not in master_content or r"\bibliography{references}" not in master_content:
-    raise ValueError("The master must use the natbib-compatible plainnat style and local references.bib.")
+if (
+    r"\bibliographystyle{plainnat}" not in master_content
+    or r"\bibliography{references}" not in master_content
+):
+    raise ValueError(
+        "The master must use the natbib-compatible plainnat style and local "
+        "references.bib."
+    )
 
 # Content-to-conversion checklist, section-by-section.
 checklist = [
     "# Content preservation checklist",
     "",
-    "All Markdown inputs are copied byte-for-byte under `source/markdown/`; the generated TeX is a conversion and does not modify report originals. Tables use exact source CSV cell strings. The checklist maps each source file and heading to its generated TeX destination.",
+    (
+        "All Markdown inputs are copied byte-for-byte under `source/markdown/`; "
+        "the generated TeX is a conversion and does not modify report originals. "
+        "Tables use exact source CSV cell strings. The checklist maps each source "
+        "file and heading to its generated TeX destination."
+    ),
     "",
     "| Source Markdown | Section / heading | Generated TeX |",
     "|---|---|---|",
@@ -999,52 +1361,129 @@ checklist.extend(
         "",
         "## Machine-readable tables",
         "",
-        "All 22 aggregate CSV files are copied unchanged under `tables/`, converted to full-row longtable TeX, and grouped into Appendices B (four experiment/history tables), C (nine metrics/calibration tables), D (six Stage 13 statistical tables), and the Stage 14 CAR result summaries. `all_training_history.csv` contains all 90 history rows with its original 13 columns and precision.",
+        (
+            "All 22 aggregate CSV files are copied unchanged under `tables/`, "
+            "converted to full-row longtable TeX, and grouped into Appendices B "
+            "(four experiment/history tables), C (nine metrics/calibration "
+            "tables), D (six Stage 13 statistical tables), and the Stage 14 CAR "
+            "result summaries. `all_training_history.csv` contains all 90 "
+            "history rows with its original 13 columns and precision."
+        ),
         "",
         "## Figures and known conversion constraints",
         "",
-        "All 44 report figures are included under `figures/`, including four CAR plots generated from validation-only results. Nine previously corrected report-local Stage 13 SVGs are preserved rather than overwritten from their source copies; corresponding PNG renderings are included. All 15 SVG figures are embedded from pre-rendered PNG assets under `figures/raster/`. The report uses no manuscript PDF figures. Overleaf can compile the bundled PNG assets with pdfLaTeX; no shell escape or external converter is needed.",
+        (
+            "All 44 report figures are included under `figures/`, including four "
+            "CAR plots generated from validation-only results. Nine previously "
+            "corrected report-local Stage 13 SVGs are preserved rather than "
+            "overwritten from their source copies; corresponding PNG renderings "
+            "are included. All 15 SVG figures are embedded from pre-rendered PNG "
+            "assets under `figures/raster/`. The report uses no manuscript PDF "
+            "figures. Overleaf can compile the bundled PNG assets with pdfLaTeX; "
+            "no shell escape or external converter is needed."
+        ),
         "",
-        "The `evidence/` folder contains the exact validation-only Grad-CAM prediction table and generation manifest cited in Chapter 14. It contains selected validation-example records, not the full validation prediction exports.",
+        (
+            "The `evidence/` folder contains the exact validation-only Grad-CAM "
+            "prediction table and generation manifest cited in Chapter 14. It "
+            "contains selected validation-example records, not the full "
+            "validation prediction exports."
+        ),
         "",
-        "Appendix G's source header has five fields while its data rows have six; the TeX conversion corrects the header to `Numerical source` and `Origin / status`, then emits three coordinated landscape longtables keyed by a stable record number. Appendix I is emitted as four coordinated landscape longtables keyed by activity ID. These generated views preserve each complete Markdown row and improve wrapping without duplicating or shortening source evidence.",
+        (
+            "Appendix G's source header has five fields while its data rows have "
+            "six; the TeX conversion corrects the header to `Numerical source` "
+            "and `Origin / status`, then emits three coordinated landscape "
+            "longtables keyed by a stable record number. Appendix I is emitted "
+            "as four coordinated landscape longtables keyed by activity ID. "
+            "These generated views preserve each complete Markdown row and "
+            "improve wrapping without duplicating or shortening source evidence."
+        ),
         "",
-        "The source of Chapter 6 abbreviated the split-integrity report reference to `.md`; no corresponding Markdown file exists in the repository. The TeX conversion explicitly records that no companion Markdown report was found, while preserving the original Markdown unchanged.",
+        (
+            "The source of Chapter 6 abbreviated the split-integrity report "
+            "reference to `.md`; no corresponding Markdown file exists in the "
+            "repository. The TeX conversion explicitly records that no companion "
+            "Markdown report was found, while preserving the original Markdown "
+            "unchanged."
+        ),
         "",
-        "Chapter 7's shorthand source-module names are expanded to `src/cardiomegaly/` paths in TeX. Appendix F identifies package-relative module filenames explicitly, and Appendix G's visual-register link is converted to the repository-root path.",
+        (
+            "Chapter 7's shorthand source-module names are expanded to "
+            "`src/cardiomegaly/` paths in TeX. Appendix F identifies "
+            "package-relative module filenames explicitly, and Appendix G's "
+            "visual-register link is converted to the repository-root path."
+        ),
         "",
-        "Validation performed: source Markdown byte comparisons, exact CSV and evidence-sidecar copy comparisons, unchanged image copy comparisons and preserved visual-correction asset checks, CSV/TeX row-count checks, citation-key and cross-reference membership checks, expected chapter/appendix counts, figure, caption, heading, and asset-path checks, and Overleaf ZIP integrity/inventory checks. Source paths are kept outside captions, generated section prefixes defer to LaTeX numbering, and table widths account for inter-column padding. The regenerated project was compiled locally with MiKTeX using pdfLaTeX, BibTeX, pdfLaTeX, and pdfLaTeX, producing a 290-page PDF. The ZIP passed archive integrity and inventory checks; a hosted Overleaf PDF was not verified.",
+        (
+            "Validation performed: source Markdown byte comparisons, exact CSV "
+            "and evidence-sidecar copy comparisons, unchanged image copy "
+            "comparisons and preserved visual-correction asset checks, CSV/TeX "
+            "row-count checks, citation-key and cross-reference membership "
+            "checks, expected chapter/appendix counts, figure, caption, heading, "
+            "and asset-path checks, and Overleaf ZIP integrity/inventory checks. "
+            "Source paths are kept outside captions, generated section prefixes "
+            "defer to LaTeX numbering, and table widths account for inter-column "
+            "padding. The regenerated project was compiled locally with MiKTeX "
+            "using pdfLaTeX, BibTeX, pdfLaTeX, and pdfLaTeX, producing a "
+            "290-page PDF. The ZIP passed archive integrity and inventory "
+            "checks; a hosted Overleaf PDF was not verified."
+        ),
     ]
 )
-(OUT / "content_preservation_checklist.md").write_text("\n".join(checklist) + "\n", encoding="utf-8", newline="\n")
+(OUT / "content_preservation_checklist.md").write_text(
+    "\n".join(checklist) + "\n", encoding="utf-8", newline="\n"
+)
 
 # Project instructions for Overleaf and local use.
 (OUT / "README.md").write_text(
-    """# Comprehensive report LaTeX project
-
-This self-contained project converts the audited Markdown report while preserving the original Markdown under `source/markdown/`. The 22 aggregate CSVs remain in `tables/`; each is also included as a full-row LaTeX longtable in the report appendices. All 90 training-history records are included.
-
-## Compile on Overleaf
-
-Upload `overleaf_submission.zip` and choose **pdfLaTeX**. All 15 SVGs use their pre-rendered PNGs under `figures/raster/`; SVG sources are retained, including the nine previously corrected report-local Stage 13 variants. The LaTeX document has no manuscript PDF figure dependency and needs no shell escape or external SVG conversion. The report also includes its PNG figures.
-
-In Overleaf, set the compiler to **pdfLaTeX** and the bibliography processor to **BibTeX** (not Biber). The required sequence is pdfLaTeX, BibTeX, pdfLaTeX, pdfLaTeX; Overleaf may perform these passes automatically. The master uses `\\bibliographystyle{plainnat}` and `\\bibliography{references}` with `natbib`; the bundled `references.bib` file contains the report citations. Local MiKTeX compilation succeeded using the required sequence and produced a 290-page PDF; visual inspection was performed on the locally compiled PDF. The Overleaf ZIP passed archive integrity and inventory checks, but a hosted Overleaf PDF was not verified.
-
-## Project map
-
-- `main.tex`: master document.
-- `frontmatter/`: title page, abstract, author/governance placeholders, report overview, README, and registers.
-- `chapters/chapter_01.tex`–`chapter_16.tex`: 16 report chapters.
-- `appendices/appendix_A.tex`–`appendix_I.tex`: nine appendices.
-- `tables/*.csv` and `tables/*.tex`: exact aggregate sources and complete TeX tables.
-- `figures/`: all 44 report figures, including the four CAR plots, SVG/PNG sources, the nine preserved Stage 13 SVG corrections, and the 15 pre-rendered SVG PNGs.
-- `evidence/`: selected validation-only Grad-CAM prediction records and generation provenance cited by the report.
-- `source/markdown/`: byte-identical source Markdown files.
-- `content_preservation_checklist.md`: per-file and per-heading mapping.
-- `generate_project.py`: standard-library conversion/build script.
-
-All source paths in the report are repository-root-relative unless identified as archive members. Selected training-partition ROI review images and validation-only Grad-CAM examples are included; no held-out test images, credentials, or full per-image prediction exports are included.
-""",
+    (
+        "# Comprehensive report LaTeX project\n\n"
+        "This self-contained project converts the audited Markdown report while "
+        "preserving the original Markdown under `source/markdown/`. The 22 "
+        "aggregate CSVs remain in `tables/`; each is also included as a full-row "
+        "LaTeX longtable in the report appendices. All 90 training-history "
+        "records are included.\n\n"
+        "## Compile on Overleaf\n\n"
+        "Upload `overleaf_submission.zip` and choose **pdfLaTeX**. All 15 SVGs "
+        "use their pre-rendered PNGs under `figures/raster/`; SVG sources are "
+        "retained, including the nine previously corrected report-local Stage 13 "
+        "variants. The LaTeX document has no manuscript PDF figure dependency "
+        "and needs no shell escape or external SVG conversion. The report also "
+        "includes its PNG figures.\n\n"
+        "In Overleaf, set the compiler to **pdfLaTeX** and the bibliography "
+        "processor to **BibTeX** (not Biber). The required sequence is pdfLaTeX, "
+        "BibTeX, pdfLaTeX, pdfLaTeX; Overleaf may perform these passes "
+        "automatically. The master uses `\\bibliographystyle{plainnat}` and "
+        "`\\bibliography{references}` with `natbib`; the bundled "
+        "`references.bib` file contains the report citations. Local MiKTeX "
+        "compilation succeeded using the required sequence and produced a "
+        "290-page PDF; visual inspection was performed on the locally compiled "
+        "PDF. The Overleaf ZIP passed archive integrity and inventory checks, "
+        "but a hosted Overleaf PDF was not verified.\n\n"
+        "## Project map\n\n"
+        "- `main.tex`: master document.\n"
+        "- `frontmatter/`: title page, abstract, author/governance placeholders, "
+        "report overview, README, and registers.\n"
+        "- `chapters/chapter_01.tex`–`chapter_16.tex`: 16 report chapters.\n"
+        "- `appendices/appendix_A.tex`–`appendix_I.tex`: nine appendices.\n"
+        "- `tables/*.csv` and `tables/*.tex`: exact aggregate sources and "
+        "complete TeX tables.\n"
+        "- `figures/`: all 44 report figures, including the four CAR plots, "
+        "SVG/PNG sources, the nine preserved Stage 13 SVG corrections, and the "
+        "15 pre-rendered SVG PNGs.\n"
+        "- `evidence/`: selected validation-only Grad-CAM prediction records "
+        "and generation provenance cited by the report.\n"
+        "- `source/markdown/`: byte-identical source Markdown files.\n"
+        "- `content_preservation_checklist.md`: per-file and per-heading "
+        "mapping.\n"
+        "- `generate_project.py`: standard-library conversion/build script.\n\n"
+        "All source paths in the report are repository-root-relative unless "
+        "identified as archive members. Selected training-partition ROI review "
+        "images and validation-only Grad-CAM examples are included; no held-out "
+        "test images, credentials, or full per-image prediction exports are "
+        "included.\n"
+    ),
     encoding="utf-8",
 )
 
@@ -1069,7 +1508,9 @@ for src in evidence_files:
     copied = OUT / "evidence" / src.relative_to(REPORT / "evidence")
     if src.read_bytes() != copied.read_bytes():
         raise RuntimeError(f"Evidence copy mismatch: {src}")
-with zipfile.ZipFile(OUT / "overleaf_submission.zip", "w", zipfile.ZIP_DEFLATED) as archive:
+with zipfile.ZipFile(
+    OUT / "overleaf_submission.zip", "w", zipfile.ZIP_DEFLATED
+) as archive:
     for path in sorted(OUT.rglob("*")):
         if (
             path.is_file()
@@ -1080,6 +1521,12 @@ with zipfile.ZipFile(OUT / "overleaf_submission.zip", "w", zipfile.ZIP_DEFLATED)
 
 print(f"Markdown sources copied and converted: {len(source_files)}")
 print(f"Chapter files: {len(chapters)}; appendix files: {len(appendices)}")
-print(f"CSV tables: {len(csv_files)}; figures: {len(figure_files)}; SVG PNG assets: {len(list((OUT / 'figures' / 'raster').rglob('*.png')))}")
-print(f"Malformed Markdown table rows normalized: {sum(TABLE_REPAIRS.values())} ({TABLE_REPAIRS})")
+print(
+    f"CSV tables: {len(csv_files)}; figures: {len(figure_files)}; "
+    f"SVG PNG assets: {len(list((OUT / 'figures' / 'raster').rglob('*.png')))}"
+)
+print(
+    f"Malformed Markdown table rows normalized: "
+    f"{sum(TABLE_REPAIRS.values())} ({TABLE_REPAIRS})"
+)
 print(f"Overleaf ZIP: {OUT / 'overleaf_submission.zip'}")

@@ -1,13 +1,12 @@
-﻿from pathlib import Path
-import zipfile
-import json
 import csv
 import hashlib
-import statistics
-from collections import defaultdict
+import json
+import zipfile
+from pathlib import Path
 
 try:
     import matplotlib.pyplot as plt
+
     PLOTS_AVAILABLE = True
 except ImportError:
     PLOTS_AVAILABLE = False
@@ -30,8 +29,10 @@ histories = []
 provenance = []
 integrity = []
 
+
 def sha256_bytes(data):
     return hashlib.sha256(data).hexdigest()
+
 
 print("=" * 75)
 print("CARDIOMEGALY EXPERIMENT ANALYSIS")
@@ -75,14 +76,10 @@ for exp_id in EXPECTED:
         if summary.get("test_evaluated") is not False:
             raise ValueError(f"Unexpected test evaluation status: {exp_id}")
 
-        rows = list(csv.DictReader(
-            history_bytes.decode("utf-8-sig").splitlines()
-        ))
+        rows = list(csv.DictReader(history_bytes.decode("utf-8-sig").splitlines()))
 
         if len(rows) != 15:
-            raise ValueError(
-                f"{exp_id}: expected 15 history rows, got {len(rows)}"
-            )
+            raise ValueError(f"{exp_id}: expected 15 history rows, got {len(rows)}")
 
         architecture = summary["architecture"]
         flip = bool(summary["horizontal_flip_enabled"])
@@ -95,16 +92,13 @@ for exp_id in EXPECTED:
 
         for row in rows:
             if row["status"] != "completed" or row["error"].strip():
-                raise ValueError(
-                    f"Training status/error problem in {exp_id}"
-                )
+                raise ValueError(f"Training status/error problem in {exp_id}")
 
             row["horizontal_flip_enabled"] = flip
             row["phase"] = int(row["phase"])
             row["epoch"] = int(row["epoch"])
             row["global_epoch"] = (
-                row["epoch"] if row["phase"] == 1
-                else 3 + row["epoch"]
+                row["epoch"] if row["phase"] == 1 else 3 + row["epoch"]
             )
 
             for key in [
@@ -120,51 +114,51 @@ for exp_id in EXPECTED:
             histories.append(row)
 
         # Check that the best ROC-AUC in history agrees with summary.
-        max_history_auc = max(
-            r["validation_roc_auc"] for r in rows
+        max_history_auc = max(r["validation_roc_auc"] for r in rows)
+
+        auc_matches = abs(max_history_auc - summary["best_validation_roc_auc"]) < 1e-8
+
+        summaries.append(
+            {
+                "experiment_id": exp_id,
+                "architecture": architecture,
+                "horizontal_flip_enabled": flip,
+                "best_validation_roc_auc": summary["best_validation_roc_auc"],
+                "best_validation_loss": summary["best_validation_loss"],
+                "epochs_recorded": summary["epochs_recorded_this_run"],
+                "best_checkpoint": summary["best_checkpoint"],
+                "test_evaluated": summary["test_evaluated"],
+                "seed": config["seed"],
+                "batch_size": config["batch_size"],
+                "initialization": config["initialization"],
+                "history_rows": len(rows),
+                "best_auc_matches_history": auc_matches,
+            }
         )
 
-        auc_matches = abs(
-            max_history_auc - summary["best_validation_roc_auc"]
-        ) < 1e-8
+        provenance.append(
+            {
+                "experiment_id": exp_id,
+                "artifact_provenance": prov,
+                "environment": env,
+            }
+        )
 
-        summaries.append({
-            "experiment_id": exp_id,
-            "architecture": architecture,
-            "horizontal_flip_enabled": flip,
-            "best_validation_roc_auc":
-                summary["best_validation_roc_auc"],
-            "best_validation_loss":
-                summary["best_validation_loss"],
-            "epochs_recorded": summary["epochs_recorded_this_run"],
-            "best_checkpoint": summary["best_checkpoint"],
-            "test_evaluated": summary["test_evaluated"],
-            "seed": config["seed"],
-            "batch_size": config["batch_size"],
-            "initialization": config["initialization"],
-            "history_rows": len(rows),
-            "best_auc_matches_history": auc_matches,
-        })
-
-        provenance.append({
-            "experiment_id": exp_id,
-            "artifact_provenance": prov,
-            "environment": env,
-        })
-
-        integrity.append({
-            "experiment_id": exp_id,
-            "archive_exists": True,
-            "required_files_present": True,
-            "history_rows": len(rows),
-            "all_epochs_completed": True,
-            "test_evaluated": summary["test_evaluated"],
-            "config_sha256": sha256_bytes(config_bytes),
-            "history_sha256": sha256_bytes(history_bytes),
-            "summary_sha256": sha256_bytes(summary_bytes),
-            "zip_size_MB": round(archive.stat().st_size / 1024**2, 2),
-            "best_auc_matches_history": auc_matches,
-        })
+        integrity.append(
+            {
+                "experiment_id": exp_id,
+                "archive_exists": True,
+                "required_files_present": True,
+                "history_rows": len(rows),
+                "all_epochs_completed": True,
+                "test_evaluated": summary["test_evaluated"],
+                "config_sha256": sha256_bytes(config_bytes),
+                "history_sha256": sha256_bytes(history_bytes),
+                "summary_sha256": sha256_bytes(summary_bytes),
+                "zip_size_MB": round(archive.stat().st_size / 1024**2, 2),
+                "best_auc_matches_history": auc_matches,
+            }
+        )
 
         print(
             f"Verified: {exp_id} | "
@@ -173,24 +167,32 @@ for exp_id in EXPECTED:
         )
 
 # Save consolidated results
-with open(OUT / "consolidated_experiment_results.csv",
-          "w", newline="", encoding="utf-8-sig") as f:
+with open(
+    OUT / "consolidated_experiment_results.csv", "w", newline="", encoding="utf-8-sig"
+) as f:
     writer = csv.DictWriter(f, fieldnames=list(summaries[0].keys()))
     writer.writeheader()
     writer.writerows(summaries)
 
 # Save all 90 history records
 history_fields = [
-    "experiment_id", "architecture", "horizontal_flip_enabled",
-    "phase", "epoch", "global_epoch", "training_loss",
-    "validation_loss", "validation_roc_auc", "learning_rate",
-    "epoch_duration_seconds", "status", "error"
+    "experiment_id",
+    "architecture",
+    "horizontal_flip_enabled",
+    "phase",
+    "epoch",
+    "global_epoch",
+    "training_loss",
+    "validation_loss",
+    "validation_roc_auc",
+    "learning_rate",
+    "epoch_duration_seconds",
+    "status",
+    "error",
 ]
 
-with open(OUT / "all_training_history.csv",
-          "w", newline="", encoding="utf-8-sig") as f:
-    writer = csv.DictWriter(f, fieldnames=history_fields,
-                            extrasaction="ignore")
+with open(OUT / "all_training_history.csv", "w", newline="", encoding="utf-8-sig") as f:
+    writer = csv.DictWriter(f, fieldnames=history_fields, extrasaction="ignore")
     writer.writeheader()
     writer.writerows(histories)
 
@@ -199,43 +201,42 @@ effects = []
 
 for architecture in ["resnet18", "efficientnet_b0", "mobilenet_v2"]:
     no_flip = next(
-        x for x in summaries
-        if x["architecture"] == architecture
-        and not x["horizontal_flip_enabled"]
+        x
+        for x in summaries
+        if x["architecture"] == architecture and not x["horizontal_flip_enabled"]
     )
     flip = next(
-        x for x in summaries
-        if x["architecture"] == architecture
-        and x["horizontal_flip_enabled"]
+        x
+        for x in summaries
+        if x["architecture"] == architecture and x["horizontal_flip_enabled"]
     )
 
-    effects.append({
-        "architecture": architecture,
-        "roc_auc_without_flip": no_flip["best_validation_roc_auc"],
-        "roc_auc_with_flip": flip["best_validation_roc_auc"],
-        "roc_auc_delta_flip_minus_no_flip":
-            flip["best_validation_roc_auc"]
+    effects.append(
+        {
+            "architecture": architecture,
+            "roc_auc_without_flip": no_flip["best_validation_roc_auc"],
+            "roc_auc_with_flip": flip["best_validation_roc_auc"],
+            "roc_auc_delta_flip_minus_no_flip": flip["best_validation_roc_auc"]
             - no_flip["best_validation_roc_auc"],
-        "loss_without_flip": no_flip["best_validation_loss"],
-        "loss_with_flip": flip["best_validation_loss"],
-        "loss_delta_flip_minus_no_flip":
-            flip["best_validation_loss"]
+            "loss_without_flip": no_flip["best_validation_loss"],
+            "loss_with_flip": flip["best_validation_loss"],
+            "loss_delta_flip_minus_no_flip": flip["best_validation_loss"]
             - no_flip["best_validation_loss"],
-    })
+        }
+    )
 
-with open(OUT / "horizontal_flip_comparison.csv",
-          "w", newline="", encoding="utf-8-sig") as f:
+with open(
+    OUT / "horizontal_flip_comparison.csv", "w", newline="", encoding="utf-8-sig"
+) as f:
     writer = csv.DictWriter(f, fieldnames=list(effects[0].keys()))
     writer.writeheader()
     writer.writerows(effects)
 
 # Save provenance and integrity records
-with open(OUT / "provenance_and_environment.json",
-          "w", encoding="utf-8") as f:
+with open(OUT / "provenance_and_environment.json", "w", encoding="utf-8") as f:
     json.dump(provenance, f, indent=2)
 
-with open(OUT / "artifact_integrity_report.json",
-          "w", encoding="utf-8") as f:
+with open(OUT / "artifact_integrity_report.json", "w", encoding="utf-8") as f:
     json.dump(integrity, f, indent=2)
 
 # Generate charts
@@ -253,18 +254,13 @@ if PLOTS_AVAILABLE:
 
     labels = [
         summary_map[x]["architecture"]
-        + (" + Flip" if summary_map[x]["horizontal_flip_enabled"]
-           else " - No Flip")
+        + (" + Flip" if summary_map[x]["horizontal_flip_enabled"] else " - No Flip")
         for x in order
     ]
 
-    auc_values = [
-        summary_map[x]["best_validation_roc_auc"] for x in order
-    ]
+    auc_values = [summary_map[x]["best_validation_roc_auc"] for x in order]
 
-    loss_values = [
-        summary_map[x]["best_validation_loss"] for x in order
-    ]
+    loss_values = [summary_map[x]["best_validation_loss"] for x in order]
 
     plt.figure(figsize=(11, 6))
     plt.bar(labels, auc_values)
@@ -291,15 +287,15 @@ if PLOTS_AVAILABLE:
 
         for flip in [False, True]:
             exp = next(
-                x for x in summaries
+                x
+                for x in summaries
                 if x["architecture"] == architecture
                 and x["horizontal_flip_enabled"] == flip
             )
 
             exp_rows = sorted(
-                [r for r in histories
-                 if r["experiment_id"] == exp["experiment_id"]],
-                key=lambda r: r["global_epoch"]
+                [r for r in histories if r["experiment_id"] == exp["experiment_id"]],
+                key=lambda r: r["global_epoch"],
             )
 
             condition = "Flip enabled" if flip else "Flip disabled"
@@ -309,7 +305,7 @@ if PLOTS_AVAILABLE:
                 epochs,
                 [r["training_loss"] for r in exp_rows],
                 marker="o",
-                label=f"{condition} - Training"
+                label=f"{condition} - Training",
             )
 
             plt.plot(
@@ -317,7 +313,7 @@ if PLOTS_AVAILABLE:
                 [r["validation_loss"] for r in exp_rows],
                 marker="s",
                 linestyle="--",
-                label=f"{condition} - Validation"
+                label=f"{condition} - Validation",
             )
 
         plt.xlabel("Epoch")
@@ -326,16 +322,13 @@ if PLOTS_AVAILABLE:
         plt.legend()
         plt.grid(True)
         plt.tight_layout()
-        plt.savefig(
-            OUT / f"{architecture}_training_curves.png",
-            dpi=200
-        )
+        plt.savefig(OUT / f"{architecture}_training_curves.png", dpi=200)
         plt.close()
 
     plt.figure(figsize=(8, 5))
     plt.bar(
         [x["architecture"] for x in effects],
-        [x["roc_auc_delta_flip_minus_no_flip"] for x in effects]
+        [x["roc_auc_delta_flip_minus_no_flip"] for x in effects],
     )
     plt.axhline(0, linewidth=1)
     plt.ylabel("ROC-AUC Difference (Flip - No Flip)")
@@ -382,9 +375,7 @@ report += [
     "- Patient-level independence must be confirmed separately.",
 ]
 
-(OUT / "analysis_summary.md").write_text(
-    "\n".join(report), encoding="utf-8"
-)
+(OUT / "analysis_summary.md").write_text("\n".join(report), encoding="utf-8")
 
 print("\n" + "=" * 75)
 print("ANALYSIS COMPLETED")

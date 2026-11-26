@@ -895,8 +895,7 @@ def _refresh_existing_representative_visualization(run_directory: Path) -> int:
         or not roi.approval_status
         or roi.geometry_sha256 != summary["roi"]["geometry_sha256"]
         or roi.configuration_sha256 != summary["roi"]["configuration_sha256"]
-        or roi.approval_record_sha256
-        != summary["approval"]["approval_record_sha256"]
+        or roi.approval_record_sha256 != summary["approval"]["approval_record_sha256"]
     ):
         raise ValueError("Existing CAR run is not bound to the current frozen ROI")
     assert_narrow_candidate_1(roi)
@@ -1069,8 +1068,7 @@ def _write_representative_contact_sheet_from_evidence(
         )
         for column, (_, experiment_id, _) in enumerate(EXPERIMENTS):
             rows_by_id = {
-                row["image_id"]: row
-                for row in rows_by_experiment[experiment_id]
+                row["image_id"]: row for row in rows_by_experiment[experiment_id]
             }
             row = rows_by_id[image_id]
             source = evidence_by_pair[(experiment_id, image_id)]
@@ -1103,15 +1101,11 @@ def _write_representative_contact_sheet_from_evidence(
             scale = panel - 1
             draw.ellipse(
                 (
-                    x
-                    + roi.ellipse.center_x * scale
-                    - roi.ellipse.radius_x * scale,
+                    x + roi.ellipse.center_x * scale - roi.ellipse.radius_x * scale,
                     y_image
                     + roi.ellipse.center_y * scale
                     - roi.ellipse.radius_y * scale,
-                    x
-                    + roi.ellipse.center_x * scale
-                    + roi.ellipse.radius_x * scale,
+                    x + roi.ellipse.center_x * scale + roi.ellipse.radius_x * scale,
                     y_image
                     + roi.ellipse.center_y * scale
                     + roi.ellipse.radius_y * scale,
@@ -1822,10 +1816,9 @@ def _verify_existing_output_integrity_manifest(output_root: Path) -> None:
         path = (output_root / relative).resolve()
         if not path.is_relative_to(output_root.resolve()) or not path.is_file():
             raise ValueError(f"CAR output manifest path is invalid: {relative}")
-        if (
-            path.stat().st_size != metadata.get("size_bytes")
-            or _sha256_file(path) != metadata.get("sha256")
-        ):
+        if path.stat().st_size != metadata.get("size_bytes") or _sha256_file(
+            path
+        ) != metadata.get("sha256"):
             raise ValueError(f"CAR output integrity mismatch: {relative}")
 
 

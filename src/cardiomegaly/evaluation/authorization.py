@@ -104,21 +104,16 @@ class TestEvaluator:
         if completion_marker.exists():
             raise ValueError("Final test evaluation has already been completed")
         manager = CheckpointManager()
-        expected_checkpoint_sha256 = str(
-            experiment_record["best_checkpoint_sha256"]
-        )
+        expected_checkpoint_sha256 = str(experiment_record["best_checkpoint_sha256"])
         if (
             frozen_checkpoint_sha256 is not None
             and frozen_checkpoint_sha256 != expected_checkpoint_sha256
         ):
             raise ValueError("Frozen checkpoint SHA-256 does not match experiment lock")
         actual_checkpoint_sha256 = _sha256_file(checkpoint)
-        if (
-            actual_checkpoint_sha256 != expected_checkpoint_sha256
-            or (
-                frozen_checkpoint_sha256 is not None
-                and actual_checkpoint_sha256 != frozen_checkpoint_sha256
-            )
+        if actual_checkpoint_sha256 != expected_checkpoint_sha256 or (
+            frozen_checkpoint_sha256 is not None
+            and actual_checkpoint_sha256 != frozen_checkpoint_sha256
         ):
             raise ValueError(
                 "Selected checkpoint SHA-256 does not match frozen decision and lock"
@@ -171,9 +166,7 @@ class TestEvaluator:
         metadata_fields: dict[str, str | int | float | bool] = {
             "training_phase": int(experiment_record["selected_checkpoint_phase"]),
             "selected_epoch": int(experiment_record["selected_checkpoint_epoch"]),
-            "validation_roc_auc": float(
-                experiment_record["best_validation_roc_auc"]
-            ),
+            "validation_roc_auc": float(experiment_record["best_validation_roc_auc"]),
             "validation_loss": float(experiment_record["best_validation_loss"]),
             "horizontal_flip_enabled": bool(
                 experiment_record["horizontal_flip_enabled"]

@@ -9,7 +9,7 @@ import struct
 import zlib
 from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, TypedDict
 
@@ -180,7 +180,9 @@ def decode_grayscale_png(encoded: bytes) -> DecodedGrayscalePng:
             if header is not None or chunk_length != 13:
                 raise ValueError("PNG must contain exactly one 13-byte IHDR")
             header = struct.unpack(">IIBBBBB", chunk_data)
-            width, height, bit_depth, color_type, compression, filtering, interlace = header
+            width, height, bit_depth, color_type, compression, filtering, interlace = (
+                header
+            )
             if width == 0 or height == 0:
                 raise ValueError("PNG dimensions must be positive")
             if color_type != 0 or bit_depth != 8 or interlace != 0:
@@ -225,10 +227,14 @@ def decode_grayscale_png(encoded: bytes) -> DecodedGrayscalePng:
         raise ValueError("PNG image data has an invalid or incomplete zlib stream")
 
     pixels = _decode_scanlines(scanlines, width, height)
-    pixel_digest = hashlib.sha256(struct.pack(">II", width, height) + pixels).hexdigest()
+    pixel_digest = hashlib.sha256(
+        struct.pack(">II", width, height) + pixels
+    ).hexdigest()
     pixel_values = list(pixels)
     mean = statistics.fmean(pixel_values)
-    variance = max(0.0, statistics.fmean(value * value for value in pixel_values) - mean**2)
+    variance = max(
+        0.0, statistics.fmean(value * value for value in pixel_values) - mean**2
+    )
     return DecodedGrayscalePng(
         width=width,
         height=height,
@@ -442,7 +448,9 @@ def audit_dataset(
     duplicate_file_groups = _duplicate_groups(images, "file_sha256")
     duplicate_pixel_groups = _duplicate_groups(images, "pixel_sha256")
     valid_records = [
-        image for image in images if image.validation_status in {"valid", "wrong_dimensions"}
+        image
+        for image in images
+        if image.validation_status in {"valid", "wrong_dimensions"}
     ]
     dimension_counts = Counter(
         f"{image.width}x{image.height}"
@@ -455,24 +463,28 @@ def audit_dataset(
     color_type_counts = Counter(
         image.color_type for image in valid_records if image.color_type is not None
     )
-    mode_counts = Counter(image.mode for image in valid_records if image.mode is not None)
+    mode_counts = Counter(
+        image.mode for image in valid_records if image.mode is not None
+    )
     directory_counts: Counter[str] = Counter(
         "/".join(part for part in (image.split, image.class_directory) if part)
         for image in images
         if image.split is not None and image.class_directory is not None
     )
-    numeric_filenames = sum(
-        image.patient_id_candidate is not None for image in images
-    )
+    numeric_filenames = sum(image.patient_id_candidate is not None for image in images)
     corrupt_images = sum(image.validation_status == "corrupt" for image in images)
     unsupported_images = sum(
         image.validation_status in {"unsupported", "unsupported_format"}
         for image in images
     )
-    wrong_dimensions = sum(image.validation_status == "wrong_dimensions" for image in images)
+    wrong_dimensions = sum(
+        image.validation_status == "wrong_dimensions" for image in images
+    )
     symlinks = sum(item.is_symlink for item in discovered)
     expected_image_count_matches = (
-        len(images) == expected_image_count if expected_image_count is not None else None
+        len(images) == expected_image_count
+        if expected_image_count is not None
+        else None
     )
     expected_partitions_match = (
         all(
@@ -487,7 +499,7 @@ def audit_dataset(
     )
     image_sizes = [image.size_bytes for image in images]
     summary: dict[str, Any] = {
-        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "generated_at_utc": datetime.now(UTC).isoformat(),
         "dataset_root": str(root),
         "label_semantics": "unverified; class directory names are recorded verbatim",
         "patient_linkage": (
@@ -519,7 +531,9 @@ def audit_dataset(
         "images_by_split": dict(sorted(partition_counts.items())),
         "images_by_split_and_class_directory": dict(sorted(directory_counts.items())),
         "class_directory_semantics": "unverified",
-        "expected_dimensions": list(expected_size) if expected_size is not None else None,
+        "expected_dimensions": list(expected_size)
+        if expected_size is not None
+        else None,
         "protocol_expected_image_count": expected_image_count,
         "image_count_matches_protocol": expected_image_count_matches,
         "protocol_expected_partition_counts": expected_partition_counts,

@@ -128,11 +128,15 @@ def read_validation_predictions() -> tuple[
                     )
                 by_id[image_id] = row
             predictions[experiment_id] = by_id
-    return predictions, metadata, {
-        "archive_sha256": archive_hash,
-        "metadata_sha256": hashlib.sha256(metadata_bytes).hexdigest(),
-        **member_hashes,
-    }
+    return (
+        predictions,
+        metadata,
+        {
+            "archive_sha256": archive_hash,
+            "metadata_sha256": hashlib.sha256(metadata_bytes).hexdigest(),
+            **member_hashes,
+        },
+    )
 
 
 def select_validation_examples(
@@ -155,8 +159,7 @@ def select_validation_examples(
             raise ValueError(f"No shared validation example for label {label}")
         image_id = matching[0]
         rows = [
-            predictions[experiment_id][image_id]
-            for _, experiment_id, _ in EXPERIMENTS
+            predictions[experiment_id][image_id] for _, experiment_id, _ in EXPERIMENTS
         ]
         if len({row["relative_path"] for row in rows}) != 1:
             raise ValueError(f"Validation path differs across predictions: {image_id}")
@@ -196,9 +199,8 @@ def render_architecture_sheet(
     panel_label_height = 30
     gap = 14
     width = 3 * panel_size + 4 * margin + 2 * gap
-    height = (
-        header_height
-        + 2 * (row_label_height + panel_size + panel_label_height + margin)
+    height = header_height + 2 * (
+        row_label_height + panel_size + panel_label_height + margin
     )
     sheet = Image.new("RGB", (width, height), "white")
     draw = ImageDraw.Draw(sheet)
@@ -306,7 +308,10 @@ def main() -> int:
 
         checkpoint_path = experiment_directory / "best_overall.pth"
         checkpoint_hash = sha256_file(checkpoint_path)
-        if inference_metadata["checkpoint_sha256"].get(experiment_id) != checkpoint_hash:
+        if (
+            inference_metadata["checkpoint_sha256"].get(experiment_id)
+            != checkpoint_hash
+        ):
             raise ValueError(f"Checkpoint hash mismatch: {experiment_id}")
         checkpoint_hashes[experiment_id] = checkpoint_hash
         payload = CheckpointManager().load(checkpoint_path, map_location="cpu")
@@ -322,11 +327,13 @@ def main() -> int:
         model.load_state_dict(state_dict, strict=True)
         model.eval()
 
-        for label, example in selected.items():
+        for _, example in selected.items():
             prediction = predictions[experiment_id][example["image_id"]]
-            source_path = (data_config.dataset_root / example["relative_path"]).resolve()
+            source_path = (
+                data_config.dataset_root / example["relative_path"]
+            ).resolve()
             if not source_path.is_relative_to(data_config.dataset_root.resolve()):
-                raise ValueError(f"Validation image path escapes dataset root")
+                raise ValueError("Validation image path escapes dataset root")
             if not source_path.is_file():
                 raise FileNotFoundError(f"Missing validation image: {source_path}")
             image_hashes[example["image_id"]] = sha256_file(source_path)
@@ -342,14 +349,13 @@ def main() -> int:
                 checkpoint_sha256=checkpoint_hash,
             )
             archived_probability = float(prediction["positive_probability"])
-            if (
-                cam.predicted_class != int(prediction["predicted_label"])
-                or not math.isclose(
-                    cam.predicted_probability,
-                    archived_probability,
-                    rel_tol=0.0,
-                    abs_tol=1e-4,
-                )
+            if cam.predicted_class != int(
+                prediction["predicted_label"]
+            ) or not math.isclose(
+                cam.predicted_probability,
+                archived_probability,
+                rel_tol=0.0,
+                abs_tol=1e-4,
             ):
                 raise ValueError(
                     f"Frozen checkpoint output does not match archived validation "
@@ -380,7 +386,9 @@ def main() -> int:
                 "explained_class": str(cam.target_class),
                 "target_layer": cam.target_layer_name,
                 "raw_map_path": saved["raw_map"].relative_to(ROOT).as_posix(),
-                "normalized_map_path": saved["normalized_map"].relative_to(ROOT).as_posix(),
+                "normalized_map_path": saved["normalized_map"]
+                .relative_to(ROOT)
+                .as_posix(),
                 "original_path": saved["original"].relative_to(ROOT).as_posix(),
                 "heatmap_path": saved["heatmap"].relative_to(ROOT).as_posix(),
                 "overlay_path": saved["overlay"].relative_to(ROOT).as_posix(),
@@ -425,8 +433,7 @@ def main() -> int:
         ),
         "selected_examples": list(selected.values()),
         "validation_prediction_archive": (
-            "cloud/kaggle/validation_outputs/backups/"
-            "validation_analysis_bundle.zip"
+            "cloud/kaggle/validation_outputs/backups/validation_analysis_bundle.zip"
         ),
         "source_hashes": source_hashes,
         "split_manifest": "data/manifests/split_manifest.csv",
@@ -464,16 +471,23 @@ def main() -> int:
         "outputs": {
             "example_table": "evidence/gradcam_validation_examples.csv",
             "figures": [
-                (Path("figures") / "gradcam" / f"gradcam_{architecture}_{directory}_validation.png").as_posix()
+                (
+                    Path("figures")
+                    / "gradcam"
+                    / f"gradcam_{architecture}_{directory}_validation.png"
+                ).as_posix()
                 for architecture in ("resnet18", "efficientnet_b0", "mobilenet_v2")
                 for directory in ("false", "true")
             ],
             "maps_and_overlays": "results/gradcam/stage14_review_examples/",
         },
         "limitations": [
-            "The examples are illustrative validation samples, not a population summary.",
-            "Grad-CAM does not establish clinical reasoning, correct anatomical localization, or diagnostic correctness.",
-            "The outputs were not used to select models, alter predictions, or tune the ROI.",
+            "The examples are illustrative validation samples, not a population "
+            "summary.",
+            "Grad-CAM does not establish clinical reasoning, correct anatomical "
+            "localization, or diagnostic correctness.",
+            "The outputs were not used to select models, alter predictions, or "
+            "tune the ROI.",
             "No CAR values were calculated because the ROI remains unapproved.",
         ],
         "generated_at_utc": datetime.now(UTC).isoformat(),

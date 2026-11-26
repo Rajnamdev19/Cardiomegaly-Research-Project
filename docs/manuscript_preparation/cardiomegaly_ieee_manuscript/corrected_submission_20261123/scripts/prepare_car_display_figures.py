@@ -2,7 +2,6 @@ from pathlib import Path
 
 from PIL import Image, ImageChops
 
-
 PACKAGE_DIR = Path(__file__).resolve().parents[1]
 FIGURE_DIR = PACKAGE_DIR / "figures"
 MARGIN = 24

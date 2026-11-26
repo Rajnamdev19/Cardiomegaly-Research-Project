@@ -95,9 +95,7 @@ class EvaluationProvenanceIntegrationTests(unittest.TestCase):
         with TemporaryDirectory() as temporary:
             fixture = _Fixture(Path(temporary))
             fixture.write_experiments()
-            config_path = (
-                fixture.experiment_directories[0] / "effective_config.json"
-            )
+            config_path = fixture.experiment_directories[0] / "effective_config.json"
             config = json.loads(config_path.read_text(encoding="utf-8"))
             config["architecture"] = "efficientnet_b0"
             config_path.write_text(json.dumps(config), encoding="utf-8")
@@ -115,9 +113,7 @@ class EvaluationProvenanceIntegrationTests(unittest.TestCase):
         with TemporaryDirectory() as temporary:
             fixture = _Fixture(Path(temporary))
             fixture.write_experiments()
-            config_path = (
-                fixture.experiment_directories[0] / "effective_config.json"
-            )
+            config_path = fixture.experiment_directories[0] / "effective_config.json"
             config = json.loads(config_path.read_text(encoding="utf-8"))
             config["horizontal_flip_enabled"] = True
             config_path.write_text(json.dumps(config), encoding="utf-8")
@@ -137,9 +133,7 @@ class EvaluationProvenanceIntegrationTests(unittest.TestCase):
         with TemporaryDirectory() as temporary:
             fixture = _Fixture(Path(temporary))
             fixture.write_experiments()
-            summary_path = (
-                fixture.experiment_directories[0] / "experiment_summary.json"
-            )
+            summary_path = fixture.experiment_directories[0] / "experiment_summary.json"
             summary = json.loads(summary_path.read_text(encoding="utf-8"))
             summary["test_evaluated"] = True
             summary_path.write_text(json.dumps(summary), encoding="utf-8")

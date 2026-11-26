@@ -291,9 +291,7 @@ def _validate_experiment_metadata(
             f"Experiment summary must identify {CHECKPOINT_MEMBER} as best_checkpoint"
         )
     if not isinstance(effective.get("configuration"), dict):
-        raise ValueError(
-            "Effective configuration is missing its configuration object"
-        )
+        raise ValueError("Effective configuration is missing its configuration object")
     if summary.get("test_evaluated") is not False:
         raise ValueError("Experiment summary must record test_evaluated as false")
 
@@ -490,6 +488,4 @@ def write_json_new(path: Path, payload: dict[str, Any]) -> None:
             json.dump(payload, output, indent=2, allow_nan=False)
             output.write("\n")
     except FileExistsError:
-        raise FileExistsError(
-            f"Refusing to overwrite report: {destination}"
-        ) from None
+        raise FileExistsError(f"Refusing to overwrite report: {destination}") from None

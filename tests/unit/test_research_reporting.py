@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ast
 import csv
 import hashlib
 import json
@@ -184,6 +185,37 @@ def _synthetic_authorized_results(
 
 
 class ResearchReportTests(unittest.TestCase):
+    def test_latex_title_generator_passes_text_to_write_text(self) -> None:
+        generator_path = (
+            Path(__file__).resolve().parents[2]
+            / "docs"
+            / "comprehensive_report"
+            / "latex"
+            / "generate_project.py"
+        )
+        tree = ast.parse(generator_path.read_text(encoding="utf-8"))
+        title_arguments = [
+            node.args[0]
+            for node in ast.walk(tree)
+            if isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Attribute)
+            and node.func.attr == "write_text"
+            and node.args
+            and isinstance(node.func.value, ast.BinOp)
+            and isinstance(node.func.value.right, ast.Constant)
+            and node.func.value.right.value == "title.tex"
+        ]
+
+        self.assertEqual(len(title_arguments), 1)
+        title_argument = title_arguments[0]
+        if not isinstance(title_argument, ast.Constant):
+            self.fail("title.tex write_text argument must be a string literal")
+        title_text = title_argument.value
+        if not isinstance(title_text, str):
+            self.fail("title.tex write_text argument must be text")
+        self.assertTrue(title_text.startswith("\\begin{titlepage}\n"))
+        self.assertTrue(title_text.endswith("\\end{titlepage}\n"))
+
     def test_empty_report_is_explicit_reproducible_and_provenanced(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

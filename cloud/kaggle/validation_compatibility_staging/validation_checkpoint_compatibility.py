@@ -24,7 +24,6 @@ from _validation_common import (
     write_json_new,
 )
 
-
 _CHECK_FAILURES = (
     EOFError,
     KeyError,
@@ -147,8 +146,7 @@ def _verify_one(
         metadata_valid = (
             metadata_architecture == spec.architecture
             and payload.get("experiment_id") == spec.experiment_id
-            and payload.get("horizontal_flip_enabled")
-            is spec.horizontal_flip_enabled
+            and payload.get("horizontal_flip_enabled") is spec.horizontal_flip_enabled
         )
         checks["checkpoint_architecture_metadata"] = {
             "status": "PASS" if metadata_valid else "FAILED",

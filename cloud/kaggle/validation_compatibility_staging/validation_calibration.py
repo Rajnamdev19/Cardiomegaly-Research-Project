@@ -67,7 +67,10 @@ def _arguments() -> argparse.Namespace:
         "--output-dir",
         type=Path,
         default=Path("/kaggle/working/validation_predictions"),
-        help="Destination for new calibration outputs; existing outputs are not overwritten.",
+        help=(
+            "Destination for new calibration outputs; existing outputs are not "
+            "overwritten."
+        ),
     )
     return parser.parse_args()
 
@@ -111,7 +114,9 @@ def _canonical_id(relative_path: str) -> str:
         or "\\" in relative_path
         or not path.suffix
     ):
-        raise CalibrationInputError(f"Invalid prediction relative_path: {relative_path!r}")
+        raise CalibrationInputError(
+            f"Invalid prediction relative_path: {relative_path!r}"
+        )
     return path.with_suffix("").as_posix()
 
 
@@ -121,7 +126,9 @@ def _load_metadata(path: Path) -> tuple[dict[str, Any], str]:
         metadata = json.loads(path.read_text(encoding="utf-8"))
         after_hash = _sha256_file(path)
     except (OSError, json.JSONDecodeError) as error:
-        raise CalibrationInputError(f"Cannot read inference metadata: {error}") from error
+        raise CalibrationInputError(
+            f"Cannot read inference metadata: {error}"
+        ) from error
     if before_hash != after_hash:
         raise CalibrationInputError("Inference metadata changed while being read")
     if not isinstance(metadata, dict):
@@ -136,7 +143,9 @@ def _load_metadata(path: Path) -> tuple[dict[str, Any], str]:
         or metadata.get("positive_count") != EXPECTED_LABEL_COUNTS[1]
         or metadata.get("negative_count") != EXPECTED_LABEL_COUNTS[0]
     ):
-        raise CalibrationInputError("Inference metadata has an invalid scope or sample count")
+        raise CalibrationInputError(
+            "Inference metadata has an invalid scope or sample count"
+        )
     for field in (
         "source_manifest_sha256",
         "split_manifest_sha256",
@@ -150,7 +159,9 @@ def _load_metadata(path: Path) -> tuple[dict[str, Any], str]:
     for field in ("checkpoint_sha256", "experiment_configuration_fingerprints"):
         mapping = metadata.get(field)
         if not isinstance(mapping, dict) or set(mapping) != expected_ids:
-            raise CalibrationInputError(f"Metadata {field} does not contain all six runs")
+            raise CalibrationInputError(
+                f"Metadata {field} does not contain all six runs"
+            )
         for experiment_id, digest in mapping.items():
             _require_digest(digest, f"{field}.{experiment_id}")
     if not isinstance(metadata.get("environment"), dict):
@@ -172,19 +183,22 @@ def _read_predictions(
         with path.open(encoding="utf-8-sig", newline="") as source:
             reader = csv.DictReader(source)
             fieldnames = reader.fieldnames or []
-            if (
-                len(fieldnames) != len(set(fieldnames))
-                or not PREDICTION_COLUMNS.issubset(fieldnames)
-            ):
+            if len(fieldnames) != len(
+                set(fieldnames)
+            ) or not PREDICTION_COLUMNS.issubset(fieldnames):
                 raise CalibrationInputError(
                     f"Prediction CSV schema is incomplete or ambiguous: {path.name}"
                 )
             rows = list(reader)
         after_hash = _sha256_file(path)
     except OSError as error:
-        raise CalibrationInputError(f"Cannot read prediction CSV {path}: {error}") from error
+        raise CalibrationInputError(
+            f"Cannot read prediction CSV {path}: {error}"
+        ) from error
     if before_hash != after_hash:
-        raise CalibrationInputError(f"Prediction CSV changed while being read: {path.name}")
+        raise CalibrationInputError(
+            f"Prediction CSV changed while being read: {path.name}"
+        )
     if len(rows) != EXPECTED_SAMPLES:
         raise CalibrationInputError(
             f"{path.name} has {len(rows)} rows; expected {EXPECTED_SAMPLES}"
@@ -222,9 +236,13 @@ def _read_predictions(
         if not math.isfinite(probability) or not 0.0 <= probability <= 1.0:
             raise CalibrationInputError(f"Invalid probability in {path.name}")
         if threshold != 0.5:
-            raise CalibrationInputError(f"Unexpected classification threshold in {path.name}")
+            raise CalibrationInputError(
+                f"Unexpected classification threshold in {path.name}"
+            )
         if prediction != int(probability >= 0.5):
-            raise CalibrationInputError(f"Prediction does not match fixed threshold in {path.name}")
+            raise CalibrationInputError(
+                f"Prediction does not match fixed threshold in {path.name}"
+            )
         relative_path = row.get("relative_path", "")
         image_id = row.get("image_id", "")
         if _canonical_id(relative_path) != image_id:
@@ -249,7 +267,9 @@ def _read_predictions(
         rtol=SIGMOID_RTOL,
         atol=SIGMOID_ATOL,
     ):
-        raise CalibrationInputError(f"Probabilities do not match sigmoid(logits): {path.name}")
+        raise CalibrationInputError(
+            f"Probabilities do not match sigmoid(logits): {path.name}"
+        )
     return (
         {
             "experiment_id": experiment_id,
@@ -271,7 +291,9 @@ def _load_inputs(
     root = input_dir.resolve(strict=True)
     if not root.is_dir():
         raise CalibrationInputError(f"Input is not a directory: {root}")
-    metadata, metadata_hash = _load_metadata(root / "validation_inference_metadata.json")
+    metadata, metadata_hash = _load_metadata(
+        root / "validation_inference_metadata.json"
+    )
     predictions: dict[str, Any] = {}
     hashes = {"validation_inference_metadata.json": metadata_hash}
     for experiment_id, architecture, flip in EXPERIMENTS:
@@ -317,7 +339,9 @@ def _load_inputs(
         ).encode("utf-8")
     ).hexdigest()
     if order_hash != metadata["validation_sample_order_sha256"]:
-        raise CalibrationInputError("Prediction ID order differs from inference metadata")
+        raise CalibrationInputError(
+            "Prediction ID order differs from inference metadata"
+        )
     return metadata, predictions, hashes
 
 
@@ -459,7 +483,9 @@ def _calculate(
                     "bin_lower": float(edges[bin_index]),
                     "bin_upper": float(edges[bin_index + 1]),
                     "bin_interval": (
-                        "[lower, upper)" if bin_index < BIN_COUNT - 1 else "[lower, upper]"
+                        "[lower, upper)"
+                        if bin_index < BIN_COUNT - 1
+                        else "[lower, upper]"
                     ),
                     "count": count,
                     "mean_predicted_probability": mean_probability,
@@ -490,11 +516,13 @@ def _calculate(
         log_loss = float(
             np.mean(
                 -labels * np.log(bounded_probabilities)
-                -(1 - labels) * np.log1p(-bounded_probabilities)
+                - (1 - labels) * np.log1p(-bounded_probabilities)
             )
         )
         if not all(math.isfinite(value) for value in (ece, mce, brier, log_loss)):
-            raise CalibrationInputError(f"Non-finite calibration metric for {experiment_id}")
+            raise CalibrationInputError(
+                f"Non-finite calibration metric for {experiment_id}"
+            )
         metric_rows.append(
             {
                 "experiment_id": experiment_id,
@@ -544,7 +572,8 @@ def _build_report(
         f"- Samples: {EXPECTED_SAMPLES} (222 positive, 222 negative)",
         f"- Configuration fingerprint: `{metadata['configuration_fingerprint']}`",
         f"- Split-manifest SHA-256: `{metadata['split_manifest_sha256']}`",
-        f"- Image-integrity-manifest SHA-256: `{metadata['image_integrity_manifest_sha256']}`",
+        f"- Image-integrity-manifest SHA-256: "
+        f"`{metadata['image_integrity_manifest_sha256']}`",
         "",
         "## Definitions",
         "",
@@ -559,7 +588,8 @@ def _build_report(
         "- Calibration slope is the slope in an unpenalized logistic recalibration "
         "fit `logit(P(Y=1)) = a + b * raw_logit`. The reported slope is `b`; a "
         "separate joint-fit intercept is included for clarity. Singular, separated, "
-        "or non-convergent fits are reported with a blank estimate and explicit status.",
+        "or non-convergent fits are reported with a blank estimate and "
+        "explicit status.",
         "- Brier score is the mean squared error of the original probabilities. "
         "Binary log loss is the mean Bernoulli negative log likelihood from the "
         "original probabilities, bounded to `[machine epsilon, 1 - machine "
@@ -567,7 +597,8 @@ def _build_report(
         "",
         "## Calibration metrics",
         "",
-        "| Experiment | ECE | MCE | Intercept | Intercept status | Slope | Slope status | Brier | Log loss |",
+        "| Experiment | ECE | MCE | Intercept | Intercept status | Slope | "
+        "Slope status | Brier | Log loss |",
         "|---|---:|---:|---:|---|---:|---|---:|---:|",
     ]
     for row in metric_rows:
@@ -596,7 +627,8 @@ def _build_report(
             "Rows below list each non-empty bin's count and observed/predicted mean; "
             "empty-bin rows remain in `validation_calibration_bins.csv`.",
             "",
-            "| Experiment | Bin | Count | Mean predicted | Observed positive fraction |",
+            "| Experiment | Bin | Count | Mean predicted | Observed positive "
+            "fraction |",
             "|---|---:|---:|---:|---:|",
         ]
     )
@@ -671,7 +703,9 @@ def _write_outputs(
         prefix=".validation-calibration-", dir=output_dir
     ) as temporary:
         temporary_root = Path(temporary)
-        _plot_reliability(bin_rows, temporary_root / "validation_calibration_reliability.png")
+        _plot_reliability(
+            bin_rows, temporary_root / "validation_calibration_reliability.png"
+        )
         payloads = {
             "validation_calibration_metrics.csv": _csv_bytes(metric_rows),
             "validation_calibration_bins.csv": _csv_bytes(bin_rows),
@@ -717,7 +751,8 @@ def main() -> int:
                 "logistic offset with slope fixed at 1 against raw_logit"
             ),
             "calibration_slope_definition": (
-                "unpenalized joint logistic fit of label against intercept and raw_logit"
+                "unpenalized joint logistic fit of label against intercept and "
+                "raw_logit"
             ),
             "binary_log_loss_definition": (
                 "mean Bernoulli negative log likelihood from original probabilities, "

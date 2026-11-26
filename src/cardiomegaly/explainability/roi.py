@@ -202,8 +202,7 @@ class ROIConfiguration:
             ):
                 raise ValueError("ROI approval-record hash mismatch")
             elif (
-                self.approval_record.approved_geometry_sha256
-                != self.geometry_sha256
+                self.approval_record.approved_geometry_sha256 != self.geometry_sha256
                 or self.approval_record.approved_configuration_sha256
                 != self.immutable_configuration_sha256
             ):
@@ -308,9 +307,7 @@ class ROIConfiguration:
             "approval_record_sha256": self.approval_record_sha256,
             "approval_record_reference": self.approval_record_reference,
             "approval_record": (
-                None
-                if self.approval_record is None
-                else self.approval_record.to_dict()
+                None if self.approval_record is None else self.approval_record.to_dict()
             ),
         }
 
@@ -357,8 +354,7 @@ def assert_narrow_candidate_1(configuration: ROIConfiguration) -> None:
     if (
         metrics["mask_pixels"] != 4540
         or metrics["geometric_coverage_percent"] != 27.7099609375
-        or metrics["bounds"]
-        != {"x_min": 28, "x_max": 99, "y_min": 34, "y_max": 114}
+        or metrics["bounds"] != {"x_min": 28, "x_max": 99, "y_min": 34, "y_max": 114}
     ):
         raise ValueError("Narrow Candidate 1 derived geometry metrics do not match")
 
@@ -392,10 +388,7 @@ def freeze_roi_configuration(
         raise ValueError("Approval-record reference must be explicit")
     if configuration.geometry_sha256 != expected_geometry_sha256:
         raise ValueError("ROI geometry SHA-256 does not match the expected value")
-    if (
-        configuration.immutable_configuration_sha256
-        != expected_configuration_sha256
-    ):
+    if configuration.immutable_configuration_sha256 != expected_configuration_sha256:
         raise ValueError("ROI configuration SHA-256 does not match the expected value")
     if (
         approval_record.approved_geometry_sha256 != configuration.geometry_sha256
@@ -516,8 +509,7 @@ def load_roi_configuration(path: Path) -> ROIConfiguration:
                 "epsilon": configuration.epsilon,
             }
             if any(
-                payload.get(key) != value
-                for key, value in compatibility_fields.items()
+                payload.get(key) != value for key, value in compatibility_fields.items()
             ):
                 raise ValueError("Legacy-compatible ROI fields are inconsistent")
             if payload.get("configuration") != configuration.configuration_payload:

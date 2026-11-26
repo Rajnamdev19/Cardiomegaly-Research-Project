@@ -10,8 +10,7 @@ import sys
 import tempfile
 import tomllib
 from collections import Counter
-from pathlib import Path
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 from _validation_common import (
@@ -78,7 +77,9 @@ def _validate_experiment_tree(experiments_dir: Path, spec: ExperimentSpec) -> No
     root = Path(experiments_dir).resolve(strict=True)
     experiment_dir = (root / spec.experiment_id).resolve(strict=True)
     if not experiment_dir.is_relative_to(root):
-        raise ValueError(f"Experiment directory escapes input root: {spec.experiment_id}")
+        raise ValueError(
+            f"Experiment directory escapes input root: {spec.experiment_id}"
+        )
     for name in (
         "artifact_provenance.json",
         "experiment_summary.json",
@@ -106,7 +107,9 @@ def _verify_development_samples() -> tuple[Path, list[dict[str, Any]], dict[str,
     ):
         resolved = manifest_path.resolve(strict=True)
         if not resolved.is_relative_to(root) or not resolved.is_file():
-            raise ValueError(f"Approved development manifest is missing: {manifest_path}")
+            raise ValueError(
+                f"Approved development manifest is missing: {manifest_path}"
+            )
 
     split_hash = _sha256_file(SPLIT_MANIFEST)
     if split_hash != EXPECTED_SPLIT_MANIFEST_SHA256:
@@ -120,7 +123,9 @@ def _verify_development_samples() -> tuple[Path, list[dict[str, Any]], dict[str,
             DATASET_PACKAGE_MANIFEST.read_text(encoding="utf-8")
         )
     except (OSError, json.JSONDecodeError) as error:
-        raise ValueError(f"Cannot read development package identity: {error}") from error
+        raise ValueError(
+            f"Cannot read development package identity: {error}"
+        ) from error
     if (
         not isinstance(package_metadata, dict)
         or package_metadata.get("role") != "development_only"
@@ -193,7 +198,9 @@ def _verify_development_samples() -> tuple[Path, list[dict[str, Any]], dict[str,
             validation_labels[label] += 1
             image_path = (root / Path(*relative.parts)).resolve(strict=True)
             if not image_path.is_relative_to(root) or not image_path.is_file():
-                raise ValueError(f"Validation image escapes or is missing: {relative_text}")
+                raise ValueError(
+                    f"Validation image escapes or is missing: {relative_text}"
+                )
             records.append(
                 {
                     "image_id": image_id,
@@ -206,7 +213,10 @@ def _verify_development_samples() -> tuple[Path, list[dict[str, Any]], dict[str,
 
     if dict(counts) != EXPECTED_COUNTS:
         raise ValueError(f"Development split counts differ: {dict(counts)}")
-    if len(records) != 444 or dict(validation_labels) != EXPECTED_VALIDATION_LABEL_COUNTS:
+    if (
+        len(records) != 444
+        or dict(validation_labels) != EXPECTED_VALIDATION_LABEL_COUNTS
+    ):
         raise ValueError("Validation sample count or class balance differs")
 
     integrity_records: dict[str, dict[str, str]] = {}
@@ -219,7 +229,9 @@ def _verify_development_samples() -> tuple[Path, list[dict[str, Any]], dict[str,
             "class_directory",
         }
         if not required.issubset(reader.fieldnames or ()):
-            raise ValueError("Approved image-integrity manifest has an unexpected schema")
+            raise ValueError(
+                "Approved image-integrity manifest has an unexpected schema"
+            )
         for row in reader:
             relative_text = row.get("relative_path")
             if relative_text not in seen_paths:
@@ -262,10 +274,14 @@ def _verify_development_samples() -> tuple[Path, list[dict[str, Any]], dict[str,
         if packaged.get("size_bytes") != record["path"].stat().st_size:
             raise ValueError(f"Validation image size mismatch: {relative_text}")
 
-    return root, records, {
-        "split_manifest_sha256": split_hash,
-        "image_integrity_manifest_sha256": image_manifest_hash,
-    }
+    return (
+        root,
+        records,
+        {
+            "split_manifest_sha256": split_hash,
+            "image_integrity_manifest_sha256": image_manifest_hash,
+        },
+    )
 
 
 def _normalized_configuration(
@@ -381,9 +397,7 @@ def _verify_effective_configurations(
             image_manifest=IMAGE_INTEGRITY_MANIFEST,
         )
         if archived_normalized != expected_configuration:
-            raise ValueError(
-                f"Runtime configuration differs for {spec.experiment_id}"
-            )
+            raise ValueError(f"Runtime configuration differs for {spec.experiment_id}")
         expected_run = {
             "experiment_id": spec.experiment_id,
             "architecture": spec.architecture,
@@ -394,13 +408,10 @@ def _verify_effective_configurations(
         }
         if any(
             effective.get(key) != value
-            or (key == "horizontal_flip_enabled"
-                and effective.get(key) is not value)
+            or (key == "horizontal_flip_enabled" and effective.get(key) is not value)
             for key, value in expected_run.items()
         ):
-            raise ValueError(
-                f"Effective run settings differ for {spec.experiment_id}"
-            )
+            raise ValueError(f"Effective run settings differ for {spec.experiment_id}")
         run_fingerprint = json.dumps(
             {
                 "configuration": expected_configuration,
@@ -459,7 +470,9 @@ def _require_compatibility_report(
     indexed = {run.get("experiment_id"): run for run in runs}
     expected_ids = {spec.experiment_id for spec in EXPERIMENTS}
     if len(indexed) != len(runs) or set(indexed) != expected_ids:
-        raise ValueError("Compatibility report experiment IDs are incomplete or duplicated")
+        raise ValueError(
+            "Compatibility report experiment IDs are incomplete or duplicated"
+        )
     for spec in EXPERIMENTS:
         run = indexed.get(spec.experiment_id)
         artifact = artifacts[spec.experiment_id]
@@ -471,9 +484,7 @@ def _require_compatibility_report(
             run.get("architecture") != spec.architecture
             or run.get("horizontal_flip_enabled") is not spec.horizontal_flip_enabled
         ):
-            raise ValueError(
-                f"Compatibility metadata differs for {spec.experiment_id}"
-            )
+            raise ValueError(f"Compatibility metadata differs for {spec.experiment_id}")
         if run.get("checkpoint_sha256") != artifact.checkpoint_sha256:
             raise ValueError("Checkpoint hash changed since compatibility check")
         checks = run.get("checks", {})
@@ -486,10 +497,11 @@ def _require_compatibility_report(
             "strict_state_dict_load",
         ):
             check_result = checks.get(check)
-            if not isinstance(check_result, dict) or check_result.get("status") != "PASS":
-                raise ValueError(
-                    f"{spec.experiment_id} lacks passing {check} evidence"
-                )
+            if (
+                not isinstance(check_result, dict)
+                or check_result.get("status") != "PASS"
+            ):
+                raise ValueError(f"{spec.experiment_id} lacks passing {check} evidence")
         hash_check = checks["archive_provenance_and_checkpoint_sha256"]
         if (
             hash_check.get("sha256") != artifact.checkpoint_sha256
@@ -499,9 +511,10 @@ def _require_compatibility_report(
                 f"{spec.experiment_id} checkpoint digest differs in report evidence"
             )
         forward_check = checks.get("forward_pass")
-        if not isinstance(forward_check, dict) or forward_check.get(
-            "status"
-        ) != "PROHIBITED_NOT_RUN":
+        if (
+            not isinstance(forward_check, dict)
+            or forward_check.get("status") != "PROHIBITED_NOT_RUN"
+        ):
             raise ValueError(
                 f"{spec.experiment_id} compatibility report records a forward pass"
             )
@@ -560,9 +573,8 @@ def _export_predictions(
             raise ValueError("Validation loader returned no samples")
         logits = torch.cat(logits_seen)
         labels = torch.cat(labels_seen)
-        if (
-            logits.numel() != len(dataset.samples)
-            or labels.numel() != len(dataset.samples)
+        if logits.numel() != len(dataset.samples) or labels.numel() != len(
+            dataset.samples
         ):
             raise ValueError(
                 "Validation output count differs from selected manifest rows"
@@ -665,7 +677,9 @@ def main() -> int:
 
     experiments_root = args.experiments_dir.resolve(strict=True)
     if not experiments_root.is_dir():
-        raise NotADirectoryError(f"Experiments input is not a directory: {experiments_root}")
+        raise NotADirectoryError(
+            f"Experiments input is not a directory: {experiments_root}"
+        )
     artifacts: dict[str, CheckpointArtifact] = {}
     effective_configs: dict[str, dict[str, Any]] = {}
     for spec in EXPERIMENTS:
@@ -692,9 +706,7 @@ def main() -> int:
         torchvision,
         source_package_check["manifest_sha256"],
     )
-    development_root, verified_records, manifest_hashes = (
-        _verify_development_samples()
-    )
+    development_root, verified_records, manifest_hashes = _verify_development_samples()
 
     sys.path.insert(0, str((args.source_package / "src").resolve()))
     from cardiomegaly.data.configuration import load_data_pipeline_config
@@ -712,9 +724,7 @@ def main() -> int:
         dataset_root=development_root,
     )
     if len(dataset) != len(verified_records) or len(dataset) != 444:
-        raise ValueError(
-            f"Expected exactly 444 validation records; got {len(dataset)}"
-        )
+        raise ValueError(f"Expected exactly 444 validation records; got {len(dataset)}")
     expected_samples = [
         (record["path"], record["true_label"]) for record in verified_records
     ]

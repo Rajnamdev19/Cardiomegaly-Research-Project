@@ -63,13 +63,7 @@ class ClassificationMetricTests(unittest.TestCase):
         self.assertAlmostEqual(metrics.brier_score, 0.1675)
         self.assertAlmostEqual(
             metrics.log_loss,
-            -(
-                math.log(0.9)
-                + math.log(0.3)
-                + math.log(0.6)
-                + math.log(0.9)
-            )
-            / 4,
+            -(math.log(0.9) + math.log(0.3) + math.log(0.6) + math.log(0.9)) / 4,
         )
         self.assertEqual(metrics.bin_count, 10)
 

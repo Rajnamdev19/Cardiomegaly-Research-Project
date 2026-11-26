@@ -657,9 +657,7 @@ def mann_whitney_car_comparisons(
     for architecture in _ARCHITECTURES:
         experiment_id, checkpoint_sha256 = authorized_experiments[architecture]
         architecture_records = [
-            record
-            for record in no_flip
-            if record.architecture == architecture
+            record for record in no_flip if record.architecture == architecture
         ]
         validate_car_prediction_alignment(
             architecture_records,
@@ -821,9 +819,7 @@ def read_car_csv(
                         row.get("experiment_identifier") or ""
                     ).strip(),
                     checkpoint_sha256=(row.get("checkpoint_sha256") or "").strip(),
-                    roi_geometry_sha256=(
-                        row.get("roi_geometry_sha256") or ""
-                    ).strip(),
+                    roi_geometry_sha256=(row.get("roi_geometry_sha256") or "").strip(),
                     approval_record_sha256=(
                         row.get("approval_record_sha256") or ""
                     ).strip(),

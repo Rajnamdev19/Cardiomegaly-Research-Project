@@ -132,7 +132,9 @@ def _load_metadata(path: Path) -> dict[str, Any]:
         or metadata.get("positive_count") != EXPECTED_LABEL_COUNTS[1]
         or metadata.get("negative_count") != EXPECTED_LABEL_COUNTS[0]
     ):
-        raise MetricsInputError("Inference metadata has an invalid scope or sample count")
+        raise MetricsInputError(
+            "Inference metadata has an invalid scope or sample count"
+        )
     for field in (
         "source_manifest_sha256",
         "split_manifest_sha256",
@@ -171,10 +173,14 @@ def _read_predictions(
         with path.open(encoding="utf-8-sig", newline="") as source:
             reader = csv.DictReader(source)
             if not PREDICTION_COLUMNS.issubset(reader.fieldnames or ()):
-                raise MetricsInputError(f"Prediction CSV schema is incomplete: {path.name}")
+                raise MetricsInputError(
+                    f"Prediction CSV schema is incomplete: {path.name}"
+                )
             rows = list(reader)
     except OSError as error:
-        raise MetricsInputError(f"Cannot read prediction CSV {path}: {error}") from error
+        raise MetricsInputError(
+            f"Cannot read prediction CSV {path}: {error}"
+        ) from error
 
     if len(rows) != EXPECTED_SAMPLES:
         raise MetricsInputError(
@@ -245,7 +251,9 @@ def _read_predictions(
         rtol=1e-6,
         atol=1e-7,
     ):
-        raise MetricsInputError(f"Probabilities do not match sigmoid(logits): {path.name}")
+        raise MetricsInputError(
+            f"Probabilities do not match sigmoid(logits): {path.name}"
+        )
     expected_predictions = (np.asarray(probabilities) >= THRESHOLD).astype(int)
     if not np.array_equal(np.asarray(predictions), expected_predictions):
         raise MetricsInputError(f"Predictions do not match threshold 0.5: {path.name}")
@@ -263,7 +271,9 @@ def _read_predictions(
     }
 
 
-def _load_and_validate(input_dir: Path) -> tuple[dict[str, Any], dict[str, Any], dict[str, str]]:
+def _load_and_validate(
+    input_dir: Path,
+) -> tuple[dict[str, Any], dict[str, Any], dict[str, str]]:
     root = input_dir.resolve(strict=True)
     if not root.is_dir():
         raise MetricsInputError(f"Input is not a directory: {root}")
@@ -274,7 +284,9 @@ def _load_and_validate(input_dir: Path) -> tuple[dict[str, Any], dict[str, Any],
 
     expected_ids = {experiment_id for experiment_id, _, _ in EXPERIMENTS}
     if set(metadata["checkpoint_sha256"]) != expected_ids:
-        raise MetricsInputError("Metadata checkpoint hashes do not match six experiments")
+        raise MetricsInputError(
+            "Metadata checkpoint hashes do not match six experiments"
+        )
     prediction_sets: dict[str, Any] = {}
     input_hashes = {"validation_inference_metadata.json": _sha256_file(metadata_path)}
     for experiment_id, architecture, flip in EXPERIMENTS:
@@ -317,11 +329,15 @@ def _load_and_validate(input_dir: Path) -> tuple[dict[str, Any], dict[str, Any],
     ).encode("utf-8")
     order_hash = hashlib.sha256(order_bytes).hexdigest()
     if order_hash != metadata["validation_sample_order_sha256"]:
-        raise MetricsInputError("Prediction sample order differs from inference metadata")
+        raise MetricsInputError(
+            "Prediction sample order differs from inference metadata"
+        )
     return metadata, prediction_sets, input_hashes
 
 
-def _calculate_metrics(predictions: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def _calculate_metrics(
+    predictions: dict[str, Any],
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     from sklearn.metrics import (
         accuracy_score,
         average_precision_score,
@@ -360,7 +376,9 @@ def _calculate_metrics(predictions: dict[str, Any]) -> tuple[list[dict[str, Any]
             "accuracy": float(accuracy_score(labels, predicted)),
             "balanced_accuracy": float(balanced_accuracy_score(labels, predicted)),
             "precision": float(precision_score(labels, predicted, zero_division=0)),
-            "recall_sensitivity": float(recall_score(labels, predicted, zero_division=0)),
+            "recall_sensitivity": float(
+                recall_score(labels, predicted, zero_division=0)
+            ),
             "specificity": float(specificity),
             "f1_score": float(f1_score(labels, predicted, zero_division=0)),
             "brier_score": float(brier_score_loss(labels, probabilities)),
@@ -452,11 +470,13 @@ def _build_report(
         f"- Input scope: `{metadata['data_scope']}` / `{metadata['partition']}`",
         f"- Configuration fingerprint: `{metadata['configuration_fingerprint']}`",
         f"- Split-manifest SHA-256: `{metadata['split_manifest_sha256']}`",
-        f"- Image-integrity-manifest SHA-256: `{metadata['image_integrity_manifest_sha256']}`",
+        f"- Image-integrity-manifest SHA-256: "
+        f"`{metadata['image_integrity_manifest_sha256']}`",
         "",
         "## Model metrics",
         "",
-        "| Experiment | ROC-AUC | AP | Accuracy | Balanced accuracy | Precision | Sensitivity | Specificity | F1 | Brier | Log loss |",
+        "| Experiment | ROC-AUC | AP | Accuracy | Balanced accuracy | Precision | "
+        "Sensitivity | Specificity | F1 | Brier | Log loss |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for row in metric_rows:
@@ -474,7 +494,8 @@ def _build_report(
             "Change is horizontal-flip minus no-flip within each architecture; "
             "these are descriptive differences only.",
             "",
-            "| Architecture | ROC-AUC | AP | Accuracy | Sensitivity | Specificity | F1 |",
+            "| Architecture | ROC-AUC | AP | Accuracy | Sensitivity | "
+            "Specificity | F1 |",
             "|---|---:|---:|---:|---:|---:|---:|",
         ]
     )
@@ -486,7 +507,9 @@ def _build_report(
             "{change_f1_score:+.6f} |".format(**row)
         )
     lines.extend(["", "## Input SHA-256", ""])
-    lines.extend(f"- `{name}`: `{digest}`" for name, digest in sorted(input_hashes.items()))
+    lines.extend(
+        f"- `{name}`: `{digest}`" for name, digest in sorted(input_hashes.items())
+    )
     lines.append("")
     return "\n".join(lines)
 
@@ -510,7 +533,12 @@ def _plot_curves(curves: dict[str, Any], roc_path: Path, pr_path: Path) -> None:
             label=f"{experiment_id} (AUC={curve['roc_auc']:.3f})",
         )
     axis.plot([0, 1], [0, 1], linestyle="--", color="gray", label="Chance")
-    axis.set(xlabel="False positive rate", ylabel="True positive rate", xlim=(0, 1), ylim=(0, 1))
+    axis.set(
+        xlabel="False positive rate",
+        ylabel="True positive rate",
+        xlim=(0, 1),
+        ylim=(0, 1),
+    )
     axis.set_title("Validation ROC curves (exploratory)")
     axis.legend(fontsize="small", loc="lower right")
     figure.tight_layout()
@@ -612,9 +640,7 @@ def main() -> int:
             "input_metadata": metadata,
             "input_sha256": input_hashes,
         }
-        report = _build_report(
-            metric_rows, comparison_rows, input_hashes, metadata
-        )
+        report = _build_report(metric_rows, comparison_rows, input_hashes, metadata)
         _write_outputs(
             args.output_dir,
             metric_rows=metric_rows,

@@ -8,9 +8,9 @@ import hashlib
 import json
 import os
 import sys
+from collections.abc import Callable
 from pathlib import Path, PurePosixPath
-from typing import Any, Callable
-
+from typing import Any
 
 DATASETS_ROOT = Path("/kaggle/input/datasets")
 OWNER = "rajnamdev19"
@@ -19,15 +19,9 @@ EXPERIMENTS_DATASET = "cardiomegaly-validation-checkpoints"
 DEVELOPMENT_DATASET = "cardiomegaly-development-data"
 STAGING_DATASET = "cardiomegaly-validation-compatibility-staging"
 
-SOURCE_PACKAGE = (
-    DATASETS_ROOT / OWNER / SOURCE_DATASET / "source_package"
-)
-EXPERIMENTS_ROOT = (
-    DATASETS_ROOT / OWNER / EXPERIMENTS_DATASET / "experiment_exports"
-)
-DEVELOPMENT_ROOT = (
-    DATASETS_ROOT / OWNER / DEVELOPMENT_DATASET / "development_dataset"
-)
+SOURCE_PACKAGE = DATASETS_ROOT / OWNER / SOURCE_DATASET / "source_package"
+EXPERIMENTS_ROOT = DATASETS_ROOT / OWNER / EXPERIMENTS_DATASET / "experiment_exports"
+DEVELOPMENT_ROOT = DATASETS_ROOT / OWNER / DEVELOPMENT_DATASET / "development_dataset"
 STAGING_ROOT = DATASETS_ROOT / OWNER / STAGING_DATASET
 SPLIT_MANIFEST = DEVELOPMENT_ROOT / "metadata" / "split_manifest.csv"
 IMAGE_INTEGRITY_MANIFEST = (
@@ -36,9 +30,7 @@ IMAGE_INTEGRITY_MANIFEST = (
 DEVELOPMENT_PACKAGE_MANIFEST = (
     DEVELOPMENT_ROOT / "metadata" / "dataset_package_manifest.json"
 )
-COMPATIBILITY_REPORT = Path(
-    "/kaggle/working/validation_checkpoint_compatibility.json"
-)
+COMPATIBILITY_REPORT = Path("/kaggle/working/validation_checkpoint_compatibility.json")
 
 EXPECTED_SOURCE_MANIFEST_SHA256 = (
     "60aae9e07cfd75a42bf6d176dc111735a50ee85a41dea3fe8492389a11550423"
@@ -133,13 +125,17 @@ def _check_mounts() -> dict[str, str]:
     }
     owner_root = DATASETS_ROOT / OWNER
     if not DATASETS_ROOT.is_dir() or not owner_root.is_dir():
-        raise PreflightError(f"Expected Kaggle dataset mount root is missing: {owner_root}")
+        raise PreflightError(
+            f"Expected Kaggle dataset mount root is missing: {owner_root}"
+        )
 
     try:
         owners = {entry.name for entry in os.scandir(DATASETS_ROOT)}
         mounted_datasets = {entry.name for entry in os.scandir(owner_root)}
     except OSError as error:
-        raise PreflightError(f"Cannot enumerate Kaggle dataset mount names: {error}") from error
+        raise PreflightError(
+            f"Cannot enumerate Kaggle dataset mount names: {error}"
+        ) from error
     if owners != {OWNER}:
         raise PreflightError(
             "Unexpected dataset mount owner(s); expected only "
@@ -188,9 +184,7 @@ def _check_source_package() -> dict[str, Any]:
     manifest_bytes = manifest_path.read_bytes()
     manifest_hash = hashlib.sha256(manifest_bytes).hexdigest()
     if manifest_hash != EXPECTED_SOURCE_MANIFEST_SHA256:
-        raise PreflightError(
-            f"Source manifest SHA-256 mismatch: {manifest_hash}"
-        )
+        raise PreflightError(f"Source manifest SHA-256 mismatch: {manifest_hash}")
     manifest = json.loads(manifest_bytes)
     if not isinstance(manifest, dict) or not isinstance(manifest.get("files"), list):
         raise PreflightError("Source manifest must contain a files list")
@@ -215,7 +209,9 @@ def _check_source_package() -> dict[str, Any]:
             raise PreflightError(f"Unsafe source manifest path: {relative}")
         source_path = (root / Path(*relative_path.parts)).resolve(strict=True)
         if not source_path.is_relative_to(root) or not source_path.is_file():
-            raise PreflightError(f"Source file escapes package or is missing: {relative}")
+            raise PreflightError(
+                f"Source file escapes package or is missing: {relative}"
+            )
         if source_path.stat().st_size != expected_size:
             raise PreflightError(f"Source file size differs from manifest: {relative}")
         if _sha256_file(source_path) != expected_hash:
@@ -350,7 +346,9 @@ def _check_compatibility_report() -> dict[str, Any]:
             or run.get("architecture") != architecture
             or run.get("horizontal_flip_enabled") is not flip
         ):
-            raise PreflightError(f"Compatibility report run is not PASS: {experiment_id}")
+            raise PreflightError(
+                f"Compatibility report run is not PASS: {experiment_id}"
+            )
         checks = run.get("checks")
         if not isinstance(checks, dict):
             raise PreflightError(f"Compatibility checks are missing: {experiment_id}")
@@ -366,7 +364,10 @@ def _check_compatibility_report() -> dict[str, Any]:
                     f"Compatibility check {name} is not PASS: {experiment_id}"
                 )
         forward = checks.get("forward_pass")
-        if not isinstance(forward, dict) or forward.get("status") != "PROHIBITED_NOT_RUN":
+        if (
+            not isinstance(forward, dict)
+            or forward.get("status") != "PROHIBITED_NOT_RUN"
+        ):
             raise PreflightError(
                 f"Compatibility report does not prove load-only run: {experiment_id}"
             )
@@ -387,7 +388,14 @@ def _run_check(
 ) -> None:
     try:
         checks[name] = {"status": "PASS", "details": function()}
-    except (OSError, ValueError, TypeError, KeyError, RuntimeError, json.JSONDecodeError) as error:
+    except (
+        OSError,
+        ValueError,
+        TypeError,
+        KeyError,
+        RuntimeError,
+        json.JSONDecodeError,
+    ) as error:
         checks[name] = {
             "status": "BLOCKED",
             "error": f"{type(error).__name__}: {error}",

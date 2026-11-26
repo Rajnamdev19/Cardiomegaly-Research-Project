@@ -242,9 +242,7 @@ def explain_validation_predictions(
                     "" if image_paths is None else str(image_paths["raw_map"])
                 ),
                 "normalized_map_path": (
-                    ""
-                    if image_paths is None
-                    else str(image_paths["normalized_map"])
+                    "" if image_paths is None else str(image_paths["normalized_map"])
                 ),
                 "heatmap_path": (
                     "" if image_paths is None else str(image_paths["heatmap"])
@@ -275,9 +273,7 @@ def explain_validation_predictions(
             "roi_geometry_sha256": roi_configuration.geometry_sha256,
             "roi_configuration_sha256": roi_configuration.configuration_sha256,
             "approval_record_sha256": roi_configuration.approval_record_sha256,
-            "approval_record_reference": (
-                roi_configuration.approval_record_reference
-            ),
+            "approval_record_reference": (roi_configuration.approval_record_reference),
             "gradcam_probability_tolerance": probability_tolerance,
             "records": metadata_rows,
         },

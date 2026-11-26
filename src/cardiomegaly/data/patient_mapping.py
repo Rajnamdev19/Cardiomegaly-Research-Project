@@ -5,10 +5,9 @@ from __future__ import annotations
 import csv
 import hashlib
 import re
-from dataclasses import dataclass
-from pathlib import PurePosixPath
-from pathlib import Path
 from collections.abc import Sequence
+from dataclasses import dataclass
+from pathlib import Path, PurePosixPath
 
 from cardiomegaly.data.audit import ImageAuditRecord
 
@@ -147,7 +146,8 @@ def load_nih_metadata(metadata_path: Path | None) -> PatientMetadata:
         patient_column = _find_column(reader.fieldnames, _PATIENT_HEADERS)
         if filename_column is None or patient_column is None:
             raise ValueError(
-                "Metadata CSV must contain an image filename column and a patient ID column"
+                "Metadata CSV must contain an image filename column and a patient "
+                "ID column"
             )
         for row in reader:
             row_count += 1
@@ -251,7 +251,11 @@ def map_images_to_patients(
                 mapping_method="EXACT_FILENAME" if metadata_record else "NONE",
                 mapping_confidence=1.0 if metadata_record else None,
                 mapping_status=(
-                    "MAPPED" if metadata_record else "CONFLICT" if is_conflict else "UNMATCHED"
+                    "MAPPED"
+                    if metadata_record
+                    else "CONFLICT"
+                    if is_conflict
+                    else "UNMATCHED"
                 ),
                 mapping_provenance=provenance if metadata_record else None,
             )
@@ -269,14 +273,10 @@ def analyze_patient_overlap(
     mapped_training = [record for record in training if record.patient_id is not None]
     mapped_testing = [record for record in testing if record.patient_id is not None]
     training_patients = {
-        record.patient_id
-        for record in mapped_training
-        if record.patient_id is not None
+        record.patient_id for record in mapped_training if record.patient_id is not None
     }
     testing_patients = {
-        record.patient_id
-        for record in mapped_testing
-        if record.patient_id is not None
+        record.patient_id for record in mapped_testing if record.patient_id is not None
     }
     overlaps = tuple(sorted(training_patients & testing_patients))
     mapped_count = len(mapped_training) + len(mapped_testing)

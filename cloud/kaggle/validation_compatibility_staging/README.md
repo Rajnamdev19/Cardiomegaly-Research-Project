@@ -95,12 +95,10 @@ ZIP files directly. The extracted-folder workflow below uses
    from pathlib import Path
 
    STAGING_DIR = Path(
-       "/kaggle/input/datasets/rajnamdev19/"
-       "cardiomegaly-validation-compatibility-staging"
+       "/kaggle/input/datasets/rajnamdev19/cardiomegaly-validation-compatibility-staging"
    )
    SOURCE_PACKAGE = Path(
-       "/kaggle/input/datasets/rajnamdev19/"
-       "cardiomegaly-research-source/source_package"
+       "/kaggle/input/datasets/rajnamdev19/cardiomegaly-research-source/source_package"
    )
    EXPERIMENTS_DIR = Path(
        "/kaggle/input/datasets/rajnamdev19/"
@@ -134,9 +132,7 @@ ZIP files directly. The extracted-folder workflow below uses
    ```python
    import hashlib
 
-   for line in (STAGING_DIR / "SHA256SUMS.txt").read_text(
-       encoding="utf-8"
-   ).splitlines():
+   for line in (STAGING_DIR / "SHA256SUMS.txt").read_text(encoding="utf-8").splitlines():
        expected, size_text, name = line.split("  ", 2)
        path = STAGING_DIR / name
        actual = hashlib.sha256(path.read_bytes()).hexdigest()

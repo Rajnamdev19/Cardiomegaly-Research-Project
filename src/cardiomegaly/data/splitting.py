@@ -5,7 +5,6 @@ from __future__ import annotations
 import random
 from collections import Counter, defaultdict
 from dataclasses import dataclass
-from pathlib import PurePosixPath
 
 from cardiomegaly.data.patient_mapping import PatientMappingRecord
 
@@ -93,9 +92,7 @@ def create_image_level_split(
     for record in records:
         if record.partition == "train":
             final_partition = (
-                "validation"
-                if record.relative_path in validation_paths
-                else "train"
+                "validation" if record.relative_path in validation_paths else "train"
             )
         elif record.partition == "test":
             final_partition = "test"
@@ -103,9 +100,7 @@ def create_image_level_split(
             raise ValueError(
                 "image-level split accepts only supplied train/test records"
             )
-        results.append(
-            _manifest_record(record, final_partition, "IMAGE", seed)
-        )
+        results.append(_manifest_record(record, final_partition, "IMAGE", seed))
     return sorted(results, key=lambda row: row.relative_path)
 
 
@@ -137,9 +132,7 @@ def create_patient_level_split(
     labels = sorted({record.directory_label or "" for record in records})
     totals = Counter(record.directory_label or "" for record in records)
     targets = {
-        partition: {
-            label: totals[label] * fraction for label in labels
-        }
+        partition: {label: totals[label] * fraction for label in labels}
         for partition, fraction in fractions.items()
     }
     assigned: dict[str, Counter[str]] = {
@@ -167,12 +160,14 @@ def create_patient_level_split(
 
     for patient_id in ordered_patients:
         patient_counts = Counter(
-            record.directory_label or ""
-            for record in patient_groups[patient_id]
+            record.directory_label or "" for record in patient_groups[patient_id]
         )
-        def objective(partition: str) -> float:
+
+        def objective(
+            partition: str, patient_counts: Counter[str] = patient_counts
+        ) -> float:
             score = 0.0
-            for candidate, fraction in fractions.items():
+            for candidate, _fraction in fractions.items():
                 for label in labels:
                     after = assigned[candidate][label]
                     if candidate == partition:
@@ -183,7 +178,10 @@ def create_patient_level_split(
 
         chosen_partition = min(
             partition_tie_breakers,
-            key=lambda partition: (objective(partition), partition_tie_breakers.index(partition)),
+            key=lambda partition: (
+                objective(partition),
+                partition_tie_breakers.index(partition),
+            ),
         )
         assignments[patient_id] = chosen_partition
         assigned[chosen_partition].update(patient_counts)
@@ -302,18 +300,25 @@ def validate_split_manifest(
             raise ValueError(f"invalid final partition for {path}")
 
     patient_partitions: dict[str, set[str]] = defaultdict(set)
-    patient_rows = [record for record in split_records if record.split_unit == "PATIENT"]
+    patient_rows = [
+        record for record in split_records if record.split_unit == "PATIENT"
+    ]
     if patient_rows and len(patient_rows) == len(split_records):
         for record in patient_rows:
             if record.patient_id is None:
                 raise ValueError("patient-level manifest contains an unmapped image")
             patient_partitions[record.patient_id].add(record.final_partition)
         if any(len(partitions) > 1 for partitions in patient_partitions.values()):
-            raise ValueError("patient-level manifest splits a patient across partitions")
+            raise ValueError(
+                "patient-level manifest splits a patient across partitions"
+            )
 
     if split_records and all(record.split_unit == "IMAGE" for record in split_records):
         for source in source_records:
-            if source.partition == "test" and split_by_path[
-                source.relative_path
-            ].final_partition != "test":
-                raise ValueError("image-level split changed the supplied test partition")
+            if (
+                source.partition == "test"
+                and split_by_path[source.relative_path].final_partition != "test"
+            ):
+                raise ValueError(
+                    "image-level split changed the supplied test partition"
+                )

@@ -64,9 +64,7 @@ def classify_dataset_path(relative_path: str) -> tuple[str | None, str | None]:
 
     partition = parts[partition_index]
     class_directory = (
-        parts[partition_index + 1]
-        if partition_index + 2 < len(parts)
-        else None
+        parts[partition_index + 1] if partition_index + 2 < len(parts) else None
     )
     return partition, class_directory
 

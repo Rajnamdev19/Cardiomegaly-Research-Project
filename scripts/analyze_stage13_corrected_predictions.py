@@ -292,16 +292,12 @@ def _validate_inputs() -> tuple[
     )
     correction_report = json.loads(_CORRECTION_REPORT.read_text(encoding="utf-8"))
     _require(correction_report.get("status") == "PASS", "Correction validation failed")
-    correction_inventory = json.loads(
-        _CORRECTION_INVENTORY.read_text(encoding="utf-8")
-    )
+    correction_inventory = json.loads(_CORRECTION_INVENTORY.read_text(encoding="utf-8"))
     inventory = {
         row["path"].replace("\\", "/"): row["sha256"]
         for row in correction_inventory["files"]
     }
-    lock_experiments = {
-        row["experiment_id"]: row for row in lock["experiments"]
-    }
+    lock_experiments = {row["experiment_id"]: row for row in lock["experiments"]}
     _require(set(lock_experiments) == set(_EXPERIMENTS), "Lock experiment IDs differ")
     csv_paths = sorted(_PREDICTIONS.glob("*.csv"))
     _require(len(csv_paths) == 6, "Expected exactly six corrected prediction CSVs")
@@ -343,8 +339,7 @@ def _validate_inputs() -> tuple[
         source_metadata = Path(metadata["source_metadata_json"])
         _require(
             _sha256(source_csv) == metadata.get("source_prediction_csv_sha256")
-            and _sha256(source_metadata)
-            == metadata.get("source_metadata_json_sha256"),
+            and _sha256(source_metadata) == metadata.get("source_metadata_json_sha256"),
             f"Original inference export hash mismatch: {experiment_id}",
         )
         original_metadata = metadata["original_evaluation_metadata"]
@@ -522,9 +517,7 @@ def _validate_inputs() -> tuple[
                 "source_prediction_csv_sha256": metadata[
                     "source_prediction_csv_sha256"
                 ],
-                "source_metadata_json_sha256": metadata[
-                    "source_metadata_json_sha256"
-                ],
+                "source_metadata_json_sha256": metadata["source_metadata_json_sha256"],
             }
         )
     expected_conditions = {
@@ -662,13 +655,22 @@ def _run() -> dict[str, Any]:
             and not row["horizontal_flip_enabled"]
         )
         flip = next(
-            row for row in metric_rows
+            row
+            for row in metric_rows
             if row["architecture"] == architecture and row["horizontal_flip_enabled"]
         )
         for metric in (
-            "roc_auc", "average_precision", "accuracy", "precision", "sensitivity",
-            "specificity", "f1", "expected_calibration_error",
-            "maximum_calibration_error", "brier_score", "log_loss",
+            "roc_auc",
+            "average_precision",
+            "accuracy",
+            "precision",
+            "sensitivity",
+            "specificity",
+            "f1",
+            "expected_calibration_error",
+            "maximum_calibration_error",
+            "brier_score",
+            "log_loss",
         ):
             descriptive.append(
                 {
@@ -699,7 +701,8 @@ def _run() -> dict[str, Any]:
             roc_curves[label] = roc_curve_data(labels, probabilities)
             pr_curves[label] = precision_recall_curve_data(labels, probabilities)
             metric = next(
-                row for row in metric_rows
+                row
+                for row in metric_rows
                 if row["architecture"] == architecture
                 and row["horizontal_flip_enabled"] is flip
             )
@@ -841,16 +844,25 @@ def _run() -> dict[str, Any]:
         values.extend(
             f"{row[key]:.6f}"
             for key in (
-                "roc_auc", "average_precision", "accuracy", "precision",
-                "sensitivity", "specificity", "f1",
-                "expected_calibration_error", "maximum_calibration_error",
-                "brier_score", "log_loss",
+                "roc_auc",
+                "average_precision",
+                "accuracy",
+                "precision",
+                "sensitivity",
+                "specificity",
+                "f1",
+                "expected_calibration_error",
+                "maximum_calibration_error",
+                "brier_score",
+                "log_loss",
             )
         )
         values.extend(
             str(row[key])
             for key in (
-                "true_negatives", "false_positives", "false_negatives",
+                "true_negatives",
+                "false_positives",
+                "false_negatives",
                 "true_positives",
             )
         )
@@ -875,7 +887,8 @@ def _run() -> dict[str, Any]:
     for row in delong:
         p_value = "" if row["p_value"] is None else f"{row['p_value']:.8g}"
         adjusted = (
-            "" if row["corrected_p_value"] is None
+            ""
+            if row["corrected_p_value"] is None
             else f"{row['corrected_p_value']:.8g}"
         )
         report_lines.append(

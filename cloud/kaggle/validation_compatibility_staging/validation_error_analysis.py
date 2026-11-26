@@ -119,7 +119,9 @@ def _canonical_id(relative_path: str) -> str:
         or "\\" in relative_path
         or not path.suffix
     ):
-        raise ErrorAnalysisInputError(f"Invalid prediction relative_path: {relative_path!r}")
+        raise ErrorAnalysisInputError(
+            f"Invalid prediction relative_path: {relative_path!r}"
+        )
     return path.with_suffix("").as_posix()
 
 
@@ -129,7 +131,9 @@ def _load_metadata(path: Path) -> tuple[dict[str, Any], str]:
         metadata = json.loads(path.read_text(encoding="utf-8"))
         after_hash = _sha256_file(path)
     except (OSError, json.JSONDecodeError) as error:
-        raise ErrorAnalysisInputError(f"Cannot read inference metadata: {error}") from error
+        raise ErrorAnalysisInputError(
+            f"Cannot read inference metadata: {error}"
+        ) from error
     if before_hash != after_hash:
         raise ErrorAnalysisInputError("Inference metadata changed while being read")
     if not isinstance(metadata, dict):
@@ -144,7 +148,9 @@ def _load_metadata(path: Path) -> tuple[dict[str, Any], str]:
         or metadata.get("positive_count") != EXPECTED_LABEL_COUNTS[1]
         or metadata.get("negative_count") != EXPECTED_LABEL_COUNTS[0]
     ):
-        raise ErrorAnalysisInputError("Inference metadata has an invalid scope or sample count")
+        raise ErrorAnalysisInputError(
+            "Inference metadata has an invalid scope or sample count"
+        )
     for field in (
         "source_manifest_sha256",
         "split_manifest_sha256",
@@ -158,7 +164,9 @@ def _load_metadata(path: Path) -> tuple[dict[str, Any], str]:
     for field in ("checkpoint_sha256", "experiment_configuration_fingerprints"):
         mapping = metadata.get(field)
         if not isinstance(mapping, dict) or set(mapping) != expected_ids:
-            raise ErrorAnalysisInputError(f"Metadata {field} does not contain all six runs")
+            raise ErrorAnalysisInputError(
+                f"Metadata {field} does not contain all six runs"
+            )
         for experiment_id, digest in mapping.items():
             _require_digest(digest, f"{field}.{experiment_id}")
     if not isinstance(metadata.get("environment"), dict):
@@ -178,19 +186,22 @@ def _read_predictions(
         with path.open(encoding="utf-8-sig", newline="") as source:
             reader = csv.DictReader(source)
             fieldnames = reader.fieldnames or []
-            if (
-                len(fieldnames) != len(set(fieldnames))
-                or not PREDICTION_COLUMNS.issubset(fieldnames)
-            ):
+            if len(fieldnames) != len(
+                set(fieldnames)
+            ) or not PREDICTION_COLUMNS.issubset(fieldnames):
                 raise ErrorAnalysisInputError(
                     f"Prediction CSV schema is incomplete or ambiguous: {path.name}"
                 )
             rows = list(reader)
         after_hash = _sha256_file(path)
     except OSError as error:
-        raise ErrorAnalysisInputError(f"Cannot read prediction CSV {path}: {error}") from error
+        raise ErrorAnalysisInputError(
+            f"Cannot read prediction CSV {path}: {error}"
+        ) from error
     if before_hash != after_hash:
-        raise ErrorAnalysisInputError(f"Prediction CSV changed while being read: {path.name}")
+        raise ErrorAnalysisInputError(
+            f"Prediction CSV changed while being read: {path.name}"
+        )
     if len(rows) != EXPECTED_SAMPLES:
         raise ErrorAnalysisInputError(
             f"{path.name} has {len(rows)} records; expected {EXPECTED_SAMPLES}"
@@ -252,8 +263,12 @@ def _read_predictions(
         raise ErrorAnalysisInputError(f"Duplicate canonical IDs in {path.name}")
     label_counts = {label: labels.count(label) for label in (0, 1)}
     if label_counts != EXPECTED_LABEL_COUNTS:
-        raise ErrorAnalysisInputError(f"Unbalanced labels in {path.name}: {label_counts}")
-    for index, (logit, probability) in enumerate(zip(logits, probabilities, strict=True)):
+        raise ErrorAnalysisInputError(
+            f"Unbalanced labels in {path.name}: {label_counts}"
+        )
+    for index, (logit, probability) in enumerate(
+        zip(logits, probabilities, strict=True)
+    ):
         if not math.isclose(
             probability, _sigmoid(logit), rel_tol=SIGMOID_RTOL, abs_tol=SIGMOID_ATOL
         ):
@@ -283,7 +298,9 @@ def _load_inputs(
     root = input_dir.resolve(strict=True)
     if not root.is_dir():
         raise ErrorAnalysisInputError(f"Input is not a directory: {root}")
-    metadata, metadata_hash = _load_metadata(root / "validation_inference_metadata.json")
+    metadata, metadata_hash = _load_metadata(
+        root / "validation_inference_metadata.json"
+    )
     predictions: dict[str, Any] = {}
     hashes = {"validation_inference_metadata.json": metadata_hash}
     for experiment_id, architecture, flip in EXPERIMENTS:
@@ -323,7 +340,9 @@ def _load_inputs(
         ).encode("utf-8")
     ).hexdigest()
     if order_hash != metadata["validation_sample_order_sha256"]:
-        raise ErrorAnalysisInputError("Prediction sample order differs from inference metadata")
+        raise ErrorAnalysisInputError(
+            "Prediction sample order differs from inference metadata"
+        )
     return metadata, predictions, hashes
 
 
@@ -339,10 +358,22 @@ def _model_summary(predictions: dict[str, Any]) -> list[dict[str, Any]]:
     rows = []
     for experiment_id, architecture, flip in EXPERIMENTS:
         result = predictions[experiment_id]
-        tp = sum(y == 1 and p == 1 for y, p in zip(result["labels"], result["predictions"], strict=True))
-        tn = sum(y == 0 and p == 0 for y, p in zip(result["labels"], result["predictions"], strict=True))
-        fp = sum(y == 0 and p == 1 for y, p in zip(result["labels"], result["predictions"], strict=True))
-        fn = sum(y == 1 and p == 0 for y, p in zip(result["labels"], result["predictions"], strict=True))
+        tp = sum(
+            y == 1 and p == 1
+            for y, p in zip(result["labels"], result["predictions"], strict=True)
+        )
+        tn = sum(
+            y == 0 and p == 0
+            for y, p in zip(result["labels"], result["predictions"], strict=True)
+        )
+        fp = sum(
+            y == 0 and p == 1
+            for y, p in zip(result["labels"], result["predictions"], strict=True)
+        )
+        fn = sum(
+            y == 1 and p == 0
+            for y, p in zip(result["labels"], result["predictions"], strict=True)
+        )
         rows.append(
             {
                 "experiment_id": experiment_id,
@@ -385,26 +416,31 @@ def _image_rows(predictions: dict[str, Any]) -> list[dict[str, Any]]:
             predictions[experiment_id]["probabilities"][index]
             for experiment_id, _, _ in EXPERIMENTS
         ]
-        categories = [
-            _category(label, prediction) for prediction in model_predictions
-        ]
+        categories = [_category(label, prediction) for prediction in model_predictions]
         positive_count = sum(model_predictions)
         rows.append(
             {
                 "image_id": image_id,
                 "relative_path": relative_path,
                 "true_label": label,
-                "misclassified_model_count": sum(category != "correct" for category in categories),
+                "misclassified_model_count": sum(
+                    category != "correct" for category in categories
+                ),
                 "false_positive_model_count": categories.count("false_positive"),
                 "false_negative_model_count": categories.count("false_negative"),
                 "prediction_positive_count": positive_count,
                 "prediction_negative_count": len(EXPERIMENTS) - positive_count,
-                "prediction_agreement_count": max(positive_count, len(EXPERIMENTS) - positive_count),
+                "prediction_agreement_count": max(
+                    positive_count, len(EXPERIMENTS) - positive_count
+                ),
                 "disagreement": positive_count not in (0, len(EXPERIMENTS)),
                 "probability_min": min(model_probabilities),
                 "probability_max": max(model_probabilities),
-                "probability_range": max(model_probabilities) - min(model_probabilities),
-                "probability_standard_deviation": float(np.std(model_probabilities, ddof=0)),
+                "probability_range": max(model_probabilities)
+                - min(model_probabilities),
+                "probability_standard_deviation": float(
+                    np.std(model_probabilities, ddof=0)
+                ),
                 **{
                     f"{experiment_id}_prediction": prediction
                     for (experiment_id, _, _), prediction in zip(
@@ -471,8 +507,12 @@ def _overlap_rows(
     }
     rows = []
     for first, second in combinations((item[0] for item in EXPERIMENTS), 2):
-        first_cases = {image_id for image_id, members in membership.items() if first in members}
-        second_cases = {image_id for image_id, members in membership.items() if second in members}
+        first_cases = {
+            image_id for image_id, members in membership.items() if first in members
+        }
+        second_cases = {
+            image_id for image_id, members in membership.items() if second in members
+        }
         intersection = first_cases & second_cases
         union = first_cases | second_cases
         rows.append(
@@ -488,8 +528,14 @@ def _overlap_rows(
             }
         )
     all_six = set.intersection(
-        *(set(image_id for image_id, members in membership.items() if experiment in members)
-          for experiment, _, _ in EXPERIMENTS)
+        *(
+            set(
+                image_id
+                for image_id, members in membership.items()
+                if experiment in members
+            )
+            for experiment, _, _ in EXPERIMENTS
+        )
     )
     rows.append(
         {
@@ -582,9 +628,13 @@ def _flip_comparison_rows(image_rows: list[dict[str, Any]]) -> list[dict[str, An
             for next_id, next_architecture, next_flip in EXPERIMENTS
             if next_architecture == architecture and next_flip
         )
-        no_flip_fp = sum(row[f"{no_flip_id}_error"] == "false_positive" for row in image_rows)
+        no_flip_fp = sum(
+            row[f"{no_flip_id}_error"] == "false_positive" for row in image_rows
+        )
         flip_fp = sum(row[f"{flip_id}_error"] == "false_positive" for row in image_rows)
-        no_flip_fn = sum(row[f"{no_flip_id}_error"] == "false_negative" for row in image_rows)
+        no_flip_fn = sum(
+            row[f"{no_flip_id}_error"] == "false_negative" for row in image_rows
+        )
         flip_fn = sum(row[f"{flip_id}_error"] == "false_negative" for row in image_rows)
         rows.append(
             {
@@ -647,7 +697,9 @@ def _flip_comparison_rows(image_rows: list[dict[str, Any]]) -> list[dict[str, An
     return rows
 
 
-def _csv_bytes(rows: list[dict[str, Any]], fieldnames: list[str] | None = None) -> bytes:
+def _csv_bytes(
+    rows: list[dict[str, Any]], fieldnames: list[str] | None = None
+) -> bytes:
     import io
 
     if fieldnames is None:
@@ -797,7 +849,8 @@ def _build_report(
         f"- Classification threshold: {THRESHOLD:.1f} (fixed)",
         f"- Configuration fingerprint: `{metadata['configuration_fingerprint']}`",
         f"- Split-manifest SHA-256: `{metadata['split_manifest_sha256']}`",
-        f"- Image-integrity-manifest SHA-256: `{metadata['image_integrity_manifest_sha256']}`",
+        f"- Image-integrity-manifest SHA-256: "
+        f"`{metadata['image_integrity_manifest_sha256']}`",
         "",
         "## Definitions and limitations",
         "",
@@ -819,7 +872,8 @@ def _build_report(
         "",
         "## Per-model summary",
         "",
-        "| Experiment | TP | TN | FP | FN | FPR | FNR | Error rate | Sensitivity | Specificity |",
+        "| Experiment | TP | TN | FP | FN | FPR | FNR | Error rate | "
+        "Sensitivity | Specificity |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for row in model_rows:
@@ -839,21 +893,20 @@ def _build_report(
             f"- Misclassified by at least five: {five_plus}.",
             f"- Misclassified by exactly one: {one_model}.",
             f"- Images with unanimous predictions (most consistent): {consensus}.",
-            f"- Images with any binary prediction disagreement: {len(disagreement_rows)}.",
+            f"- Images with any binary prediction disagreement: "
+            f"{len(disagreement_rows)}.",
             "- Most-consistently predicted image IDs (unanimous): "
             + (", ".join(f"`{image_id}`" for image_id in unanimous_ids) or "none."),
             "- Most-disputed image IDs (minimum majority agreement, then largest "
             "probability range): "
-            + (
-                ", ".join(f"`{row['image_id']}`" for row in most_disputed)
-                or "none."
-            ),
+            + (", ".join(f"`{row['image_id']}`" for row in most_disputed) or "none."),
             f"- High-confidence errors under the stated wrong-class criterion: "
             f"{len(high_confidence_rows)} model-image records.",
             "",
             "## Horizontal-flip error count changes",
             "",
-            "| Architecture | FP count change | FN count change | FP added/removed | FN added/removed |",
+            "| Architecture | FP count change | FN count change | FP added/removed | "
+            "FN added/removed |",
             "|---|---:|---:|---|---|",
         ]
     )
@@ -872,7 +925,10 @@ def _build_report(
             "",
             "## Input SHA-256",
             "",
-            *[f"- `{name}`: `{digest}`" for name, digest in sorted(input_hashes.items())],
+            *[
+                f"- `{name}`: `{digest}`"
+                for name, digest in sorted(input_hashes.items())
+            ],
             "",
             "No held-out test data, images, checkpoints, or model inference were "
             "used by this analysis script.",
@@ -900,7 +956,9 @@ def _write_outputs(
     destinations = {name: output_dir / name for name in OUTPUT_NAMES}
     existing = [path for path in destinations.values() if path.exists()]
     if existing:
-        raise FileExistsError(f"Refusing to overwrite error-analysis outputs: {existing}")
+        raise FileExistsError(
+            f"Refusing to overwrite error-analysis outputs: {existing}"
+        )
 
     with tempfile.TemporaryDirectory(
         prefix=".validation-error-analysis-", dir=output_dir
@@ -1042,7 +1100,13 @@ def main() -> int:
             report=report,
             metadata=output_metadata,
         )
-    except (ErrorAnalysisInputError, FileExistsError, OSError, ValueError, TypeError) as error:
+    except (
+        ErrorAnalysisInputError,
+        FileExistsError,
+        OSError,
+        ValueError,
+        TypeError,
+    ) as error:
         print(f"ERROR: Validation error analysis blocked: {error}")
         return 2
     print(f"Descriptive validation error analysis written to {args.output_dir}")

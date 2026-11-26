@@ -86,6 +86,8 @@ FROZEN_EXPERIMENTS = (
         "aaae3fee9efdd06caa197f26bc85a475f1e99f67608c5b365c85f4654de3a168",
     ),
 )
+
+
 def _sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
     with Path(path).open("rb") as source:
@@ -483,9 +485,7 @@ def run_evaluation(
                         prediction_paths[experiment_id]
                     ),
                     "metadata_json": str(metadata_paths[experiment_id].resolve()),
-                    "metadata_json_sha256": _sha256_file(
-                        metadata_paths[experiment_id]
-                    ),
+                    "metadata_json_sha256": _sha256_file(metadata_paths[experiment_id]),
                     "strict_loading": True,
                     "missing_state_dict_keys": [],
                     "unexpected_state_dict_keys": [],
