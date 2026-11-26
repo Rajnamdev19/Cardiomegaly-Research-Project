@@ -1,0 +1,16 @@
+{
+  "ellipse": {
+    "center_x": 0.5,
+    "center_y": 0.58,
+    "radius_x": 0.28,
+    "radius_y": 0.32
+  },
+  "image_width": 128,
+  "image_height": 128,
+  "epsilon": 1e-08,
+  "status": "PROVISIONAL",
+  "review_image_ids": [],
+  "review_date": null,
+  "approval_status": false,
+  "configuration_sha256": "536a5a4987b1d02a89a3161748233b21ab68d9f469d501ae96964d924381927d"
+}

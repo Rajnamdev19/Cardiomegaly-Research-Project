@@ -201,31 +201,36 @@ class TrainingPipelineIntegrationTests(unittest.TestCase):
         source = Path(__file__).resolve().parents[2] / "configs" / "experiment.toml"
         config_text = source.read_text(encoding="utf-8")
         config_text = config_text.replace(
-            'root = "../cardiomegaly_set"',
-            'root = "../../cardiomegaly_set"',
-            1,
-        )
-        config_text = config_text.replace(
-            'split_manifest = "../data/manifests/split_manifest.csv"',
-            'split_manifest = "../../data/manifests/split_manifest.csv"',
-            1,
-        )
-        config_text = config_text.replace(
-            'dataset_manifest = "../results/data_audit/'
-            'milestone2-final/image_manifest.csv"',
-            'dataset_manifest = "../../results/data_audit/'
-            'milestone2-final/image_manifest.csv"',
-            1,
-        )
-        config_text = config_text.replace(
             'initialization = "imagenet"', 'initialization = "random"', 1
         )
 
-        with TemporaryDirectory(
-            dir=Path(__file__).resolve().parents[2] / "configs"
-        ) as temporary_directory:
-            config_path = Path(temporary_directory) / "experiment.toml"
+        with TemporaryDirectory() as temporary_directory:
+            project_root = Path(temporary_directory)
+            config_directory = project_root / "configs"
+            config_directory.mkdir()
+            config_path = config_directory / "experiment.toml"
             config_path.write_text(config_text, encoding="utf-8")
+            manifests = (
+                (
+                    project_root / "data" / "manifests" / "split_manifest.csv",
+                    "image_id,relative_path,directory_label,patient_id,"
+                    "original_nih_filename,original_partition,final_partition,"
+                    "split_unit,mapping_status,mapping_method,"
+                    "mapping_confidence,mapping_provenance,random_seed\n",
+                ),
+                (
+                    project_root
+                    / "results"
+                    / "data_audit"
+                    / "milestone2-final"
+                    / "image_manifest.csv",
+                    "relative_path,patient_id_candidate\n",
+                ),
+            )
+            for manifest_path, header in manifests:
+                manifest_path.parent.mkdir(parents=True, exist_ok=True)
+                manifest_path.write_text(header, encoding="utf-8")
+
             inputs = torch.randn(2, 1)
             targets = torch.tensor([0.0, 1.0])
             train_loader = DataLoader(

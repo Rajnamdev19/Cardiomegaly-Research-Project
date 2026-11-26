@@ -335,13 +335,11 @@ class ROITests(unittest.TestCase):
 
     def test_legacy_provisional_hash_is_verified_without_rewriting(self) -> None:
         candidate_path = (
-            Path(__file__).resolve().parents[2]
-            / "results"
-            / "car"
-            / "roi_review"
-            / "final_human_review"
-            / "candidate_configuration.json"
+            Path(__file__).resolve().parents[1]
+            / "fixtures"
+            / "legacy_roi_candidate.json"
         )
+        original_bytes = candidate_path.read_bytes()
         candidate = load_roi_configuration(candidate_path)
 
         self.assertEqual(
@@ -350,6 +348,7 @@ class ROITests(unittest.TestCase):
         )
         self.assertEqual(candidate.status, "PROVISIONAL")
         self.assertEqual(candidate.geometry_payload["mask_pixels"], 4540)
+        self.assertEqual(candidate_path.read_bytes(), original_bytes)
         with self.assertRaisesRegex(ValueError, "Narrow Candidate 1"):
             assert_narrow_candidate_1(_roi())
 
