@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import statistics
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -168,6 +170,58 @@ def write_statistical_figures(
         )
     statuses["car"] = car_status
     return StatisticalFigureOutputs(figures=figures, status=statuses)
+
+
+def write_validation_car_figures(
+    *,
+    car_records: Sequence[CARRecord],
+    no_flip_comparisons: tuple[CARGroupComparison, ...],
+    output_directory: Path,
+) -> dict[str, Path]:
+    """Render six-condition CAR distributions and planned no-flip contrasts."""
+    if not car_records:
+        raise ValueError("Validation CAR records must not be empty")
+    expected_conditions = {
+        (architecture, augmentation)
+        for architecture in ("resnet18", "efficientnet_b0", "mobilenet_v2")
+        for augmentation in ("no_flip", "horizontal_flip")
+    }
+    observed_conditions = {
+        (record.architecture, record.augmentation) for record in car_records
+    }
+    if observed_conditions != expected_conditions:
+        raise ValueError("Validation CAR figures require all six conditions")
+    if len(no_flip_comparisons) != 6:
+        raise ValueError("Validation CAR figure requires all six planned contrasts")
+    if any(
+        record.partition != "validation" or record.roi_status != "FROZEN"
+        for record in car_records
+    ):
+        raise ValueError("Validation CAR figures require frozen validation records")
+    output = Path(output_directory)
+    output.mkdir(parents=True, exist_ok=True)
+    distribution_path = output / "car_condition_distributions.png"
+    contrast_path = output / "car_no_flip_planned_contrasts.png"
+    augmentation_path = output / "car_augmentation_descriptive_differences.png"
+    _write_car_condition_distribution_figure(
+        distribution_path,
+        car_records,
+    )
+    _write_car_figure(
+        contrast_path,
+        no_flip_comparisons,
+        "Prespecified no-flip contrasts, applied to validation data; "
+        "selection-affected and exploratory.",
+    )
+    _write_augmentation_car_difference_figure(
+        augmentation_path,
+        car_records,
+    )
+    return {
+        "condition_distributions": distribution_path,
+        "no_flip_planned_contrasts": contrast_path,
+        "augmentation_descriptive_differences": augmentation_path,
+    }
 
 
 def _car_gate(
@@ -427,6 +481,153 @@ def _write_car_figure(
             font=small,
         )
     draw.text((35, 1060), note, fill="#7C2D12", font=small)
+    _save_png(image, path)
+    return path
+
+
+def _write_car_condition_distribution_figure(
+    path: Path,
+    records: Sequence[CARRecord],
+) -> Path:
+    architectures = (
+        ("resnet18", "ResNet18"),
+        ("efficientnet_b0", "EfficientNet-B0"),
+        ("mobilenet_v2", "MobileNetV2"),
+    )
+    conditions = (
+        ("no_flip", "No flip", "#2563EB"),
+        ("horizontal_flip", "Horizontal flip", "#E76F51"),
+    )
+    image, draw, font, small = _canvas(
+        "Validation CAR distributions across six frozen experiment conditions",
+        height=800,
+    )
+    grouped = {
+        (architecture, augmentation): sorted(
+            record.car
+            for record in records
+            if record.architecture == architecture
+            and record.augmentation == augmentation
+        )
+        for architecture, _ in architectures
+        for augmentation, _, _ in conditions
+    }
+    left, right = 700, 1560
+    top, step = 190, 86
+    row_order = [
+        (architecture, architecture_label, augmentation, condition_label, color)
+        for architecture, architecture_label in architectures
+        for augmentation, condition_label, color in conditions
+    ]
+    for row_index, (
+        architecture,
+        architecture_label,
+        augmentation,
+        condition_label,
+        color,
+    ) in enumerate(row_order):
+        values = grouped[(architecture, augmentation)]
+        if not values:
+            raise ValueError(
+                f"No validation CAR values for {architecture}/{augmentation}"
+            )
+        q1, median, q3 = (
+            _linear_quantile(values, 0.25),
+            statistics.median(values),
+            _linear_quantile(values, 0.75),
+        )
+        y = top + row_index * step
+        draw.text(
+            (35, y - 14),
+            f"{architecture_label} / {condition_label} (n={len(values)})",
+            fill="#1F2937",
+            font=small,
+        )
+        x_min = left + values[0] * (right - left)
+        x_max = left + values[-1] * (right - left)
+        x_q1 = left + q1 * (right - left)
+        x_median = left + median * (right - left)
+        x_q3 = left + q3 * (right - left)
+        draw.line((x_min, y, x_max, y), fill=color, width=3)
+        draw.line((x_min, y - 9, x_min, y + 9), fill=color, width=3)
+        draw.line((x_max, y - 9, x_max, y + 9), fill=color, width=3)
+        draw.rectangle((x_q1, y - 16, x_q3, y + 16), outline=color, width=3)
+        draw.line((x_median, y - 16, x_median, y + 16), fill="#111827", width=4)
+    _draw_axis(draw, left, right, 730, (0.0, 1.0), small)
+    draw.text(
+        (35, 766),
+        "Boxes show Q1–Q3; center lines show medians; whiskers show observed "
+        "minimum–maximum.",
+        fill="#374151",
+        font=small,
+    )
+    _save_png(image, path)
+    return path
+
+
+def _linear_quantile(values: Sequence[float], probability: float) -> float:
+    if not values or not 0 <= probability <= 1:
+        raise ValueError("Quantiles require values and a probability in [0, 1]")
+    position = probability * (len(values) - 1)
+    lower = int(position)
+    upper = min(lower + 1, len(values) - 1)
+    fraction = position - lower
+    return values[lower] * (1 - fraction) + values[upper] * fraction
+
+
+def _write_augmentation_car_difference_figure(
+    path: Path,
+    records: Sequence[CARRecord],
+) -> Path:
+    architectures = (
+        ("resnet18", "ResNet18"),
+        ("efficientnet_b0", "EfficientNet-B0"),
+        ("mobilenet_v2", "MobileNetV2"),
+    )
+    image, draw, font, small = _canvas(
+        "Descriptive CAR mean differences: horizontal flip minus no flip",
+        height=600,
+    )
+    left, right, top, step = 550, 1580, 220, 110
+    for index, (architecture, label) in enumerate(architectures):
+        no_flip = [
+            record.car
+            for record in records
+            if record.architecture == architecture and record.augmentation == "no_flip"
+        ]
+        horizontal_flip = [
+            record.car
+            for record in records
+            if record.architecture == architecture
+            and record.augmentation == "horizontal_flip"
+        ]
+        if not no_flip or not horizontal_flip:
+            raise ValueError(
+                f"CAR augmentation conditions are incomplete for {architecture}"
+            )
+        difference = statistics.mean(horizontal_flip) - statistics.mean(no_flip)
+        y = top + index * step
+        draw.text(
+            (35, y - 14),
+            (
+                f"{label}: mean difference={difference:+.4f} "
+                f"(n={len(no_flip)} per condition)"
+            ),
+            fill="#1F2937",
+            font=small,
+        )
+        x = left + (difference + 1) * (right - left) / 2
+        draw.line((left, y, right, y), fill="#D1D5DB", width=2)
+        draw.ellipse((x - 9, y - 9, x + 9, y + 9), fill="#E76F51")
+    _draw_axis(draw, left, right, 540, (-1.0, 1.0), small)
+    zero_x = (left + right) / 2
+    draw.line((zero_x, top - 35, zero_x, top + 2 * step + 35), fill="#6B7280", width=2)
+    draw.text(
+        (35, 572),
+        "Mean difference only; descriptive, with no inferential augmentation test.",
+        fill="#374151",
+        font=small,
+    )
     _save_png(image, path)
     return path
 

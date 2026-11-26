@@ -1,0 +1,85 @@
+\chapter{Dataset, Provenance and Governance}
+\label{md-06-dataset-provenance-governance}
+
+\section{Local inventory and recorded class counts}
+\label{md-06-dataset-provenance-governance-1}
+
+The audited local collection is under \texttt{cardiomegaly\_\allowbreak{}set/\allowbreak{}cardiomegaly\_\allowbreak{}set/\allowbreak{}} and contains 5,552 PNG files. The audit report records 5,552 valid 128\(\times\)128, 8-bit grayscale images; 0 corrupt, unsupported, or wrong-sized images; 0 constant-intensity files; and no byte-level or decoded-pixel exact duplicates. Total file size is 63,759,806 bytes; individual files range from 4,758 to 14,436 bytes.
+
+\noindent\footnotesize\textit{Source file:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}chapters/\allowbreak{}06\_\allowbreak{}dataset\_\allowbreak{}provenance\_\allowbreak{}governance.\allowbreak{}md}\par\normalsize
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.4160\linewidth}>{\raggedright\arraybackslash}p{0.2100\linewidth}>{\raggedright\arraybackslash}p{0.2018\linewidth}>{\raggedright\arraybackslash}p{0.1302\linewidth}}
+\caption{Local inventory and recorded class counts (source Markdown table)}\label{tab:md-06-dataset-provenance-governance-1}\\
+\hline \textbf{Preserved partition} & \textbf{Literal \texttt{f\allowbreak{}a\allowbreak{}l\allowbreak{}s\allowbreak{}e}} & \textbf{Literal \texttt{t\allowbreak{}r\allowbreak{}u\allowbreak{}e}} & \textbf{Total} \\ \hline
+\endfirsthead
+\multicolumn{4}{c}{\tablename\ \thetable{} -- continued}\\
+\hline \textbf{Preserved partition} & \textbf{Literal \texttt{f\allowbreak{}a\allowbreak{}l\allowbreak{}s\allowbreak{}e}} & \textbf{Literal \texttt{t\allowbreak{}r\allowbreak{}u\allowbreak{}e}} & \textbf{Total} \\ \hline
+\endhead
+\hline \multicolumn{4}{r}{Continued on next page}\\
+\endfoot
+\hline
+\endlastfoot
+Supplied training partition before validation split & 2,219 & 2,219 & 4,438 \\ \hline
+Derived training partition & 1,997 & 1,997 & 3,994 \\ \hline
+Validation subset & 222 & 222 & 444 \\ \hline
+Supplied held-out test partition & 557 & 557 & 1,114 \\ \hline
+Entire image set & 2,776 & 2,776 & 5,552 \\ \hline
+\end{longtable}
+
+Figure~\ref{fig:report-1}: Image-level dataset partitions by literal directory label.
+
+\section{Provenance and class semantics}
+\label{md-06-dataset-provenance-governance-2}
+
+Project documentation identifies Zenodo record 17937122 and NIH ChestX-ray14 context as intended provenance; a 2026 external article is described as having matching aggregate counts and mapping \texttt{t\allowbreak{}r\allowbreak{}u\allowbreak{}e} to cardiomegaly and \texttt{f\allowbreak{}a\allowbreak{}l\allowbreak{}s\allowbreak{}e} to normal. This is corroborative context only. No local source archive, authoritative image-level crosswalk, or independent label adjudication was found. Consequently:
+
+\begin{itemize}
+\item The local archive’s exact identity and membership relative to Kaggle/Zenodo/NIH are uncertain.
+\item \texttt{t\allowbreak{}r\allowbreak{}u\allowbreak{}e}→positive and \texttt{f\allowbreak{}a\allowbreak{}l\allowbreak{}s\allowbreak{}e}→negative are operational mappings for modeling.
+\item The negative class is \textbf{not established as clinically normal}.
+\item Label-generation method, prevalence, demographics, acquisition sites, and selection mechanism are unknown.
+\item Dataset licensing and redistribution rights remain unresolved.
+\end{itemize}
+
+See \texttt{docs/\allowbreak{}data\_\allowbreak{}card.\allowbreak{}md}, \texttt{docs/\allowbreak{}references.\allowbreak{}md}, and \texttt{docs/\allowbreak{}decisions/\allowbreak{}002-\allowbreak{}patient-\allowbreak{}identity-\allowbreak{}and-\allowbreak{}split-\allowbreak{}integrity.\allowbreak{}md}.
+
+\section{Integrity and patient mapping}
+\label{md-06-dataset-provenance-governance-3}
+
+The dataset audit checked PNG integrity, decoding, dimensions, modes, file/pixel duplicates, and numeric filename stems. No filename matched the standard NIH \texttt{\#\allowbreak{}\#\allowbreak{}\#\allowbreak{}\#\allowbreak{}\#\allowbreak{}\#\allowbreak{}\#\allowbreak{}\#\allowbreak{}\_\allowbreak{}\#\allowbreak{}\#\allowbreak{}\#\allowbreak{}.\allowbreak{}p\allowbreak{}n\allowbreak{}g} pattern, and no NIH \texttt{Data\_\allowbreak{}Entry\_\allowbreak{}2017.\allowbreak{}csv} or equivalent original mapping metadata was available locally. The manifest’s candidate patient/image identity fields were blank. Exact metadata matching mapped 0/5,552 images. No IDs were inferred from numeric order or directory order.
+
+As required by the incomplete-mapping fallback, the supplied train/test partition was preserved and a deterministic, stratified image-level validation split was created within the supplied training data using seed 42. The seed is an implementation choice, not a value specified by the research protocol. Patient-level independence and cross-partition overlap remain \textbf{UNKNOWN}; zero observed mapped overlap under zero mapping coverage is not evidence of disjointness.
+
+\section{Manifests and audit provenance}
+\label{md-06-dataset-provenance-governance-4}
+
+\begin{itemize}
+\item Split manifest: \texttt{data/\allowbreak{}manifests/\allowbreak{}split\_\allowbreak{}manifest.\allowbreak{}csv}; 5,552 rows, exact partition membership and literal labels.
+\item Image-integrity manifest: \texttt{results/\allowbreak{}data\_\allowbreak{}audit/\allowbreak{}milestone2-\allowbreak{}final/\allowbreak{}image\_\allowbreak{}manifest.\allowbreak{}csv}.
+\item Audit report: \texttt{results/\allowbreak{}data\_\allowbreak{}audit/\allowbreak{}milestone2-\allowbreak{}final/\allowbreak{}audit\_\allowbreak{}report.\allowbreak{}json}.
+\item Split reports: \texttt{results/\allowbreak{}reports/\allowbreak{}split\_\allowbreak{}integrity\_\allowbreak{}report.\allowbreak{}json}; no companion Markdown report was found in the repository.
+\item Run provenance binds dataset and split manifests; test lock and authorization bind the frozen Stage 13 scope.
+\end{itemize}
+
+Project logs record the split-manifest hash \texttt{1\allowbreak{}2\allowbreak{}f\allowbreak{}2\allowbreak{}e\allowbreak{}c\allowbreak{}a\allowbreak{}6\allowbreak{}6\allowbreak{}4\allowbreak{}1\allowbreak{}1\allowbreak{}7\allowbreak{}1\allowbreak{}9\allowbreak{}6\allowbreak{}8\allowbreak{}0\allowbreak{}e\allowbreak{}6\allowbreak{}d\allowbreak{}a\allowbreak{}0\allowbreak{}6\allowbreak{}5\allowbreak{}9\allowbreak{}a\allowbreak{}3\allowbreak{}6\allowbreak{}e\allowbreak{}4\allowbreak{}5\allowbreak{}e\allowbreak{}9\allowbreak{}d\allowbreak{}e\allowbreak{}f\allowbreak{}4\allowbreak{}6\allowbreak{}c\allowbreak{}d\allowbreak{}f\allowbreak{}9\allowbreak{}e\allowbreak{}6\allowbreak{}8\allowbreak{}3\allowbreak{}e\allowbreak{}3\allowbreak{}d\allowbreak{}0\allowbreak{}f\allowbreak{}3\allowbreak{}e\allowbreak{}7\allowbreak{}c\allowbreak{}c\allowbreak{}7\allowbreak{}0\allowbreak{}f\allowbreak{}b\allowbreak{}5\allowbreak{}9\allowbreak{}a} and image-manifest hash \texttt{0\allowbreak{}6\allowbreak{}d\allowbreak{}2\allowbreak{}7\allowbreak{}6\allowbreak{}6\allowbreak{}4\allowbreak{}a\allowbreak{}b\allowbreak{}b\allowbreak{}a\allowbreak{}6\allowbreak{}e\allowbreak{}1\allowbreak{}d\allowbreak{}e\allowbreak{}2\allowbreak{}7\allowbreak{}4\allowbreak{}8\allowbreak{}5\allowbreak{}1\allowbreak{}d\allowbreak{}e\allowbreak{}c\allowbreak{}a\allowbreak{}9\allowbreak{}b\allowbreak{}2\allowbreak{}6\allowbreak{}3\allowbreak{}c\allowbreak{}f\allowbreak{}5\allowbreak{}8\allowbreak{}3\allowbreak{}6\allowbreak{}a\allowbreak{}e\allowbreak{}c\allowbreak{}c\allowbreak{}a\allowbreak{}4\allowbreak{}3\allowbreak{}4\allowbreak{}f\allowbreak{}1\allowbreak{}1\allowbreak{}2\allowbreak{}2\allowbreak{}0\allowbreak{}5\allowbreak{}6\allowbreak{}0\allowbreak{}7\allowbreak{}d\allowbreak{}d\allowbreak{}7\allowbreak{}0\allowbreak{}d\allowbreak{}7\allowbreak{}d\allowbreak{}8}. These are transcribed from the existing log, inference source, and Stage 13 metadata; no hashes were recomputed for the scientific data in this report.
+
+\section{Preprocessing and label handling}
+\label{md-06-dataset-provenance-governance-5}
+
+The training loader reads grayscale PNGs at configured native dimensions and rejects dimension mismatches rather than resizing. It replicates one grayscale channel into three channels, converts pixels to tensors, and applies ImageNet normalization. Training augmentation adds rotation and brightness/contrast jitter to all conditions; optional horizontal reflection distinguishes the two conditions. Validation/test transforms are deterministic and contain no augmentation. Label values are produced from literal folder names according to configuration; they are not independently verified clinical reference standards.
+
+No raw image, including held-out image content, is copied into this report. Dataset size and audit values are included as metadata only.
+
+\section{Governance and access}
+\label{md-06-dataset-provenance-governance-6}
+
+Private Kaggle deployment documentation separates source package, development data, pretrained weights, and held-out test data. The test dataset is not attached to the training notebook by default. Local data and private bundles are ignored by Git. Public availability of the repository would not grant rights to redistribute source images or derived records. Ethics/data-use authorization, privacy authorization, and rights-cleared release scope require author/institutional resolution before publication or distribution.
+
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/raster/diagrams/dataset_split_counts.svg.png}
+\setcounter{figure}{0}
+\caption[Image-level dataset partitions by literal directory label. The values are copied from the audit/split records; \texttt{f\allowbreak{}a\allowbreak{}l\allowbreak{}s\allowbreak{}e} and \texttt{t\allowbreak{}r\allowbreak{}u\allowbreak{}e} are intentionally shown as directory labels, not clinically adjudicated classes]{Image-level dataset partitions by literal directory label. The values are copied from the audit/split records; \texttt{f\allowbreak{}a\allowbreak{}l\allowbreak{}s\allowbreak{}e} and \texttt{t\allowbreak{}r\allowbreak{}u\allowbreak{}e} are intentionally shown as directory labels, not clinically adjudicated classes}
+\label{fig:report-1}
+\par\small\noindent\textit{Report asset:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}figures/\allowbreak{}diagrams/\allowbreak{}dataset\_\allowbreak{}split\_\allowbreak{}counts.\allowbreak{}svg}. \textit{Underlying evidence:} \texttt{data/\allowbreak{}manifests/\allowbreak{}split\_\allowbreak{}manifest.\allowbreak{}csv}; \texttt{results/\allowbreak{}reports/\allowbreak{}split\_\allowbreak{}integrity\_\allowbreak{}report.\allowbreak{}json}; audit summary. \textit{Origin/status:} New report-specific chart from preserved counts.\par\normalsize
+\end{figure}

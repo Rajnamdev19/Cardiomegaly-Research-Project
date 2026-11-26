@@ -1,0 +1,116 @@
+{
+  "report_type": "Stage 14 validation-only Grad-CAM figure generation",
+  "status": "GENERATED",
+  "partition": "validation",
+  "classification_evaluation_rerun": false,
+  "training_performed": false,
+  "held_out_test_images_accessed": false,
+  "CAR_analysis_performed": false,
+  "model_selection_or_tuning_performed": false,
+  "target_class_policy": "the archived predicted class for that checkpoint",
+  "example_selection": "Lexicographically smallest shared validation image ID for each true binary label; selection did not use prediction correctness or Grad-CAM maps.",
+  "selected_examples": [
+    {
+      "image_id": "cardiomegaly_set/train/false/10",
+      "relative_path": "cardiomegaly_set/train/false/10.png",
+      "directory_label": "false",
+      "true_label": "0"
+    },
+    {
+      "image_id": "cardiomegaly_set/train/true/1000",
+      "relative_path": "cardiomegaly_set/train/true/1000.png",
+      "directory_label": "true",
+      "true_label": "1"
+    }
+  ],
+  "validation_prediction_archive": "cloud/kaggle/validation_outputs/backups/validation_analysis_bundle.zip",
+  "source_hashes": {
+    "archive_sha256": "2a505f651684808ba0436cc64c30f3da91810b57fc02c66f100e415f0c4e161a",
+    "metadata_sha256": "846117d3db8e5d4fbcfb4231a1654eb0373c8d9f3f18e9edc3a099624d7c8445",
+    "resnet18_no_flip_84379f5ec71e.validation_predictions.csv": "4eb9d88e553fdcfe36abd65437983b8048078fa9935d1c06d4b3b86ea95e12a9",
+    "resnet18_horizontal_flip_06a436565256.validation_predictions.csv": "10cdec221677bcbab0df5703734ae5362082e41c3a901178c22146f520105178",
+    "efficientnet_b0_no_flip_172a343a928e.validation_predictions.csv": "5750996cdf886ed137652d8d76a6aceb4fb0d4d3a0faf249d7f4dec1b67efb40",
+    "efficientnet_b0_horizontal_flip_6a975bd7d674.validation_predictions.csv": "3d75ed812adef307315306c2dfc41bcfd940e5d810fe180c3b23cfc1b35082e8",
+    "mobilenet_v2_no_flip_42c7dd238088.validation_predictions.csv": "39f73bd378d91275db054d19c8c5e8b6f526425fc3ff48519f5d285155ebb4b2",
+    "mobilenet_v2_horizontal_flip_98e1f9823674.validation_predictions.csv": "4c26b4a43d73c4173ca314baa4437d832ff9acd63ca5fec90941d25631f8163e"
+  },
+  "split_manifest": "data/manifests/split_manifest.csv",
+  "split_manifest_sha256": "12f2eca66411719680e6da0659a36e45e9def46cdf9e683e3d0f3e7cc70fb59a",
+  "experiment_configuration": "configs/experiment.toml",
+  "experiment_configuration_sha256": "42bc40bbdfd24a33a13ed81b16327f26d452553195caeb090e280aaeab3297ed",
+  "experiments": [
+    {
+      "architecture": "resnet18",
+      "experiment_id": "resnet18_no_flip_84379f5ec71e",
+      "horizontal_flip_enabled": false,
+      "checkpoint_path": "results/stage13_experiment_runs/resnet18_no_flip_84379f5ec71e/best_overall.pth",
+      "checkpoint_sha256": "0994f13ff50e230ed0f042b0fe5f67394b33d58b926e45b8737d9bfe189f1c48"
+    },
+    {
+      "architecture": "resnet18",
+      "experiment_id": "resnet18_horizontal_flip_06a436565256",
+      "horizontal_flip_enabled": true,
+      "checkpoint_path": "results/stage13_experiment_runs/resnet18_horizontal_flip_06a436565256/best_overall.pth",
+      "checkpoint_sha256": "fc6a34320c80f21daf35565530101efeed9b5267f6e7a9ea8e37e56aee518998"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "experiment_id": "efficientnet_b0_no_flip_172a343a928e",
+      "horizontal_flip_enabled": false,
+      "checkpoint_path": "results/stage13_experiment_runs/efficientnet_b0_no_flip_172a343a928e/best_overall.pth",
+      "checkpoint_sha256": "1b0a46b4db8eda4b01619215baa4ef8cfd6f75c211e1ea203cb8f2eec8e2071d"
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "experiment_id": "efficientnet_b0_horizontal_flip_6a975bd7d674",
+      "horizontal_flip_enabled": true,
+      "checkpoint_path": "results/stage13_experiment_runs/efficientnet_b0_horizontal_flip_6a975bd7d674/best_overall.pth",
+      "checkpoint_sha256": "b2e48ada981ee95a57c69093036e6ba72d19a80a09e388bfc3c2bc8bba57d3e6"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "experiment_id": "mobilenet_v2_no_flip_42c7dd238088",
+      "horizontal_flip_enabled": false,
+      "checkpoint_path": "results/stage13_experiment_runs/mobilenet_v2_no_flip_42c7dd238088/best_overall.pth",
+      "checkpoint_sha256": "dee7bf8508e7fe67824c4e74b100cbd5e9b9242dc586a8d61dcd743209e97a96"
+    },
+    {
+      "architecture": "mobilenet_v2",
+      "experiment_id": "mobilenet_v2_horizontal_flip_98e1f9823674",
+      "horizontal_flip_enabled": true,
+      "checkpoint_path": "results/stage13_experiment_runs/mobilenet_v2_horizontal_flip_98e1f9823674/best_overall.pth",
+      "checkpoint_sha256": "aaae3fee9efdd06caa197f26bc85a475f1e99f67608c5b365c85f4654de3a168"
+    }
+  ],
+  "source_image_sha256": {
+    "cardiomegaly_set/train/false/10": "d54a89bf448b4f0dcb0b78be7838a8b0a517eb18ccee97fead6446be46d2e274",
+    "cardiomegaly_set/train/true/1000": "3a08ec666ba8d635e6162c6aa1ff3298efd63c39ad17456d48fe2f09508f587a"
+  },
+  "generation_script": "scripts/generate_stage14_explainability_review.py",
+  "generation_script_sha256": "c6bb7fd0e43f68d355838195886fdabd9a2e40cb20bfef6ff677d3f7d2baa366",
+  "runtime": {
+    "python": "3.13.14",
+    "torch": "2.6.0+cpu",
+    "torchvision": "0.21.0+cpu",
+    "device": "cpu"
+  },
+  "outputs": {
+    "example_table": "evidence/gradcam_validation_examples.csv",
+    "figures": [
+      "figures/gradcam/gradcam_resnet18_false_validation.png",
+      "figures/gradcam/gradcam_resnet18_true_validation.png",
+      "figures/gradcam/gradcam_efficientnet_b0_false_validation.png",
+      "figures/gradcam/gradcam_efficientnet_b0_true_validation.png",
+      "figures/gradcam/gradcam_mobilenet_v2_false_validation.png",
+      "figures/gradcam/gradcam_mobilenet_v2_true_validation.png"
+    ],
+    "maps_and_overlays": "results/gradcam/stage14_review_examples/"
+  },
+  "limitations": [
+    "The examples are illustrative validation samples, not a population summary.",
+    "Grad-CAM does not establish clinical reasoning, correct anatomical localization, or diagnostic correctness.",
+    "The outputs were not used to select models, alter predictions, or tune the ROI.",
+    "No CAR values were calculated because the ROI remains unapproved."
+  ],
+  "generated_at_utc": "2026-11-11T14:55:46.732804+00:00"
+}

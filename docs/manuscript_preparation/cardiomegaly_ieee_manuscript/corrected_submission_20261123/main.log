@@ -1,0 +1,468 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.11)  23 NOV 2026 17:39
+entering extended mode
+ restricted \write18 enabled.
+ file:line:error style messages enabled.
+ %&-line parsing enabled.
+**./main.tex
+(main.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+(IEEEtran.cls
+Document Class: IEEEtran 2015/08/26 V1.8b by Michael Shell
+-- See the "IEEEtran_HOWTO" manual for usage information.
+-- http://www.michaelshell.org/tex/ieeetran/
+\@IEEEtrantmpdimenA=\dimen148
+\@IEEEtrantmpdimenB=\dimen149
+\@IEEEtrantmpdimenC=\dimen150
+\@IEEEtrantmpcountA=\count275
+\@IEEEtrantmpcountB=\count276
+\@IEEEtrantmpcountC=\count277
+\@IEEEtrantmptoksA=\toks17
+LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 5
+03.
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1ptm.fd
+File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
+)
+-- Using 8.5in x 11in (letter) paper.
+-- Using PDF output.
+\@IEEEnormalsizeunitybaselineskip=\dimen151
+-- This is a 10 point document.
+LaTeX Encoding Info:    Redeclaring text command \textunderscore (encoding ?) o
+n input line 937.
+\CLASSINFOnormalsizebaselineskip=\dimen152
+\CLASSINFOnormalsizeunitybaselineskip=\dimen153
+\IEEEnormaljot=\dimen154
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <5> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <5> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <7> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <8> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <8> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <9> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <9> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <10> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <11> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <11> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <12> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <12> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <17> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <17> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <20> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <20> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <24> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 1090.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <24> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 1090.
+
+\IEEEquantizedlength=\dimen155
+\IEEEquantizedlengthdiff=\dimen156
+\IEEEquantizedtextheightdiff=\dimen157
+\IEEEilabelindentA=\dimen158
+\IEEEilabelindentB=\dimen159
+\IEEEilabelindent=\dimen160
+\IEEEelabelindent=\dimen161
+\IEEEdlabelindent=\dimen162
+\IEEElabelindent=\dimen163
+\IEEEiednormlabelsep=\dimen164
+\IEEEiedmathlabelsep=\dimen165
+\IEEEiedtopsep=\skip49
+\c@section=\count278
+\c@subsection=\count279
+\c@subsubsection=\count280
+\c@paragraph=\count281
+\c@IEEEsubequation=\count282
+\abovecaptionskip=\skip50
+\belowcaptionskip=\skip51
+\c@figure=\count283
+\c@table=\count284
+\@IEEEeqnnumcols=\count285
+\@IEEEeqncolcnt=\count286
+\@IEEEsubeqnnumrollback=\count287
+\@IEEEquantizeheightA=\dimen166
+\@IEEEquantizeheightB=\dimen167
+\@IEEEquantizeheightC=\dimen168
+\@IEEEquantizeprevdepth=\dimen169
+\@IEEEquantizemultiple=\count288
+\@IEEEquantizeboxA=\box53
+\@IEEEtmpitemindent=\dimen170
+\IEEEPARstartletwidth=\dimen171
+\c@IEEEbiography=\count289
+\@IEEEtranrubishbin=\box54
+) (C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+Package: amsmath 2025/07/09 v2.17z AMS math features
+\@mathmargin=\skip52
+
+For additional information on amsmath, use the `?' option.
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+Package: amstext 2024/11/17 v2.01 AMS text
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks18
+\ex@=\dimen172
+))
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen173
+)
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count290
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count291
+\leftroot@=\count292
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count293
+\DOTSCASE@=\count294
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
+\Mathstrutbox@=\box55
+\strutbox@=\box56
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen174
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+\macc@depth=\count295
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count296
+\dotsspace@=\muskip17
+\c@parentequation=\count297
+\dspbrk@lvl=\count298
+\tag@help=\toks19
+\row@=\count299
+\column@=\count300
+\maxfields@=\count301
+\andhelp@=\toks20
+\eqnshift@=\dimen175
+\alignsep@=\dimen176
+\tagshift@=\dimen177
+\tagwidth@=\dimen178
+\totwidth@=\dimen179
+\lineht@=\dimen180
+\@envbody=\toks21
+\multlinegap=\skip53
+\multlinetaggap=\skip54
+\mathdisplay@stack=\toks22
+LaTeX Info: Redefining \[ on input line 2950.
+LaTeX Info: Redefining \] on input line 2951.
+)
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
+Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
+\col@sep=\dimen181
+\ar@mcellbox=\box57
+\extrarowheight=\dimen182
+\NC@list=\toks23
+\extratabsurround=\skip55
+\backup@length=\skip56
+\ar@cellbox=\box58
+)
+(cite.sty
+LaTeX Info: Redefining \cite on input line 302.
+LaTeX Info: Redefining \nocite on input line 332.
+Package: cite 2015/02/27  v 5.5
+)
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
+Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks24
+)
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+)
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.c
+fg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen183
+\Gin@req@width=\dimen184
+) (C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
+\Urlmuskip=\muskip18
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf
+tex.def
+File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count302
+) (main.aux)
+\openout1 = `main.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+
+-- Lines per column: 58 (exact).
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
+ii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count303
+\scratchdimen=\dimen185
+\scratchbox=\box59
+\nofMPsegments=\count304
+\nofMParguments=\count305
+\everyMPshowfont=\toks25
+\MPscratchCnt=\count306
+\MPscratchDim=\dimen186
+\MPnumerator=\count307
+\makeMPintoPDFobject=\count308
+\everyMPtoPDFconversion=\toks26
+)
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-b
+ase.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.c
+fg
+File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
+)) [1{C:/Users/rajna/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users
+/rajna/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}
+
+
+]
+LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 4
+0.
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1pcr.fd
+File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
+)
+Underfull \hbox (badness 2653) in paragraph at lines 63--64
+[]\OT1/ptm/m/n/10 The ex-per-i-ment crossed three ar-chi-tec-tures with two
+ []
+
+[2]
+Underfull \hbox (badness 1515) in paragraph at lines 140--142
+\OT1/ptm/m/n/10 The Brier score is the mean squared prob-a-bil-ity er-ror,
+ []
+
+
+Underfull \hbox (badness 2591) in paragraph at lines 147--148
+[]\OT1/ptm/m/n/10 Grad-CAM was ap-plied to two shared development-
+ []
+
+[3]
+Underfull \hbox (badness 1448) in paragraph at lines 185--186
+\OT1/ptm/m/n/10 image held-out par-ti-tion at thresh-old 0.5. Ta-ble IV[] re-
+ []
+
+<figures/stage13_roc_curves.pdf, id=27, 1204.5pt x 903.375pt>
+File: figures/stage13_roc_curves.pdf Graphic file (type pdf)
+<use figures/stage13_roc_curves.pdf>
+Package pdftex.def Info: figures/stage13_roc_curves.pdf  used on input line 211
+.
+(pdftex.def)             Requested size: 464.39685pt x 348.30357pt.
+<figures/stage13_precision_recall_curves.png, id=28, 1606.0pt x 1204.5pt>
+File: figures/stage13_precision_recall_curves.png Graphic file (type png)
+<use figures/stage13_precision_recall_curves.png>
+Package pdftex.def Info: figures/stage13_precision_recall_curves.png  used on i
+nput line 218.
+(pdftex.def)             Requested size: 252.0pt x 188.99297pt.
+<figures/stage13_calibration_reliability.pdf, id=29, 1129.21875pt x 828.09375pt
+>
+File: figures/stage13_calibration_reliability.pdf Graphic file (type pdf)
+<use figures/stage13_calibration_reliability.pdf>
+Package pdftex.def Info: figures/stage13_calibration_reliability.pdf  used on i
+nput line 225.
+(pdftex.def)             Requested size: 464.39685pt x 340.55676pt.
+<figures/confusion_resnet18_no_flip.pdf, id=30, 180.675pt x 160.43939pt>
+File: figures/confusion_resnet18_no_flip.pdf Graphic file (type pdf)
+<use figures/confusion_resnet18_no_flip.pdf>
+Package pdftex.def Info: figures/confusion_resnet18_no_flip.pdf  used on input 
+line 235.
+(pdftex.def)             Requested size: 159.95874pt x 142.04393pt.
+<figures/confusion_resnet18_horizontal_flip.pdf, id=31, 180.675pt x 160.43939pt
+>
+File: figures/confusion_resnet18_horizontal_flip.pdf Graphic file (type pdf)
+<use figures/confusion_resnet18_horizontal_flip.pdf>
+Package pdftex.def Info: figures/confusion_resnet18_horizontal_flip.pdf  used o
+n input line 235.
+(pdftex.def)             Requested size: 159.95874pt x 142.04393pt.
+<figures/confusion_efficientnet_b0_no_flip.pdf, id=32, 180.675pt x 160.43939pt>
+
+File: figures/confusion_efficientnet_b0_no_flip.pdf Graphic file (type pdf)
+<use figures/confusion_efficientnet_b0_no_flip.pdf>
+Package pdftex.def Info: figures/confusion_efficientnet_b0_no_flip.pdf  used on
+ input line 235.
+(pdftex.def)             Requested size: 159.95874pt x 142.04393pt.
+<figures/confusion_efficientnet_b0_horizontal_flip_rendered.png, id=33, 180.675
+pt x 160.4394pt>
+File: figures/confusion_efficientnet_b0_horizontal_flip_rendered.png Graphic fi
+le (type png)
+<use figures/confusion_efficientnet_b0_horizontal_flip_rendered.png>
+Package pdftex.def Info: figures/confusion_efficientnet_b0_horizontal_flip_rend
+ered.png  used on input line 240.
+(pdftex.def)             Requested size: 159.95874pt x 142.04395pt.
+<figures/confusion_mobilenet_v2_no_flip.pdf, id=34, 180.675pt x 160.43939pt>
+File: figures/confusion_mobilenet_v2_no_flip.pdf Graphic file (type pdf)
+<use figures/confusion_mobilenet_v2_no_flip.pdf>
+Package pdftex.def Info: figures/confusion_mobilenet_v2_no_flip.pdf  used on in
+put line 240.
+(pdftex.def)             Requested size: 159.95874pt x 142.04393pt.
+<figures/confusion_mobilenet_v2_horizontal_flip.pdf, id=35, 180.675pt x 160.439
+39pt>
+File: figures/confusion_mobilenet_v2_horizontal_flip.pdf Graphic file (type pdf
+)
+<use figures/confusion_mobilenet_v2_horizontal_flip.pdf>
+Package pdftex.def Info: figures/confusion_mobilenet_v2_horizontal_flip.pdf  us
+ed on input line 240.
+(pdftex.def)             Requested size: 159.95874pt x 142.04393pt.
+<figures/stage13_metric_comparison.png, id=36, 3613.5pt x 2810.5pt>
+File: figures/stage13_metric_comparison.png Graphic file (type png)
+<use figures/stage13_metric_comparison.png>
+Package pdftex.def Info: figures/stage13_metric_comparison.png  used on input l
+ine 247.
+(pdftex.def)             Requested size: 433.43811pt x 337.11679pt.
+<figures/stage13_paired_comparisons.png, id=37, 2669.975pt x 1272.755pt>
+File: figures/stage13_paired_comparisons.png Graphic file (type png)
+<use figures/stage13_paired_comparisons.png>
+Package pdftex.def Info: figures/stage13_paired_comparisons.png  used on input 
+line 298.
+(pdftex.def)             Requested size: 252.0pt x 120.11673pt.
+<figures/car_condition_distributions.png, id=38, 433.62pt x 192.72pt>
+File: figures/car_condition_distributions.png Graphic file (type png)
+<use figures/car_condition_distributions.png>
+Package pdftex.def Info: figures/car_condition_distributions.png  used on input
+ line 349.
+(pdftex.def)             Requested size: 252.0pt x 112.00116pt.
+<figures/car_no_flip_planned_contrasts_cropped.png, id=39, 381.1038pt x 236.322
+9pt>
+File: figures/car_no_flip_planned_contrasts_cropped.png Graphic file (type png)
+
+<use figures/car_no_flip_planned_contrasts_cropped.png>
+Package pdftex.def Info: figures/car_no_flip_planned_contrasts_cropped.png  use
+d on input line 356.
+(pdftex.def)             Requested size: 505.6778pt x 313.57709pt.
+<figures/car_augmentation_descriptive_differences_cropped.png, id=40, 388.0899p
+t x 105.7551pt>
+File: figures/car_augmentation_descriptive_differences_cropped.png Graphic file
+ (type png)
+<use figures/car_augmentation_descriptive_differences_cropped.png>
+Package pdftex.def Info: figures/car_augmentation_descriptive_differences_cropp
+ed.png  used on input line 382.
+(pdftex.def)             Requested size: 505.6778pt x 137.80595pt.
+<figures/gradcam_validation_composite.png, id=41, 425.9112pt x 161.403pt>
+File: figures/gradcam_validation_composite.png Graphic file (type png)
+<use figures/gradcam_validation_composite.png>
+Package pdftex.def Info: figures/gradcam_validation_composite.png  used on inpu
+t line 389.
+(pdftex.def)             Requested size: 505.6778pt x 191.6311pt.
+[4]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [5 <./figures/stage13_roc_curves.pdf>]
+Underfull \hbox (badness 4303) in paragraph at lines 412--413
+\OT1/ptm/m/n/10 author de-tails, OR-CIDs, fund-ing, con-flicts of in-ter-est,
+ []
+
+[6 <./figures/stage13_precision_recall_curves.png (PNG copy)>] (main.bbl
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [7 <./figures/stage13_calibration_reliability.pdf>]) [8 <./figures/confusion_r
+esnet18_no_flip.pdf> <./figures/confusion_resnet18_horizontal_flip.pdf> <./figu
+res/confusion_efficientnet_b0_no_flip.pdf> <./figures/confusion_efficientnet_b0
+_horizontal_flip_rendered.png (PNG copy)> <./figures/confusion_mobilenet_v2_no_
+flip.pdf> <./figures/confusion_mobilenet_v2_horizontal_flip.pdf>] [9 <./figures
+/stage13_metric_comparison.png (PNG copy)> <./figures/stage13_paired_comparison
+s.png (PNG copy)> <./figures/car_condition_distributions.png (PNG copy)>] [10 <
+./figures/car_no_flip_planned_contrasts_cropped.png (PNG copy)> <./figures/car_
+augmentation_descriptive_differences_cropped.png (PNG copy)>] [11 <./figures/gr
+adcam_validation_composite.png (PNG copy)>] (main.aux)
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+ ***********
+ ) 
+Here is how much of TeX's memory you used:
+ 3299 strings out of 467871
+ 58771 string characters out of 5418375
+ 507916 words of memory out of 5000000
+ 32167 multiletter control sequences out of 15000+600000
+ 665890 words of font info for 107 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 57i,14n,65p,1644b,307s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Users/rajna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/
+cmex10.pfb><C:/Users/rajna/AppData/Local/Programs/MiKTeX/fonts/type1/public/ams
+fonts/cm/cmmi10.pfb><C:/Users/rajna/AppData/Local/Programs/MiKTeX/fonts/type1/p
+ublic/amsfonts/cm/cmmi6.pfb><C:/Users/rajna/AppData/Local/Programs/MiKTeX/fonts
+/type1/public/amsfonts/cm/cmmi7.pfb><C:/Users/rajna/AppData/Local/Programs/MiKT
+eX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/rajna/AppData/Local/Progr
+ams/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/rajna/AppData/Loc
+al/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/rajna/AppD
+ata/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/raj
+na/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Us
+ers/rajna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.p
+fb><C:/Users/rajna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm
+/cmsy6.pfb><C:/Users/rajna/AppData/Local/Programs/MiKTeX/fonts/type1/public/ams
+fonts/cm/cmsy7.pfb><C:/Users/rajna/AppData/Local/Programs/MiKTeX/fonts/type1/pu
+blic/amsfonts/cm/cmsy8.pfb><C:/Users/rajna/AppData/Local/Programs/MiKTeX/fonts/
+type1/urw/courier/ucrr8a.pfb><C:/Users/rajna/AppData/Local/Programs/MiKTeX/font
+s/type1/urw/times/utmb8a.pfb><C:/Users/rajna/AppData/Local/Programs/MiKTeX/font
+s/type1/urw/times/utmbi8a.pfb><C:/Users/rajna/AppData/Local/Programs/MiKTeX/fon
+ts/type1/urw/times/utmr8a.pfb><C:/Users/rajna/AppData/Local/Programs/MiKTeX/fon
+ts/type1/urw/times/utmri8a.pfb>
+Output written on main.pdf (11 pages, 1424723 bytes).
+PDF statistics:
+ 362 PDF objects out of 1000 (max. 8388607)
+ 0 named destinations out of 1000 (max. 500000)
+ 76 words of extra memory for PDF output out of 10000 (max. 10000000)
+

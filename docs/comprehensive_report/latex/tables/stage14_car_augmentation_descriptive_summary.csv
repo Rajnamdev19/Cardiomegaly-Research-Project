@@ -1,0 +1,4 @@
+architecture,partition,n_per_condition,no_flip_mean,horizontal_flip_mean,mean_difference_flip_minus_no_flip,no_flip_median,horizontal_flip_median,median_difference_flip_minus_no_flip,interpretation
+resnet18,validation,444,0.3638405720256232,0.36053538396744855,-0.0033051880581746462,0.3756061123467034,0.3687248049954017,-0.006881307351301658,descriptive only; no inferential augmentation test
+efficientnet_b0,validation,444,0.4074626311765103,0.40002328802868165,-0.007439343147828681,0.4248927862727817,0.4205483183544296,-0.004344467918352135,descriptive only; no inferential augmentation test
+mobilenet_v2,validation,444,0.5171099209624507,0.5193483890611003,0.002238468098649582,0.5289176313466768,0.5335783487615698,0.004660717414893045,descriptive only; no inferential augmentation test

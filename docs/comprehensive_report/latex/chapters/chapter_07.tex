@@ -1,0 +1,97 @@
+\chapter{Software Architecture and Implementation}
+\label{md-07-software-architecture-implementation}
+
+\section{Package organization}
+\label{md-07-software-architecture-implementation-1}
+
+The installable package uses a \texttt{src/\allowbreak{}} layout and central TOML configuration. Its data flow is: configuration and manifests → validated image discovery/loading → model construction → two-phase training with validation-only selection → prediction and metrics → authorized downstream statistics/reporting. The final-test route is separate from training and requires a verified dataset, experiment lock, and explicit authorization.
+
+Figure~\ref{fig:report-2}: Implemented software module map.
+
+\section{Data pipeline}
+\label{md-07-software-architecture-implementation-2}
+
+\texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}data/\allowbreak{}discovery.\allowbreak{}py} discovers records and parses recognized filename formats without inferring patient identity from numeric filenames. \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}data/\allowbreak{}audit.\allowbreak{}py} validates PNG structure, checks CRC/decompression and decoded grayscale dimensions, and creates per-image integrity records and duplicate summaries. \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}data/\allowbreak{}patient\_\allowbreak{}mapping.\allowbreak{}py} maps only verified metadata through exact normalized identifiers. \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}data/\allowbreak{}splitting.\allowbreak{}py} enforces partition and label invariants and produces manifest-backed split records. \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}data/\allowbreak{}dataset.\allowbreak{}py} constructs data samples/loaders from the manifest, while \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}data/\allowbreak{}preprocessing.\allowbreak{}py} implements grayscale channel replication, native-dimension checks, tensor conversion, normalization, deterministic evaluation transforms, and configured training augmentation. Configuration is validated in \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}data/\allowbreak{}configuration.\allowbreak{}py}.
+
+The pipeline intentionally rejects missing or mismatched manifests/dimensions rather than silently guessing. Patient mapping coverage was zero; the implemented split is image-level.
+
+\section{Model implementations}
+\label{md-07-software-architecture-implementation-3}
+
+\texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}models/\allowbreak{}factory.\allowbreak{}py} maps the three supported architecture names to dedicated builders. \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}models/\allowbreak{}resnet18.\allowbreak{}py}, \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}models/\allowbreak{}efficientnet.\allowbreak{}py}, and \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}models/\allowbreak{}mobilenet.\allowbreak{}py} construct Torchvision architectures with pretrained weight enums when configured and replace the classification head with a single-logit linear layer. \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}models/\allowbreak{}base.\allowbreak{}py} wraps the backbone and preserves frozen BatchNorm evaluation mode during training. \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}models/\allowbreak{}trainability.\allowbreak{}py} configures Phase 1 and Phase 2 parameter freezing; \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}models/\allowbreak{}information.\allowbreak{}py} reports architecture/model counts; model settings are validated in \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}models/\allowbreak{}configuration.\allowbreak{}py}.
+
+\begin{landscape}
+\small
+\noindent\footnotesize\textit{Source file:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}chapters/\allowbreak{}07\_\allowbreak{}software\_\allowbreak{}architecture\_\allowbreak{}implementation.\allowbreak{}md}\par\normalsize
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.1351\linewidth}>{\raggedright\arraybackslash}p{0.1845\linewidth}>{\raggedright\arraybackslash}p{0.2003\linewidth}>{\raggedright\arraybackslash}p{0.1395\linewidth}>{\raggedright\arraybackslash}p{0.1438\linewidth}>{\raggedright\arraybackslash}p{0.1438\linewidth}}
+\caption{Model implementations (source Markdown table)}\label{tab:md-07-software-architecture-implementation-1}\\
+\hline \textbf{Architecture} & \textbf{Replaced head} & \textbf{Phase 2 trainable feature modules} & \textbf{Total parameters} & \textbf{Phase 1 trainable} & \textbf{Phase 2 trainable} \\ \hline
+\endfirsthead
+\multicolumn{6}{c}{\tablename\ \thetable{} -- continued}\\
+\hline \textbf{Architecture} & \textbf{Replaced head} & \textbf{Phase 2 trainable feature modules} & \textbf{Total parameters} & \textbf{Phase 1 trainable} & \textbf{Phase 2 trainable} \\ \hline
+\endhead
+\hline \multicolumn{6}{r}{Continued on next page}\\
+\endfoot
+\hline
+\endlastfoot
+ResNet18 & \texttt{f\allowbreak{}c\allowbreak{}:\allowbreak{} \allowbreak{}L\allowbreak{}i\allowbreak{}n\allowbreak{}e\allowbreak{}a\allowbreak{}r\allowbreak{}(\allowbreak{}5\allowbreak{}1\allowbreak{}2\allowbreak{},\allowbreak{}1\allowbreak{})} & \texttt{l\allowbreak{}a\allowbreak{}y\allowbreak{}e\allowbreak{}r\allowbreak{}4} & 11,177,025 & 513 & 8,394,241 \\ \hline
+EfficientNet-B0 & \texttt{c\allowbreak{}l\allowbreak{}a\allowbreak{}s\allowbreak{}s\allowbreak{}i\allowbreak{}f\allowbreak{}i\allowbreak{}e\allowbreak{}r\allowbreak{}.\allowbreak{}1\allowbreak{}:\allowbreak{} \allowbreak{}L\allowbreak{}i\allowbreak{}n\allowbreak{}e\allowbreak{}a\allowbreak{}r\allowbreak{}(\allowbreak{}1\allowbreak{}2\allowbreak{}8\allowbreak{}0\allowbreak{},\allowbreak{}1\allowbreak{})} & \texttt{features.\allowbreak{}7}, \texttt{features.\allowbreak{}8} & 4,008,829 & 1,281 & 1,130,673 \\ \hline
+MobileNetV2 & \texttt{c\allowbreak{}l\allowbreak{}a\allowbreak{}s\allowbreak{}s\allowbreak{}i\allowbreak{}f\allowbreak{}i\allowbreak{}e\allowbreak{}r\allowbreak{}.\allowbreak{}1\allowbreak{}:\allowbreak{} \allowbreak{}L\allowbreak{}i\allowbreak{}n\allowbreak{}e\allowbreak{}a\allowbreak{}r\allowbreak{}(\allowbreak{}1\allowbreak{}2\allowbreak{}8\allowbreak{}0\allowbreak{},\allowbreak{}1\allowbreak{})} & \texttt{features.\allowbreak{}17}, \texttt{features.\allowbreak{}18} & 2,225,153 & 1,281 & 887,361 \\ \hline
+\end{longtable}
+
+\normalsize
+\end{landscape}
+
+Counts are Torchvision-version dependent; values are documented as measured by the project under its recorded CPU implementation in \texttt{docs/\allowbreak{}architecture.\allowbreak{}md}.
+
+\section{Training engine}
+\label{md-07-software-architecture-implementation-4}
+
+\texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}training/\allowbreak{}trainer.\allowbreak{}py} orchestrates the two training phases, checks that loaders identify train and validation partitions, snapshots configuration, sets seeds, records epoch-level metrics, and selects checkpoints by validation ROC-AUC with validation-loss tie breaking. Helpers in \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}training/\allowbreak{}loss.\allowbreak{}py}, \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}training/\allowbreak{}optimizer.\allowbreak{}py}, \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}training/\allowbreak{}scheduler.\allowbreak{}py}, \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}training/\allowbreak{}validation.\allowbreak{}py}, \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}training/\allowbreak{}checkpoint.\allowbreak{}py}, \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}training/\allowbreak{}logging.\allowbreak{}py}, and \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}training/\allowbreak{}reproducibility.\allowbreak{}py} provide the binary objective, optimizer/scheduler creation, validation metrics, atomic checkpoints/resume, environment/run metadata, and seeding. A fresh Adam optimizer is used at the phase transition; Phase 2 begins from the best Phase 1 weights. Frozen BatchNorm modules are kept in evaluation mode.
+
+\section{Evaluation and provenance gates}
+\label{md-07-software-architecture-implementation-5}
+
+\texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}evaluation/\allowbreak{}metrics.\allowbreak{}py} validates labels/probabilities and defines the threshold, confusion counts, ranking metrics, and calibration-independent classification outputs. \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}evaluation/\allowbreak{}predictions.\allowbreak{}py} exports per-image records and metadata; in Stage 13, the original stem-based identifier was not unique across class folders, leading to the documented offline ID correction. \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}evaluation/\allowbreak{}comparison.\allowbreak{}py} and \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}evaluation/\allowbreak{}visualization.\allowbreak{}py} build aggregate comparisons and vector charts. \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}evaluation/\allowbreak{}provenance.\allowbreak{}py} reconstructs and verifies manifest-selected test membership, image hashes, the six-run lock, and authorization. \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}evaluation/\allowbreak{}authorization.\allowbreak{}py} implements the separate final evaluator and prevents repeated evaluation through completion records.
+
+The lock and authorization are unsigned workflow controls, not signatures. They improve traceability but do not authenticate the approver against a cryptographic identity.
+
+\section{Statistics, efficiency and explainability}
+\label{md-07-software-architecture-implementation-6}
+
+\texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}statistics/\allowbreak{}analysis.\allowbreak{}py} implements image-paired bootstrap, paired DeLong ROC-AUC comparisons, exact McNemar tests, correction, and ROI-gated CAR comparisons. \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}statistics/\allowbreak{}visualization.\allowbreak{}py} renders statistical outputs. The Stage 11 validation-only script is separately gated and does not use the test-only CLI.
+
+\texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}efficiency/\allowbreak{}} counts parameters and scoped Conv2d/Linear operations, summarizes checkpoint sizes and training-time records, and offers opt-in latency measurement. The configuration fixes batch-one 128\(\times\)128 input, warm-up/repetition counts, MAC/FLOP convention, and latency summaries. These are engineering measurements, not clinical outcomes. No six-condition efficiency conclusion should be stated absent the matching output records.
+
+\texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}explainability/\allowbreak{}} contains architecture-specific Grad-CAM, provisional/frozen ROI support, development-only image review, CAR, and error-pattern helpers. The ROI is provisional; CAR is blocked pending explicit human ROI approval. No explainability output establishes clinical correctness or localization validity.
+
+\section{Scripts, tests and report support}
+\label{md-07-software-architecture-implementation-7}
+
+Sixteen scripts are catalogued in Appendix F. They provide dataset/split utilities, preprocessing visualization, experiment lock and authorization, gated Stage 13 evaluation, offline Stage 13 analysis, statistical analysis, efficiency profiling, ROI review/freezing, Grad-CAM/CAR, source-package refresh, and report assembly. Training is exposed through the package API and launched in the private Kaggle notebook rather than a standalone training CLI.
+
+Unit and integration tests use synthetic images, tensors, temporary manifests, and mocked model constructors; they test the pipeline and edge cases without requiring the research dataset or pretrained downloads. Historical test/lint/type-check outcomes are recorded in \texttt{docs/\allowbreak{}PROJECT\_\allowbreak{}STATUS.\allowbreak{}md} and \texttt{docs/\allowbreak{}testing\_\allowbreak{}strategy.\allowbreak{}md}. This report task did not rerun tests.
+
+\section{Architecture and data-flow diagram}
+\label{md-07-software-architecture-implementation-8}
+
+Figure~\ref{fig:report-3}: Research workflow and evidence boundary.
+
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/raster/diagrams/software_architecture.svg.png}
+\setcounter{figure}{1}
+\caption[Implemented software module map. This conceptual diagram summarizes the actual package boundaries; it is generated for this report, not a runtime trace]{Implemented software module map. This conceptual diagram summarizes the actual package boundaries; it is generated for this report, not a runtime trace}
+\label{fig:report-2}
+\par\small\noindent\textit{Report asset:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}figures/\allowbreak{}diagrams/\allowbreak{}software\_\allowbreak{}architecture.\allowbreak{}svg}. \textit{Underlying evidence:} \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}}, scripts, README and architecture documentation. \textit{Origin/status:} New conceptual diagram from code organization.\par\normalsize
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/raster/diagrams/research_workflow.svg.png}
+\setcounter{figure}{2}
+\caption[Research workflow and evidence boundary. The diagram shows the critical ordering: validation-based model selection occurs before Stage 13; Stage 13 is separately authorized; offline ID correction changes identifiers only; analysis does not rerun inference]{Research workflow and evidence boundary. The diagram shows the critical ordering: validation-based model selection occurs before Stage 13; Stage 13 is separately authorized; offline ID correction changes identifiers only; analysis does not rerun inference}
+\label{fig:report-3}
+\par\small\noindent\textit{Report asset:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}figures/\allowbreak{}diagrams/\allowbreak{}research\_\allowbreak{}workflow.\allowbreak{}svg}. \textit{Underlying evidence:} \texttt{RESEARCH\_\allowbreak{}LOG.\allowbreak{}md}, manifests, source workflow, Stage 13 metadata. \textit{Origin/status:} New conceptual diagram from documented process; not an original experiment figure.\par\normalsize
+\end{figure}

@@ -1,0 +1,110 @@
+\chapter{Comparative Error and Statistical Analyses}
+\label{md-11-error-statistical-analyses}
+
+\section{Stage 10 comparative error analysis}
+\label{md-11-error-statistical-analyses-1}
+
+Stage 10 used six verified validation prediction sets, 444 images, and threshold 0.5. The analysis is descriptive and did not tune thresholds or make inferential/causal claims.
+
+\begin{landscape}
+\small
+\noindent\footnotesize\textit{Source file:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}chapters/\allowbreak{}11\_\allowbreak{}error\_\allowbreak{}statistical\_\allowbreak{}analyses.\allowbreak{}md}\par\normalsize
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.2745\linewidth}>{\raggedright\arraybackslash}p{0.0970\linewidth}>{\raggedright\arraybackslash}p{0.0970\linewidth}>{\raggedright\arraybackslash}p{0.0792\linewidth}>{\raggedright\arraybackslash}p{0.0792\linewidth}>{\raggedright\arraybackslash}p{0.1372\linewidth}>{\raggedright\arraybackslash}p{0.1772\linewidth}}
+\caption{Stage 10 comparative error analysis (source Markdown table)}\label{tab:md-11-error-statistical-analyses-1}\\
+\hline \textbf{Model /\allowbreak{} condition} & \textbf{TP} & \textbf{TN} & \textbf{FP} & \textbf{FN} & \textbf{Errors} & \textbf{Error rate} \\ \hline
+\endfirsthead
+\multicolumn{7}{c}{\tablename\ \thetable{} -- continued}\\
+\hline \textbf{Model /\allowbreak{} condition} & \textbf{TP} & \textbf{TN} & \textbf{FP} & \textbf{FN} & \textbf{Errors} & \textbf{Error rate} \\ \hline
+\endhead
+\hline \multicolumn{7}{r}{Continued on next page}\\
+\endfoot
+\hline
+\endlastfoot
+ResNet18, no flip & 169 & 160 & 62 & 53 & 115 & \texttt{0.\allowbreak{}259009} \\ \hline
+ResNet18, flip & 170 & 151 & 71 & 52 & 123 & \texttt{0.\allowbreak{}277027} \\ \hline
+EfficientNet-B0, no flip & 170 & 152 & 70 & 52 & 122 & \texttt{0.\allowbreak{}274775} \\ \hline
+EfficientNet-B0, flip & 155 & 170 & 52 & 67 & 119 & \texttt{0.\allowbreak{}268018} \\ \hline
+MobileNetV2, no flip & 154 & 163 & 59 & 68 & 127 & \texttt{0.\allowbreak{}286036} \\ \hline
+MobileNetV2, flip & 163 & 157 & 65 & 59 & 124 & \texttt{0.\allowbreak{}279279} \\ \hline
+\end{longtable}
+
+\normalsize
+\end{landscape}
+
+Aggregate results: 30 images misclassified by all six models; 59 misclassified by at least five; 47 misclassified by exactly one; 242 with unanimous binary predictions; 202 with any prediction disagreement; and \textbf{135 high-confidence wrong-class model-image records}. A high-confidence wrong-class record is a model-image pair for which the incorrect predicted class has probability at least 0.90. The 135 count is not a unique-image count. These data do not establish radiographic causes, pathology, patient counts, or error causality.
+
+Figure~\ref{fig:report-12}: Common-error overlap. Figure~\ref{fig:report-13}: per-model error distribution. Figure~\ref{fig:report-14}: prediction disagreement. Figure~\ref{fig:report-15}: FP/FN comparison.
+
+\section{Stage 11 validation statistical analysis}
+\label{md-11-error-statistical-analyses-2}
+
+The frozen validation-only plan uses the same 444 paired validation images and separates three architecture comparisons within each flip condition. ROC-AUC differences use the project paired DeLong implementation with two-sided normal approximation and half-credit ties. Threshold correctness uses a two-sided exact McNemar test at 0.5. Each test family has six comparisons and Bonferroni-adjusted alpha 0.008333\ldots{} . The plan additionally uses 2,000 paired case-bootstrap draws, seed 42, percentile 95\% intervals with linear interpolation; one-class draws are counted and excluded only for undefined ROC-AUC/AP intervals. Paired differences use shared sampled indices.
+
+The archived validation comparison table and bootstrap output are copied to \hyperref[tab:csv-validation_statistical_comparisons]{validation\_statistical\_comparisons.csv} and \hyperref[tab:csv-validation_bootstrap_results]{validation\_bootstrap\_results.csv}. Their matching original files are in \texttt{cloud/\allowbreak{}kaggle/\allowbreak{}validation\_\allowbreak{}outputs/\allowbreak{}backups/\allowbreak{}validation\_\allowbreak{}statistical\_\allowbreak{}backup.\allowbreak{}zip}. The archived summary states that no architecture comparison passed its corrected test threshold and all 12 paired ROC-AUC and accuracy bootstrap intervals included zero. Validation is selection-affected, and all inference is image-level.
+
+Figure~\ref{fig:report-16}: Validation paired ROC-AUC intervals. Figure~\ref{fig:report-17}: paired accuracy intervals.
+
+\section{Stage 13 test statistical analysis}
+\label{md-11-error-statistical-analyses-3}
+
+Stage 13 follows the frozen same-family comparison plan on corrected prediction exports. The full six DeLong rows, six McNemar rows, model bootstrap intervals, and paired AUC/accuracy intervals are copied to Appendix C tables. Results include two corrected DeLong findings (ResNet18 vs MobileNetV2 under each flip condition); no McNemar comparison passed correction. Non-significance is not evidence of equivalence. Patient clustering was not modeled because patient linkage is unknown.
+
+\section{Interpretation safeguards}
+\label{md-11-error-statistical-analyses-4}
+
+Do not treat validation tests as confirmatory, because validation selected the checkpoints. Do not infer a flip effect from descriptive between-condition differences. Do not equate image-level bootstrap uncertainty with patient-level uncertainty. Do not interpret error overlap as an independent set of patients or explanations for model behavior. Keep the results for each model, outcome, and test family separate.
+
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/validation/common_error_overlap.png}
+\setcounter{figure}{11}
+\caption[Common-error overlap]{Common-error overlap}
+\label{fig:report-12}
+\par\small\noindent\textit{Report asset:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}figures/\allowbreak{}validation/\allowbreak{}common\_\allowbreak{}error\_\allowbreak{}overlap.\allowbreak{}png}. \textit{Underlying evidence:} Aggregate error-analysis CSV/report; image-level source detail remains archived. \textit{Origin/status:} Existing generated error-analysis figure; descriptive only.\par\normalsize
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/validation/model_wise_error_distribution.png}
+\setcounter{figure}{12}
+\caption[per-model error distribution]{per-model error distribution}
+\label{fig:report-13}
+\par\small\noindent\textit{Report asset:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}figures/\allowbreak{}validation/\allowbreak{}model\_\allowbreak{}wise\_\allowbreak{}error\_\allowbreak{}distribution.\allowbreak{}png}. \textit{Underlying evidence:} \texttt{validation\_\allowbreak{}per\_\allowbreak{}model\_\allowbreak{}error\_\allowbreak{}summary.\allowbreak{}csv}. \textit{Origin/status:} Existing generated error-analysis figure.\par\normalsize
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/validation/prediction_disagreement_distribution.png}
+\setcounter{figure}{13}
+\caption[prediction disagreement]{prediction disagreement}
+\label{fig:report-14}
+\par\small\noindent\textit{Report asset:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}figures/\allowbreak{}validation/\allowbreak{}prediction\_\allowbreak{}disagreement\_\allowbreak{}distribution.\allowbreak{}png}. \textit{Underlying evidence:} Error-analysis backup tables/report. \textit{Origin/status:} Existing generated error-analysis figure.\par\normalsize
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/validation/false_positive_false_negative_comparison.png}
+\setcounter{figure}{14}
+\caption[FP/FN comparison. ; per-image case files remain in the archive and are not reproduced here]{FP/FN comparison. ; per-image case files remain in the archive and are not reproduced here}
+\label{fig:report-15}
+\par\small\noindent\textit{Report asset:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}figures/\allowbreak{}validation/\allowbreak{}false\_\allowbreak{}positive\_\allowbreak{}false\_\allowbreak{}negative\_\allowbreak{}comparison.\allowbreak{}png}. \textit{Underlying evidence:} \texttt{validation\_\allowbreak{}per\_\allowbreak{}model\_\allowbreak{}error\_\allowbreak{}summary.\allowbreak{}csv}. \textit{Origin/status:} Existing generated error-analysis figure.\par\normalsize
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/validation/validation_paired_auc_differences.png}
+\setcounter{figure}{15}
+\caption[Validation paired ROC-AUC intervals]{Validation paired ROC-AUC intervals}
+\label{fig:report-16}
+\par\small\noindent\textit{Report asset:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}figures/\allowbreak{}validation/\allowbreak{}validation\_\allowbreak{}paired\_\allowbreak{}auc\_\allowbreak{}differences.\allowbreak{}png}. \textit{Underlying evidence:} \texttt{validation\_\allowbreak{}bootstrap\_\allowbreak{}results.\allowbreak{}csv}; statistical comparison archive. \textit{Origin/status:} Existing generated validation statistical figure.\par\normalsize
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/validation/validation_paired_accuracy_differences.png}
+\setcounter{figure}{16}
+\caption[paired accuracy intervals. They visualize estimation intervals, not a replacement for corrected tests]{paired accuracy intervals. They visualize estimation intervals, not a replacement for corrected tests}
+\label{fig:report-17}
+\par\small\noindent\textit{Report asset:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}figures/\allowbreak{}validation/\allowbreak{}validation\_\allowbreak{}paired\_\allowbreak{}accuracy\_\allowbreak{}differences.\allowbreak{}png}. \textit{Underlying evidence:} Same validation statistical archive. \textit{Origin/status:} Existing generated validation statistical figure.\par\normalsize
+\end{figure}

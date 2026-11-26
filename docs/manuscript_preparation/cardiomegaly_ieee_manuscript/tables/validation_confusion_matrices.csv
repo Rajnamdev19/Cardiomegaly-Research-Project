@@ -1,0 +1,7 @@
+experiment_id,architecture,horizontal_flip_enabled,true_negatives,false_positives,false_negatives,true_positives
+resnet18_no_flip_84379f5ec71e,resnet18,False,160,62,53,169
+resnet18_horizontal_flip_06a436565256,resnet18,True,151,71,52,170
+efficientnet_b0_no_flip_172a343a928e,efficientnet_b0,False,152,70,52,170
+efficientnet_b0_horizontal_flip_6a975bd7d674,efficientnet_b0,True,170,52,67,155
+mobilenet_v2_no_flip_42c7dd238088,mobilenet_v2,False,163,59,68,154
+mobilenet_v2_horizontal_flip_98e1f9823674,mobilenet_v2,True,157,65,59,163

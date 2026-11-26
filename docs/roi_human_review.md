@@ -14,10 +14,29 @@ This package requests human review of a fixed elliptical region of interest
 (CAR) calculations on development data. The ellipse is fixed across images; it
 does not segment or adapt to individual cardiac anatomy.
 
-**Current status: PROVISIONAL. Approval status: FALSE.** This document and its
-visuals are for human assessment only. They are not expert cardiac
-segmentation or clinical anatomical validation. No approval or freeze has
-been performed.
+**The original candidate record remains PROVISIONAL with its historical
+approval status FALSE.** A separate addendum,
+`results/car/roi_review/final_human_review/reported_verbal_approval_addendum.md`,
+records the researcher's report that the reviewer verbally agreed to Narrow
+Candidate 1. This is verbal approval as reported, not signed documentary
+approval; reviewer name, qualifications/affiliation, written signature, and
+independently documented review date are unavailable.
+
+The historical schema-1 configuration hash includes status and review fields
+and is preserved unchanged. A version-2 migration now hashes immutable
+geometry separately from approval metadata. Narrow Candidate 1 has been
+verified and frozen for exploratory validation-only CAR using a separate
+researcher-attested approval record. Geometry identity is
+`d1db22cea497c25b32c3b1c0d74dfaa7fc78e71197838b05a515cfcf85d2e845`; the
+frozen CAR configuration hash is
+`0680d0c5e7e6c55b241cef0ccf48a36a35ae346ca5a8483b9664d4c575ae192b`; and the
+approval-record hash is
+`38f55d1773fc87b12f53dbbb240e3bf9400e765f06cf54004d0c605c8db8adc3`.
+Record-entry date: 2026-11-20. Actual review date: undocumented. Reviewer
+identity, qualifications, affiliation, signature and reviewed-image IDs:
+unavailable/not supplied. The record does not claim that all 40 sampled
+training images were individually reviewed. The original review form and
+integrity records remain preserved unchanged.
 
 ## Candidate under review
 
@@ -32,9 +51,13 @@ been performed.
 | Rasterized ROI pixel area | 4,540 of 16,384 pixels |
 | Rasterized image coverage | 27.71% |
 | Inclusive pixel-center bounding box | x: 28–99, y: 34–114 |
-| Configuration SHA-256 | `536a5a4987b1d02a89a3161748233b21ab68d9f469d501ae96964d924381927d` |
-| ROI status | PROVISIONAL |
-| Approval status | false |
+| Historical provisional configuration SHA-256 | `536a5a4987b1d02a89a3161748233b21ab68d9f469d501ae96964d924381927d` |
+| Geometry identity SHA-256 | `d1db22cea497c25b32c3b1c0d74dfaa7fc78e71197838b05a515cfcf85d2e845` |
+| Frozen CAR configuration SHA-256 | `0680d0c5e7e6c55b241cef0ccf48a36a35ae346ca5a8483b9664d4c575ae192b` |
+| Approval record SHA-256 | `38f55d1773fc87b12f53dbbb240e3bf9400e765f06cf54004d0c605c8db8adc3` |
+| Original candidate status | PROVISIONAL; unchanged |
+| Frozen configuration status | FROZEN |
+| Approval evidence | Researcher-reported verbal confirmation; unsigned |
 
 Pixel area counts pixel centers inside the rasterized binary ellipse. This
 percentage is a geometric area statistic, not a measure of heart coverage.
@@ -46,6 +69,9 @@ The package uses exactly the existing 40-image review manifest:
 - 20 images from the literal `false` directory label.
 - 20 images from the literal `true` directory label.
 - All 40 images are in the training partition.
+- The 40-image package is a geometry-review sample; no reviewed-image IDs
+  were supplied, and this record does not claim that all 40 were individually
+  reviewed.
 - Source review manifest SHA-256:
   `DA63F02C8528AD809AFE1C90F03AF31CF9E2472187C51F60220974F925ECBFFE`.
 
@@ -77,6 +103,20 @@ The contact sheets pair each original with its candidate overlay and identify
 the image outside the radiograph panel. Individual comparisons use enlarged
 nearest-neighbor display only; the original pixel content and dimensions are
 preserved.
+
+## CAR execution record
+
+The approved/frozen Narrow Candidate 1 was used for validation-only CAR on
+444 validation images per condition (three architectures, with and without
+training-time horizontal flip). The six archived prediction files and frozen
+checkpoints were verified; the final split-manifest partition, not the
+`train` component in some original paths, governs inclusion. No held-out test
+images were opened, and training, classification evaluation, checkpoint
+modification and model selection were not performed. Results and
+reproducibility records are under
+`results/car/analysis/20261120T145139Z_d1db22cea497/`; the comprehensive
+report contains condition summaries, protocol-specified no-flip comparisons,
+figures and limitations.
 
 ## Assessment criteria
 

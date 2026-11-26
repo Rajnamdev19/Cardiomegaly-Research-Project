@@ -6,6 +6,7 @@ import csv
 import json
 import tempfile
 import unittest
+from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
 
@@ -29,6 +30,7 @@ from cardiomegaly.statistics.analysis import (
     validate_car_prediction_alignment,
     write_statistical_outputs,
 )
+from cardiomegaly.statistics.visualization import write_validation_car_figures
 
 
 def _records(
@@ -78,7 +80,11 @@ def _car_alignment_data(
     predictions: dict[str, tuple[PredictionRecord, ...]] = {}
     experiments: dict[str, tuple[str, str]] = {}
     for architecture in ("resnet18", "efficientnet_b0", "mobilenet_v2"):
-        rows = [record for record in expanded if record.architecture == architecture]
+        rows = [
+            record
+            for record in expanded
+            if record.architecture == architecture and record.augmentation == "no_flip"
+        ]
         predictions[architecture] = tuple(
             _records(
                 tuple(record.image_id for record in rows),
@@ -311,6 +317,98 @@ class CARStatisticsTests(unittest.TestCase):
         self.assertAlmostEqual(tp_fn.p_value, 0.03038282197657749, places=12)
         self.assertAlmostEqual(tp_fn.corrected_alpha, 0.05 / 6)
         self.assertEqual(tp_fn.roi_configuration_sha256, "frozen-roi-hash")
+
+    def test_planned_tests_ignore_horizontal_flip_records(self) -> None:
+        no_flip = self._car_records(
+            "resnet18",
+            {
+                "TP": [0.2, 0.3],
+                "FN": [0.6, 0.7],
+                "TN": [0.2, 0.3],
+                "FP": [0.6, 0.7],
+            },
+        )
+        horizontal_flip = [
+            CARRecord(
+                **{
+                    **record.__dict__,
+                    "augmentation": "horizontal_flip",
+                    "image_id": f"flip-{record.image_id}",
+                    "experiment_identifier": "resnet18_1",
+                    "car": 0.99,
+                }
+            )
+            for record in no_flip
+        ]
+        all_records = no_flip + horizontal_flip
+        aligned_records, prediction_records, authorized_experiments = (
+            _car_alignment_data(all_records)
+        )
+        results = mann_whitney_car_comparisons(
+            aligned_records,
+            prediction_records=prediction_records,
+            authorized_experiments=authorized_experiments,
+            roi_configuration_sha256="frozen-roi-hash",
+            roi_status="FROZEN",
+        )
+
+        self.assertEqual(len(results), 6)
+        tp_fn = next(
+            result
+            for result in results
+            if result.architecture == "resnet18" and result.contrast == "TP_vs_FN"
+        )
+        self.assertAlmostEqual(tp_fn.median_a, 0.25)
+        self.assertAlmostEqual(tp_fn.median_b, 0.65)
+
+    def test_validation_car_figures_render_all_six_conditions(self) -> None:
+        records, prediction_records, authorized_experiments = _car_alignment_data([])
+        no_flip = [
+            replace(
+                record,
+                partition="validation",
+                split_manifest_sha256="split-hash",
+            )
+            for record in records
+        ]
+        horizontal_flip = [
+            replace(
+                record,
+                augmentation="horizontal_flip",
+                experiment_identifier=f"{record.architecture}_flip",
+                partition="validation",
+                split_manifest_sha256="split-hash",
+            )
+            for record in no_flip
+        ]
+        all_records = no_flip + horizontal_flip
+        comparisons = mann_whitney_car_comparisons(
+            all_records,
+            prediction_records=prediction_records,
+            authorized_experiments=authorized_experiments,
+            roi_configuration_sha256="frozen-roi-hash",
+            roi_status="FROZEN",
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            figures = write_validation_car_figures(
+                car_records=all_records,
+                no_flip_comparisons=comparisons,
+                output_directory=Path(temporary),
+            )
+            self.assertEqual(
+                set(figures),
+                {
+                    "condition_distributions",
+                    "no_flip_planned_contrasts",
+                    "augmentation_descriptive_differences",
+                },
+            )
+            self.assertTrue(
+                all(
+                    path.is_file() and path.stat().st_size > 0
+                    for path in figures.values()
+                )
+            )
 
     def test_missing_group_is_reported_without_fabricated_values(self) -> None:
         records = self._car_records("resnet18", {"TP": [0.2], "TN": [0.3]})

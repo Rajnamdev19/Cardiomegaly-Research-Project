@@ -1,0 +1,7 @@
+﻿"Experiment","Architecture","Flip","Best_AUC","Best_AUC_Epoch","Minimum_Val_Loss","Minimum_Loss_Epoch","Final_Train_Loss","Final_Val_Loss","Final_AUC","Final_Generalization_Gap"
+"resnet18_no_flip_84379f5ec71e","resnet18","False","0.82406","15","0.5584","6","0.09036","0.80738","0.82406","0.71701"
+"resnet18_horizontal_flip_06a436565256","resnet18","True","0.80549","15","0.58392","6","0.22205","0.71397","0.80549","0.49192"
+"efficientnet_b0_no_flip_172a343a928e","efficientnet_b0","False","0.79649","11","0.55311","11","0.4511","0.57196","0.79257","0.12085"
+"efficientnet_b0_horizontal_flip_6a975bd7d674","efficientnet_b0","True","0.79778","13","0.551","11","0.47157","0.56183","0.79188","0.09026"
+"mobilenet_v2_no_flip_42c7dd238088","mobilenet_v2","False","0.79243","13","0.55872","9","0.42786","0.57239","0.79109","0.14453"
+"mobilenet_v2_horizontal_flip_98e1f9823674","mobilenet_v2","True","0.78565","9","0.56015","9","0.468","0.58161","0.77425","0.1136"

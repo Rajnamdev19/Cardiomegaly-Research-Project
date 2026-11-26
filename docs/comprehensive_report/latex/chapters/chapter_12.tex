@@ -1,0 +1,32 @@
+\chapter{Stage 12 Model-Selection Rationale}
+\label{md-12-model-selection}
+
+\section{Evidence available at selection}
+\label{md-12-model-selection-1}
+
+Stage 12 used the six-condition validation comparison on 444 images at threshold 0.5. Validation ROC-AUC was the checkpoint-selection metric during training; the resulting validation metrics are selection-affected. The formal decision record is \texttt{MODEL\_\allowbreak{}SELECTION\_\allowbreak{}DECISION.\allowbreak{}md}; the decision was made before Stage 13 test evaluation.
+
+ResNet18 without flip had the highest reported validation ROC-AUC (0.824061), AP (0.827209), accuracy (0.740991), and F1 (0.746137). Its total threshold errors were 115 (62 FP, 53 FN). EfficientNet-B0 without flip had the best reported calibration summaries among the six: ECE 0.045812, MCE 0.094716, slope 0.860659, Brier 0.184413, and log loss 0.553108.
+
+\section{Approved roles}
+\label{md-12-model-selection-2}
+
+\begin{itemize}
+\item \textbf{Primary:} \texttt{r\allowbreak{}e\allowbreak{}s\allowbreak{}n\allowbreak{}e\allowbreak{}t\allowbreak{}1\allowbreak{}8\allowbreak{}\_\allowbreak{}n\allowbreak{}o\allowbreak{}\_\allowbreak{}f\allowbreak{}l\allowbreak{}i\allowbreak{}p\allowbreak{}\_\allowbreak{}8\allowbreak{}4\allowbreak{}3\allowbreak{}7\allowbreak{}9\allowbreak{}f\allowbreak{}5\allowbreak{}e\allowbreak{}c\allowbreak{}7\allowbreak{}1\allowbreak{}e} --- selected as the discrimination- and fixed-threshold-focused research model.
+\item \textbf{Secondary:} \texttt{e\allowbreak{}f\allowbreak{}f\allowbreak{}i\allowbreak{}c\allowbreak{}i\allowbreak{}e\allowbreak{}n\allowbreak{}t\allowbreak{}n\allowbreak{}e\allowbreak{}t\allowbreak{}\_\allowbreak{}b\allowbreak{}0\allowbreak{}\_\allowbreak{}n\allowbreak{}o\allowbreak{}\_\allowbreak{}f\allowbreak{}l\allowbreak{}i\allowbreak{}p\allowbreak{}\_\allowbreak{}1\allowbreak{}7\allowbreak{}2\allowbreak{}a\allowbreak{}3\allowbreak{}4\allowbreak{}3\allowbreak{}a\allowbreak{}9\allowbreak{}2\allowbreak{}8\allowbreak{}e} --- retained as the calibration-focused research comparison.
+\end{itemize}
+
+The labels are research roles reflecting stated objectives and trade-offs, not a claim of statistically established superiority, clinical suitability, or uniform best performance.
+
+\section{Statistical evidence and safeguards}
+\label{md-12-model-selection-3}
+
+The validation report summarizes six paired architecture comparisons (three pairs per flip condition), separate Bonferroni-corrected DeLong and McNemar families, and 2,000 image-level paired bootstrap resamples with seed 42. The archived summary reports no corrected architecture comparison as significant and all 12 paired ROC-AUC/accuracy intervals including zero. The statistical method/outcome tables and definitions are linked in Chapter 11 and Appendix D.
+
+Selection was not based on test metrics. The frozen Stage 13 protocol included all six checkpoints, not only the two designated models. Stage 13 findings described later in this report cannot retrospectively justify the earlier decision.
+
+\section{Decision source and limitations}
+\label{md-12-model-selection-4}
+
+\texttt{MODEL\_\allowbreak{}SELECTION\_\allowbreak{}DECISION.\allowbreak{}md} preserves the approved rationale and frozen protocol. Its original validation numbers were documented as Kaggle-reviewed/user-supplied at the time of writing; later Stage 9 backup verification documented preservation of the corresponding archives. Exact source data should be preferred for new tables. No corrected comparison established equivalence or a universally best architecture.
+

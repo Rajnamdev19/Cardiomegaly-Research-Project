@@ -1,0 +1,96 @@
+\chapter{Six-Run Configurations and Full Epoch Histories}
+\label{appendix-b}
+
+\label{md-b-experiment-configurations-histories}
+
+\section{Shared configuration}
+\label{md-b-experiment-configurations-histories-1}
+
+Exact project configuration is \texttt{configs/\allowbreak{}experiment.\allowbreak{}toml}. All six runs use the same common values unless noted in the condition column.
+
+\noindent\footnotesize\textit{Source file:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}appendices/\allowbreak{}B\_\allowbreak{}experiment\_\allowbreak{}configurations\_\allowbreak{}histories.\allowbreak{}md}\par\normalsize
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.3429\linewidth}>{\raggedright\arraybackslash}p{0.6261\linewidth}}
+\caption{Shared configuration (source Markdown table)}\label{tab:md-b-experiment-configurations-histories-1}\\
+\hline \textbf{Field} & \textbf{Recorded value} \\ \hline
+\endfirsthead
+\multicolumn{2}{c}{\tablename\ \thetable{} -- continued}\\
+\hline \textbf{Field} & \textbf{Recorded value} \\ \hline
+\endhead
+\hline \multicolumn{2}{r}{Continued on next page}\\
+\endfoot
+\hline
+\endlastfoot
+Architectures & ResNet18, EfficientNet-B0, MobileNetV2 \\ \hline
+Initialization & Torchvision ImageNet default weights \\ \hline
+Seed /\allowbreak{} batch size & 42 /\allowbreak{} 32 \\ \hline
+Image size /\allowbreak{} channels & 128\(\times\)128 grayscale, replicated to 3 channels \\ \hline
+Normalization & ImageNet mean \texttt{(\allowbreak{}0\allowbreak{}.\allowbreak{}4\allowbreak{}8\allowbreak{}5\allowbreak{},\allowbreak{} \allowbreak{}0\allowbreak{}.\allowbreak{}4\allowbreak{}5\allowbreak{}6\allowbreak{},\allowbreak{} \allowbreak{}0\allowbreak{}.\allowbreak{}4\allowbreak{}0\allowbreak{}6\allowbreak{})}, std \texttt{(\allowbreak{}0\allowbreak{}.\allowbreak{}2\allowbreak{}2\allowbreak{}9\allowbreak{},\allowbreak{} \allowbreak{}0\allowbreak{}.\allowbreak{}2\allowbreak{}2\allowbreak{}4\allowbreak{},\allowbreak{} \allowbreak{}0\allowbreak{}.\allowbreak{}2\allowbreak{}2\allowbreak{}5\allowbreak{})} \\ \hline
+Training transforms & Rotation \(\pm\)10°; brightness delta 0.1; contrast delta 0.1 \\ \hline
+Optional transform & Horizontal flip p=0.5 in the flip condition only \\ \hline
+Prohibited/\allowbreak{}disabled transforms & Vertical flip and hue \\ \hline
+Loss /\allowbreak{} output & Unweighted BCE-with-logits; one raw logit \\ \hline
+Phase 1 & Head only, Adam 0.001, 3 epochs \\ \hline
+Phase 2 & Head + architecture-specific final feature modules; fresh Adam 0.0001, 12 epochs \\ \hline
+Scheduler & ReduceLROnPlateau on validation loss; min mode; factor .5; patience 3; relative threshold .0001; cooldown 0; min LR 1e-7; eps 1e-8 \\ \hline
+Selection & Highest validation ROC-AUC; lower validation loss breaks exact ties \\ \hline
+Evaluation threshold & \texttt{0.\allowbreak{}5} \\ \hline
+Validation/\allowbreak{}test transforms & Deterministic, no training augmentation \\ \hline
+\end{longtable}
+
+\section{Run-level record}
+\label{md-b-experiment-configurations-histories-2}
+
+\begin{landscape}
+\small
+\noindent\footnotesize\textit{Source file:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}appendices/\allowbreak{}B\_\allowbreak{}experiment\_\allowbreak{}configurations\_\allowbreak{}histories.\allowbreak{}md}\par\normalsize
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.1640\linewidth}>{\raggedright\arraybackslash}p{0.1004\linewidth}>{\raggedright\arraybackslash}p{0.0519\linewidth}>{\raggedright\arraybackslash}p{0.0898\linewidth}>{\raggedright\arraybackslash}p{0.1244\linewidth}>{\raggedright\arraybackslash}p{0.1160\linewidth}>{\raggedright\arraybackslash}p{0.0820\linewidth}>{\raggedright\arraybackslash}p{0.2075\linewidth}}
+\caption{Run-level record (source Markdown table)}\label{tab:md-b-experiment-configurations-histories-2}\\
+\hline \textbf{Experiment ID} & \textbf{Architecture} & \textbf{Flip} & \textbf{History rows} & \textbf{Best validation ROC-AUC} & \textbf{Validation loss at selected checkpoint} & \textbf{Best epoch} & \textbf{Best checkpoint SHA-256} \\ \hline
+\endfirsthead
+\multicolumn{8}{c}{\tablename\ \thetable{} -- continued}\\
+\hline \textbf{Experiment ID} & \textbf{Architecture} & \textbf{Flip} & \textbf{History rows} & \textbf{Best validation ROC-AUC} & \textbf{Validation loss at selected checkpoint} & \textbf{Best epoch} & \textbf{Best checkpoint SHA-256} \\ \hline
+\endhead
+\hline \multicolumn{8}{r}{Continued on next page}\\
+\endfoot
+\hline
+\endlastfoot
+\texttt{r\allowbreak{}e\allowbreak{}s\allowbreak{}n\allowbreak{}e\allowbreak{}t\allowbreak{}1\allowbreak{}8\allowbreak{}\_\allowbreak{}n\allowbreak{}o\allowbreak{}\_\allowbreak{}f\allowbreak{}l\allowbreak{}i\allowbreak{}p\allowbreak{}\_\allowbreak{}8\allowbreak{}4\allowbreak{}3\allowbreak{}7\allowbreak{}9\allowbreak{}f\allowbreak{}5\allowbreak{}e\allowbreak{}c\allowbreak{}7\allowbreak{}1\allowbreak{}e} & ResNet18 & No & 15 & 0.82406054703352 & 0.8073763933267679 & \texttt{P2/\allowbreak{}12} & \texttt{0\allowbreak{}9\allowbreak{}9\allowbreak{}4\allowbreak{}f\allowbreak{}1\allowbreak{}3\allowbreak{}f\allowbreak{}f\allowbreak{}5\allowbreak{}0\allowbreak{}e\allowbreak{}2\allowbreak{}3\allowbreak{}0\allowbreak{}e\allowbreak{}d\allowbreak{}0\allowbreak{}f\allowbreak{}0\allowbreak{}4\allowbreak{}2\allowbreak{}b\allowbreak{}0\allowbreak{}f\allowbreak{}e\allowbreak{}5\allowbreak{}f\allowbreak{}6\allowbreak{}7\allowbreak{}3\allowbreak{}9\allowbreak{}4\allowbreak{}b\allowbreak{}3\allowbreak{}3\allowbreak{}d\allowbreak{}5\allowbreak{}8\allowbreak{}b\allowbreak{}9\allowbreak{}2\allowbreak{}6\allowbreak{}e\allowbreak{}4\allowbreak{}5\allowbreak{}b\allowbreak{}8\allowbreak{}7\allowbreak{}3\allowbreak{}7\allowbreak{}d\allowbreak{}9\allowbreak{}b\allowbreak{}f\allowbreak{}e\allowbreak{}1\allowbreak{}8\allowbreak{}9\allowbreak{}f\allowbreak{}1\allowbreak{}c\allowbreak{}4\allowbreak{}8} \\ \hline
+\texttt{r\allowbreak{}e\allowbreak{}s\allowbreak{}n\allowbreak{}e\allowbreak{}t\allowbreak{}1\allowbreak{}8\allowbreak{}\_\allowbreak{}h\allowbreak{}o\allowbreak{}r\allowbreak{}i\allowbreak{}z\allowbreak{}o\allowbreak{}n\allowbreak{}t\allowbreak{}a\allowbreak{}l\allowbreak{}\_\allowbreak{}f\allowbreak{}l\allowbreak{}i\allowbreak{}p\allowbreak{}\_\allowbreak{}0\allowbreak{}6\allowbreak{}a\allowbreak{}4\allowbreak{}3\allowbreak{}6\allowbreak{}5\allowbreak{}6\allowbreak{}5\allowbreak{}2\allowbreak{}5\allowbreak{}6} & ResNet18 & Yes & 15 & 0.8054946838730622 & 0.7139675821269955 & \texttt{P2/\allowbreak{}12} & \texttt{f\allowbreak{}c\allowbreak{}6\allowbreak{}a\allowbreak{}3\allowbreak{}4\allowbreak{}3\allowbreak{}2\allowbreak{}0\allowbreak{}c\allowbreak{}8\allowbreak{}0\allowbreak{}f\allowbreak{}2\allowbreak{}1\allowbreak{}d\allowbreak{}a\allowbreak{}f\allowbreak{}3\allowbreak{}5\allowbreak{}5\allowbreak{}6\allowbreak{}5\allowbreak{}5\allowbreak{}3\allowbreak{}0\allowbreak{}1\allowbreak{}0\allowbreak{}1\allowbreak{}e\allowbreak{}f\allowbreak{}e\allowbreak{}e\allowbreak{}d\allowbreak{}9\allowbreak{}b\allowbreak{}5\allowbreak{}2\allowbreak{}6\allowbreak{}7\allowbreak{}f\allowbreak{}6\allowbreak{}e\allowbreak{}7\allowbreak{}a\allowbreak{}9\allowbreak{}e\allowbreak{}a\allowbreak{}8\allowbreak{}e\allowbreak{}3\allowbreak{}7\allowbreak{}e\allowbreak{}5\allowbreak{}6\allowbreak{}a\allowbreak{}e\allowbreak{}e\allowbreak{}5\allowbreak{}1\allowbreak{}8\allowbreak{}9\allowbreak{}9\allowbreak{}8} \\ \hline
+\texttt{e\allowbreak{}f\allowbreak{}f\allowbreak{}i\allowbreak{}c\allowbreak{}i\allowbreak{}e\allowbreak{}n\allowbreak{}t\allowbreak{}n\allowbreak{}e\allowbreak{}t\allowbreak{}\_\allowbreak{}b\allowbreak{}0\allowbreak{}\_\allowbreak{}n\allowbreak{}o\allowbreak{}\_\allowbreak{}f\allowbreak{}l\allowbreak{}i\allowbreak{}p\allowbreak{}\_\allowbreak{}1\allowbreak{}7\allowbreak{}2\allowbreak{}a\allowbreak{}3\allowbreak{}4\allowbreak{}3\allowbreak{}a\allowbreak{}9\allowbreak{}2\allowbreak{}8\allowbreak{}e} & EfficientNet-B0 & No & 15 & 0.7964856748640532 & 0.5531080123540517 & \texttt{P2/\allowbreak{}8} & \texttt{1\allowbreak{}b\allowbreak{}0\allowbreak{}a\allowbreak{}4\allowbreak{}6\allowbreak{}b\allowbreak{}4\allowbreak{}d\allowbreak{}b\allowbreak{}8\allowbreak{}e\allowbreak{}d\allowbreak{}a\allowbreak{}4\allowbreak{}b\allowbreak{}0\allowbreak{}1\allowbreak{}6\allowbreak{}1\allowbreak{}9\allowbreak{}2\allowbreak{}1\allowbreak{}5\allowbreak{}b\allowbreak{}a\allowbreak{}a\allowbreak{}4\allowbreak{}e\allowbreak{}f\allowbreak{}8\allowbreak{}c\allowbreak{}f\allowbreak{}d\allowbreak{}6\allowbreak{}f\allowbreak{}7\allowbreak{}5\allowbreak{}c\allowbreak{}2\allowbreak{}1\allowbreak{}1\allowbreak{}e\allowbreak{}1\allowbreak{}e\allowbreak{}a\allowbreak{}2\allowbreak{}0\allowbreak{}3\allowbreak{}c\allowbreak{}b\allowbreak{}8\allowbreak{}f\allowbreak{}2\allowbreak{}e\allowbreak{}e\allowbreak{}c\allowbreak{}8\allowbreak{}e\allowbreak{}2\allowbreak{}0\allowbreak{}7\allowbreak{}1\allowbreak{}d} \\ \hline
+\texttt{e\allowbreak{}f\allowbreak{}f\allowbreak{}i\allowbreak{}c\allowbreak{}i\allowbreak{}e\allowbreak{}n\allowbreak{}t\allowbreak{}n\allowbreak{}e\allowbreak{}t\allowbreak{}\_\allowbreak{}b\allowbreak{}0\allowbreak{}\_\allowbreak{}h\allowbreak{}o\allowbreak{}r\allowbreak{}i\allowbreak{}z\allowbreak{}o\allowbreak{}n\allowbreak{}t\allowbreak{}a\allowbreak{}l\allowbreak{}\_\allowbreak{}f\allowbreak{}l\allowbreak{}i\allowbreak{}p\allowbreak{}\_\allowbreak{}6\allowbreak{}a\allowbreak{}9\allowbreak{}7\allowbreak{}5\allowbreak{}b\allowbreak{}d\allowbreak{}7\allowbreak{}d\allowbreak{}6\allowbreak{}7\allowbreak{}4} & EfficientNet-B0 & Yes & 15 & 0.7977842707572438 & 0.5600457191467285 & \texttt{P2/\allowbreak{}10} & \texttt{b\allowbreak{}2\allowbreak{}e\allowbreak{}4\allowbreak{}8\allowbreak{}a\allowbreak{}d\allowbreak{}a\allowbreak{}9\allowbreak{}8\allowbreak{}1\allowbreak{}e\allowbreak{}e\allowbreak{}9\allowbreak{}5\allowbreak{}a\allowbreak{}5\allowbreak{}7\allowbreak{}c\allowbreak{}6\allowbreak{}9\allowbreak{}0\allowbreak{}9\allowbreak{}3\allowbreak{}0\allowbreak{}3\allowbreak{}6\allowbreak{}e\allowbreak{}6\allowbreak{}b\allowbreak{}a\allowbreak{}7\allowbreak{}2\allowbreak{}d\allowbreak{}1\allowbreak{}9\allowbreak{}a\allowbreak{}8\allowbreak{}0\allowbreak{}a\allowbreak{}0\allowbreak{}9\allowbreak{}e\allowbreak{}3\allowbreak{}8\allowbreak{}8\allowbreak{}b\allowbreak{}f\allowbreak{}c\allowbreak{}3\allowbreak{}c\allowbreak{}2\allowbreak{}b\allowbreak{}c\allowbreak{}8\allowbreak{}b\allowbreak{}b\allowbreak{}a\allowbreak{}5\allowbreak{}7\allowbreak{}d\allowbreak{}3\allowbreak{}e\allowbreak{}6} \\ \hline
+\texttt{m\allowbreak{}o\allowbreak{}b\allowbreak{}i\allowbreak{}l\allowbreak{}e\allowbreak{}n\allowbreak{}e\allowbreak{}t\allowbreak{}\_\allowbreak{}v\allowbreak{}2\allowbreak{}\_\allowbreak{}n\allowbreak{}o\allowbreak{}\_\allowbreak{}f\allowbreak{}l\allowbreak{}i\allowbreak{}p\allowbreak{}\_\allowbreak{}4\allowbreak{}2\allowbreak{}c\allowbreak{}7\allowbreak{}d\allowbreak{}d\allowbreak{}2\allowbreak{}3\allowbreak{}8\allowbreak{}0\allowbreak{}8\allowbreak{}8} & MobileNetV2 & No & 15 & 0.792427562697833 & 0.5594673403748521 & \texttt{P2/\allowbreak{}10} & \texttt{d\allowbreak{}e\allowbreak{}e\allowbreak{}7\allowbreak{}b\allowbreak{}f\allowbreak{}8\allowbreak{}5\allowbreak{}0\allowbreak{}8\allowbreak{}e\allowbreak{}7\allowbreak{}f\allowbreak{}e\allowbreak{}6\allowbreak{}7\allowbreak{}8\allowbreak{}2\allowbreak{}4\allowbreak{}e\allowbreak{}4\allowbreak{}c\allowbreak{}7\allowbreak{}4\allowbreak{}b\allowbreak{}1\allowbreak{}0\allowbreak{}0\allowbreak{}c\allowbreak{}b\allowbreak{}d\allowbreak{}5\allowbreak{}e\allowbreak{}9\allowbreak{}b\allowbreak{}9\allowbreak{}2\allowbreak{}4\allowbreak{}2\allowbreak{}d\allowbreak{}c\allowbreak{}5\allowbreak{}8\allowbreak{}6\allowbreak{}a\allowbreak{}8\allowbreak{}d\allowbreak{}6\allowbreak{}1\allowbreak{}d\allowbreak{}c\allowbreak{}d\allowbreak{}7\allowbreak{}4\allowbreak{}3\allowbreak{}2\allowbreak{}0\allowbreak{}9\allowbreak{}e\allowbreak{}9\allowbreak{}7\allowbreak{}a\allowbreak{}9\allowbreak{}6} \\ \hline
+\texttt{m\allowbreak{}o\allowbreak{}b\allowbreak{}i\allowbreak{}l\allowbreak{}e\allowbreak{}n\allowbreak{}e\allowbreak{}t\allowbreak{}\_\allowbreak{}v\allowbreak{}2\allowbreak{}\_\allowbreak{}h\allowbreak{}o\allowbreak{}r\allowbreak{}i\allowbreak{}z\allowbreak{}o\allowbreak{}n\allowbreak{}t\allowbreak{}a\allowbreak{}l\allowbreak{}\_\allowbreak{}f\allowbreak{}l\allowbreak{}i\allowbreak{}p\allowbreak{}\_\allowbreak{}9\allowbreak{}8\allowbreak{}e\allowbreak{}1\allowbreak{}f\allowbreak{}9\allowbreak{}8\allowbreak{}2\allowbreak{}3\allowbreak{}6\allowbreak{}7\allowbreak{}4} & MobileNetV2 & Yes & 15 & 0.7856505153802451 & 0.5601450478708422 & \texttt{P2/\allowbreak{}6} & \texttt{a\allowbreak{}a\allowbreak{}a\allowbreak{}e\allowbreak{}3\allowbreak{}f\allowbreak{}e\allowbreak{}e\allowbreak{}9\allowbreak{}e\allowbreak{}f\allowbreak{}d\allowbreak{}d\allowbreak{}0\allowbreak{}6\allowbreak{}c\allowbreak{}a\allowbreak{}a\allowbreak{}1\allowbreak{}9\allowbreak{}7\allowbreak{}f\allowbreak{}2\allowbreak{}6\allowbreak{}b\allowbreak{}c\allowbreak{}8\allowbreak{}5\allowbreak{}a\allowbreak{}4\allowbreak{}7\allowbreak{}5\allowbreak{}f\allowbreak{}1\allowbreak{}e\allowbreak{}9\allowbreak{}9\allowbreak{}f\allowbreak{}6\allowbreak{}7\allowbreak{}6\allowbreak{}0\allowbreak{}8\allowbreak{}c\allowbreak{}5\allowbreak{}b\allowbreak{}3\allowbreak{}6\allowbreak{}5\allowbreak{}c\allowbreak{}8\allowbreak{}5\allowbreak{}f\allowbreak{}4\allowbreak{}6\allowbreak{}5\allowbreak{}4\allowbreak{}d\allowbreak{}e\allowbreak{}3\allowbreak{}a\allowbreak{}1\allowbreak{}6\allowbreak{}8} \\ \hline
+\end{longtable}
+
+\normalsize
+\end{landscape}
+
+\section{Full epoch records}
+\label{md-b-experiment-configurations-histories-3}
+
+The report copy \hyperref[tab:csv-all_training_history]{all\_training\_history.csv} contains all 90 consolidated rows with experiment identity, phase, local/global epoch, training/validation loss, validation ROC-AUC, learning rate, duration and status. Original individual histories are in each run ZIP at \texttt{training\_\allowbreak{}history.\allowbreak{}csv}; the archive copy is authoritative for that run. \texttt{consolidated\_\allowbreak{}experiment\_\allowbreak{}results.\allowbreak{}csv} and \texttt{training\_\allowbreak{}curve\_\allowbreak{}diagnostics.\allowbreak{}csv} are additional derived summaries.
+
+Run archive paths:
+
+\begin{enumerate}
+\item \texttt{cloud/\allowbreak{}kaggle/\allowbreak{}experiment\_\allowbreak{}exports/\allowbreak{}resnet18\_\allowbreak{}no\_\allowbreak{}flip\_\allowbreak{}84379f5ec71e.\allowbreak{}zip}
+\item \texttt{cloud/\allowbreak{}kaggle/\allowbreak{}experiment\_\allowbreak{}exports/\allowbreak{}resnet18\_\allowbreak{}horizontal\_\allowbreak{}flip\_\allowbreak{}06a436565256.\allowbreak{}zip}
+\item \texttt{cloud/\allowbreak{}kaggle/\allowbreak{}experiment\_\allowbreak{}exports/\allowbreak{}efficientnet\_\allowbreak{}b0\_\allowbreak{}no\_\allowbreak{}flip\_\allowbreak{}172a343a928e.\allowbreak{}zip}
+\item \texttt{cloud/\allowbreak{}kaggle/\allowbreak{}experiment\_\allowbreak{}exports/\allowbreak{}efficientnet\_\allowbreak{}b0\_\allowbreak{}horizontal\_\allowbreak{}flip\_\allowbreak{}6a975bd7d674.\allowbreak{}zip}
+\item \texttt{cloud/\allowbreak{}kaggle/\allowbreak{}experiment\_\allowbreak{}exports/\allowbreak{}mobilenet\_\allowbreak{}v2\_\allowbreak{}no\_\allowbreak{}flip\_\allowbreak{}42c7dd238088.\allowbreak{}zip}
+\item \texttt{cloud/\allowbreak{}kaggle/\allowbreak{}experiment\_\allowbreak{}exports/\allowbreak{}mobilenet\_\allowbreak{}v2\_\allowbreak{}horizontal\_\allowbreak{}flip\_\allowbreak{}98e1f9823674.\allowbreak{}zip}
+\end{enumerate}
+
+Each also contains \texttt{effective\_\allowbreak{}config.\allowbreak{}json}, \texttt{environment.\allowbreak{}json}, \texttt{experiment\_\allowbreak{}summary.\allowbreak{}json}, and \texttt{artifact\_\allowbreak{}provenance.\allowbreak{}json}. Checkpoint payloads remain in the archives and are deliberately not copied into the report. The SHA-256 values above are recorded identifiers, not newly computed hashes.
+
+
+\section{Complete machine-readable CSV tables}
+The following long tables preserve each copied CSV header, row, and numeric precision. The companion CSV files in \path{tables/} remain authoritative machine-readable copies.
+\subsection{All Training History}
+\input{tables/all_training_history.tex}
+\subsection{Consolidated Experiment Results}
+\input{tables/consolidated_experiment_results.tex}
+\subsection{Horizontal Flip Comparison}
+\input{tables/horizontal_flip_comparison.tex}
+\subsection{Training Curve Diagnostics}
+\input{tables/training_curve_diagnostics.tex}

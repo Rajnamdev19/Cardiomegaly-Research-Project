@@ -1,0 +1,168 @@
+\begin{thebibliography}{19}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Chen et~al.(2024)Chen, Alfred, Brown, Atinga, and
+  Cohen]{chen2024prototype}
+H.~Chen, M.~Alfred, A.~D. Brown, A.~Atinga, and E.~Cohen.
+\newblock Intersection of performance, interpretability, and fairness in neural
+  prototype tree for chest {X-ray} pathology detection: Algorithm development
+  and validation study.
+\newblock \emph{JMIR Formative Research}, 8:\penalty0 e59045, 2024.
+\newblock \doi{10.2196/59045}.
+
+\bibitem[DeLong et~al.(1988)DeLong, DeLong, and Clarke-Pearson]{delong1988roc}
+E.~R. DeLong, D.~M. DeLong, and D.~L. Clarke-Pearson.
+\newblock Comparing the areas under two or more correlated receiver operating
+  characteristic curves: A nonparametric approach.
+\newblock \emph{Biometrics}, 44\penalty0 (3):\penalty0 837--845, 1988.
+\newblock \doi{10.2307/2531595}.
+
+\bibitem[Guo et~al.(2017)Guo, Pleiss, Sun, and Weinberger]{guo2017calibration}
+C.~Guo, G.~Pleiss, Y.~Sun, and K.~Q. Weinberger.
+\newblock On calibration of modern neural networks.
+\newblock In \emph{Proceedings of the 34th International Conference on Machine
+  Learning}, volume~70, pages 1321--1330, 2017.
+\newblock URL \url{https://proceedings.mlr.press/v70/guo17a.html}.
+
+\bibitem[Guo(2026)]{guo2026cardiographformer}
+Z.~Guo.
+\newblock {CardioGraphFormer} based automated cardiomegaly detection from chest
+  radiographs using graph-enhanced deep learning.
+\newblock \emph{Discover Computing}, 29, 2026.
+\newblock \doi{10.1007/s10791-026-10434-0}.
+\newblock Article 539.
+
+\bibitem[He et~al.(2016)He, Zhang, Ren, and Sun]{he2016resnet}
+K.~He, X.~Zhang, S.~Ren, and J.~Sun.
+\newblock Deep residual learning for image recognition.
+\newblock In \emph{Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition}, pages 770--778, 2016.
+\newblock \doi{10.1109/CVPR.2016.90}.
+
+\bibitem[Irvin et~al.(2019)Irvin, Rajpurkar, Ko, Yu, Ciurea-Ilcus, Chute,
+  Marklund, Haghgoo, Ball, Shpanskaya, Seekins, Mong, Halabi, Sandberg, Jones,
+  Larson, Langlotz, Patel, Lungren, and Ng]{irvin2019chexpert}
+J.~Irvin, P.~Rajpurkar, M.~Ko, Y.~Yu, S.~Ciurea-Ilcus, C.~Chute, H.~Marklund,
+  B.~Haghgoo, R.~Ball, K.~Shpanskaya, J.~Seekins, D.~A. Mong, S.~S. Halabi,
+  J.~K. Sandberg, R.~Jones, D.~B. Larson, C.~P. Langlotz, B.~N. Patel, M.~P.
+  Lungren, and A.~Y. Ng.
+\newblock {CheXpert}: A large chest radiograph dataset with uncertainty labels
+  and expert comparison.
+\newblock \emph{Proceedings of the AAAI Conference on Artificial Intelligence},
+  33\penalty0 (1):\penalty0 590--597, 2019.
+\newblock \doi{10.1609/aaai.v33i01.3301590}.
+
+\bibitem[McNemar(1947)]{mcnemar1947sampling}
+Q.~McNemar.
+\newblock Note on the sampling error of the difference between correlated
+  proportions or percentages.
+\newblock \emph{Psychometrika}, 12\penalty0 (2):\penalty0 153--157, 1947.
+\newblock \doi{10.1007/BF02295996}.
+
+\bibitem[{NIH Clinical Center} and German(2025)]{zenodoCardiomegaly}
+{NIH Clinical Center} and Sergei German.
+\newblock Cardiomegaly chest {X-ray} image dataset, 2025.
+\newblock URL \url{https://doi.org/10.5281/zenodo.17937122}.
+\newblock Referenced deposit; identity of the local derivative was not
+  established.
+
+\bibitem[Sandler et~al.(2018)Sandler, Howard, Zhu, Zhmoginov, and
+  Chen]{sandler2018mobilenetv2}
+M.~Sandler, A.~Howard, M.~Zhu, A.~Zhmoginov, and L.-C. Chen.
+\newblock {MobileNetV2}: Inverted residuals and linear bottlenecks.
+\newblock In \emph{Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition}, pages 4510--4520, 2018.
+\newblock \doi{10.1109/CVPR.2018.00474}.
+
+\bibitem[Shorten and Khoshgoftaar(2019)]{shorten2019augmentation}
+C.~Shorten and T.~M. Khoshgoftaar.
+\newblock A survey on image data augmentation for deep learning.
+\newblock \emph{Journal of Big Data}, 6, 2019.
+\newblock \doi{10.1186/s40537-019-0197-0}.
+\newblock Article 60.
+
+\bibitem[Szczepa{\'n}ski et~al.(2022)Szczepa{\'n}ski, Sitek, Trzci{\'n}ski, and
+  P{\l}otka]{szczepanski2022pother}
+T.~Szczepa{\'n}ski, A.~Sitek, T.~Trzci{\'n}ski, and S.~P{\l}otka.
+\newblock {POTHER}: Patch-voted deep learning-based chest {X-ray} bias analysis
+  for covid-19 detection.
+\newblock In \emph{Computational Science -- {ICCS} 2022}, Lecture Notes in
+  Computer Science, pages 441--454. Springer International Publishing, 2022.
+\newblock \doi{10.1007/978-3-031-08754-7_51}.
+
+\bibitem[Tajbakhsh et~al.(2016)Tajbakhsh, Shin, Gurudu, Hurst, Kendall, Gotway,
+  and Liang]{tajbakhsh2016cnn}
+N.~Tajbakhsh, J.~Y. Shin, S.~R. Gurudu, R.~T. Hurst, C.~B. Kendall, M.~B.
+  Gotway, and J.~Liang.
+\newblock Convolutional neural networks for medical image analysis: Full
+  training or fine tuning?
+\newblock \emph{IEEE Transactions on Medical Imaging}, 35\penalty0
+  (5):\penalty0 1299--1312, 2016.
+\newblock \doi{10.1109/TMI.2016.2535302}.
+
+\bibitem[Tan and Le(2019)]{tan2019efficientnet}
+M.~Tan and Q.~Le.
+\newblock {EfficientNet}: Rethinking model scaling for convolutional neural
+  networks.
+\newblock In \emph{Proceedings of the 36th International Conference on Machine
+  Learning}, volume~97, pages 6105--6114, 2019.
+\newblock URL \url{https://proceedings.mlr.press/v97/tan19a.html}.
+
+\bibitem[Thiam et~al.(2024)Thiam, Kloth, Blaich, Liebold, Beer, and
+  Kestler]{thiam2024cardiomegaly}
+P.~Thiam, C.~Kloth, D.~Blaich, A.~Liebold, M.~Beer, and H.~A. Kestler.
+\newblock Segmentation-based cardiomegaly detection based on semi-supervised
+  estimation of cardiothoracic ratio.
+\newblock \emph{Scientific Reports}, 14\penalty0 (1), 2024.
+\newblock \doi{10.1038/s41598-024-56079-1}.
+\newblock Article 5695.
+
+\bibitem[Van~Calster et~al.(2019)Van~Calster, McLernon, van Smeden, Wynants,
+  and Steyerberg]{vancalster2019calibration}
+B.~Van~Calster, D.~J. McLernon, M.~van Smeden, L.~Wynants, and E.~W.
+  Steyerberg.
+\newblock Calibration: The achilles heel of predictive analytics.
+\newblock \emph{BMC Medicine}, 17, 2019.
+\newblock \doi{10.1186/s12916-019-1466-7}.
+\newblock Article 230.
+
+\bibitem[Wang et~al.(2017)Wang, Peng, Lu, Lu, Bagheri, and
+  Summers]{wang2017chestxray8}
+X.~Wang, Y.~Peng, L.~Lu, Z.~Lu, M.~Bagheri, and R.~M. Summers.
+\newblock {ChestX-ray8}: Hospital-scale chest {X-ray} database and benchmarks
+  on weakly-supervised classification and localization of common thorax
+  diseases.
+\newblock In \emph{Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition}, pages 2097--2106, 2017.
+\newblock \doi{10.1109/CVPR.2017.369}.
+
+\bibitem[Yanar et~al.(2025)Yanar, Hardala\c{c}, and Ayturan]{yanar2025celm}
+E.~Yanar, F.~Hardala\c{c}, and K.~Ayturan.
+\newblock {CELM}: An ensemble deep learning model for early cardiomegaly
+  diagnosis in chest radiography.
+\newblock \emph{Diagnostics}, 15\penalty0 (13), 2025.
+\newblock \doi{10.3390/diagnostics15131602}.
+\newblock Article 1602.
+
+\bibitem[Yen and Tsao(2024)]{yen2024cxr}
+C.-T. Yen and C.-Y. Tsao.
+\newblock Lightweight convolutional neural network for chest {X-ray} images
+  classification.
+\newblock \emph{Scientific Reports}, 14\penalty0 (1), 2024.
+\newblock \doi{10.1038/s41598-024-80826-z}.
+
+\bibitem[Zhu et~al.(2025)Zhu, Xu, Son, Linton-Reid, Boubnovski-Martell,
+  Grech-Sollars, Lain, and Posma]{zhu2025cad}
+T.~Zhu, K.~Xu, W.~Son, K.~Linton-Reid, M.~Boubnovski-Martell, M.~Grech-Sollars,
+  A.~D. Lain, and J.~M. Posma.
+\newblock Designing a computer-assisted diagnosis system for cardiomegaly
+  detection and radiology report generation.
+\newblock \emph{PLOS Digital Health}, 4\penalty0 (5), 2025.
+\newblock \doi{10.1371/journal.pdig.0000835}.
+\newblock Article e0000835.
+
+\end{thebibliography}

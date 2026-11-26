@@ -1,0 +1,192 @@
+\chapter{Stage 13 Independent Test Evaluation}
+\label{md-13-independent-test-evaluation}
+
+\section{Frozen protocol}
+\label{md-13-independent-test-evaluation-1}
+
+Stage 13 is complete. All six checkpoint identities were frozen; final evaluation required a verified test dataset reconstructed from audit/image/split manifests, a complete six-run experiment lock, explicit authorization, matching hashes, deterministic preprocessing, and threshold 0.5. No test tuning, retraining, threshold selection, recalibration, checkpoint replacement, or test-based model selection was allowed. The authorization JSON is a local unsigned workflow control, not a cryptographic signature.
+
+The test partition contains 1,114 images, balanced by recorded directory label (557/557). This is an image-level held-out sample. Patient-level independence, external validation, and natural-prevalence performance are not established.
+
+\section{Attempt 01 and Attempt 02 chronology}
+\label{md-13-independent-test-evaluation-2}
+
+The authorized evaluator loaded each checkpoint for inference once and generated Attempt 01 CSVs and sidecars under \texttt{results/\allowbreak{}stage13\_\allowbreak{}independent\_\allowbreak{}test\_\allowbreak{}evaluation/\allowbreak{}}. Post-export validation found 1,114 rows but only 557 unique basename-stem IDs per model because the same stems occur in the two class folders. The failed outputs remain preserved as the original inference record.
+
+Attempt 02 under \texttt{results/\allowbreak{}stage13\_\allowbreak{}independent\_\allowbreak{}test\_\allowbreak{}evaluation\_\allowbreak{}attempt\_\allowbreak{}02/\allowbreak{}} joined the approved test manifest’s relative paths to canonical IDs and changed only the identifier column. The validation report records the full 1,114 unique-ID coverage, aligned path order and labels, and unchanged non-ID prediction values. This was an offline correction---not a second inference and not a result alteration.
+
+Stage 13 analysis consumed Attempt 02 exports; its metadata records Attempt 01 as prediction origin, no checkpoint loading, no test-image access, and no inference during analysis.
+
+\section{All-six test results}
+\label{md-13-independent-test-evaluation-3}
+
+The original copied machine-readable aggregate table is \hyperref[tab:csv-stage13_per_model_metrics]{stage13\_per\_model\_metrics.csv}. Confusion counts and derived classification measures are in \hyperref[tab:csv-stage13_classification_comparison]{stage13\_classification\_comparison.csv}.
+
+\begin{landscape}
+\small
+\noindent\footnotesize\textit{Source file:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}chapters/\allowbreak{}13\_\allowbreak{}independent\_\allowbreak{}test\_\allowbreak{}evaluation.\allowbreak{}md}\par\normalsize
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.1534\linewidth}>{\raggedright\arraybackslash}p{0.0886\linewidth}>{\raggedright\arraybackslash}p{0.0886\linewidth}>{\raggedright\arraybackslash}p{0.0886\linewidth}>{\raggedright\arraybackslash}p{0.0939\linewidth}>{\raggedright\arraybackslash}p{0.1038\linewidth}>{\raggedright\arraybackslash}p{0.1038\linewidth}>{\raggedright\arraybackslash}p{0.0886\linewidth}>{\raggedright\arraybackslash}p{0.1213\linewidth}}
+\caption{All-six test results (source Markdown table)}\label{tab:md-13-independent-test-evaluation-1}\\
+\hline \textbf{Model /\allowbreak{} condition} & \textbf{ROC-AUC} & \textbf{AP} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Sensitivity} & \textbf{Specificity} & \textbf{F1} & \textbf{\texttt{TN/\allowbreak{}FP/\allowbreak{}FN/\allowbreak{}TP}} \\ \hline
+\endfirsthead
+\multicolumn{9}{c}{\tablename\ \thetable{} -- continued}\\
+\hline \textbf{Model /\allowbreak{} condition} & \textbf{ROC-AUC} & \textbf{AP} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Sensitivity} & \textbf{Specificity} & \textbf{F1} & \textbf{\texttt{TN/\allowbreak{}FP/\allowbreak{}FN/\allowbreak{}TP}} \\ \hline
+\endhead
+\hline \multicolumn{9}{r}{Continued on next page}\\
+\endfoot
+\hline
+\endlastfoot
+ResNet18, no flip & \texttt{0.\allowbreak{}814036} & \texttt{0.\allowbreak{}811804} & \texttt{0.\allowbreak{}720826} & \texttt{0.\allowbreak{}697749} & \texttt{0.\allowbreak{}779174} & \texttt{0.\allowbreak{}662478} & \texttt{0.\allowbreak{}736217} & \texttt{369/\allowbreak{}188/\allowbreak{}123/\allowbreak{}434} \\ \hline
+ResNet18, flip & \texttt{0.\allowbreak{}813044} & \texttt{0.\allowbreak{}807194} & \texttt{0.\allowbreak{}739677} & \texttt{0.\allowbreak{}723618} & \texttt{0.\allowbreak{}775583} & \texttt{0.\allowbreak{}703770} & \texttt{0.\allowbreak{}748700} & \texttt{392/\allowbreak{}165/\allowbreak{}125/\allowbreak{}432} \\ \hline
+EfficientNet-B0, no flip & \texttt{0.\allowbreak{}786633} & \texttt{0.\allowbreak{}766317} & \texttt{0.\allowbreak{}711849} & \texttt{0.\allowbreak{}696013} & \texttt{0.\allowbreak{}752244} & \texttt{0.\allowbreak{}671454} & \texttt{0.\allowbreak{}723037} & \texttt{374/\allowbreak{}183/\allowbreak{}138/\allowbreak{}419} \\ \hline
+EfficientNet-B0, flip & \texttt{0.\allowbreak{}784209} & \texttt{0.\allowbreak{}765109} & \texttt{0.\allowbreak{}710054} & \texttt{0.\allowbreak{}729412} & \texttt{0.\allowbreak{}667864} & \texttt{0.\allowbreak{}752244} & \texttt{0.\allowbreak{}697282} & \texttt{419/\allowbreak{}138/\allowbreak{}185/\allowbreak{}372} \\ \hline
+MobileNetV2, no flip & \texttt{0.\allowbreak{}780393} & \texttt{0.\allowbreak{}770355} & \texttt{0.\allowbreak{}701077} & \texttt{0.\allowbreak{}694444} & \texttt{0.\allowbreak{}718133} & \texttt{0.\allowbreak{}684022} & \texttt{0.\allowbreak{}706090} & \texttt{381/\allowbreak{}176/\allowbreak{}157/\allowbreak{}400} \\ \hline
+MobileNetV2, flip & \texttt{0.\allowbreak{}766249} & \texttt{0.\allowbreak{}756959} & \texttt{0.\allowbreak{}701077} & \texttt{0.\allowbreak{}693103} & \texttt{0.\allowbreak{}721724} & \texttt{0.\allowbreak{}680431} & \texttt{0.\allowbreak{}707124} & \texttt{379/\allowbreak{}178/\allowbreak{}155/\allowbreak{}402} \\ \hline
+\end{longtable}
+
+\normalsize
+\end{landscape}
+
+ResNet18 without flip led ROC-AUC and AP; ResNet18 with flip led accuracy and F1. No single model led every metric. This describes the supplied test sample, not clinical deployment.
+
+\section{Figures and calibration}
+\label{md-13-independent-test-evaluation-4}
+
+Figure~\ref{fig:report-18}: Stage 13 ROC curves.
+
+Figure~\ref{fig:report-19}: Stage 13 precision--recall curves.
+
+Figure~\ref{fig:report-20}: Stage 13 calibration reliability.
+
+Figure~\ref{fig:report-21}: All-model metric comparison.
+
+Figure~\ref{fig:report-22}: Confusion matrix: resnet18 no flip. Figure~\ref{fig:report-23}: Confusion matrix: resnet18 horizontal flip. Figure~\ref{fig:report-24}: Confusion matrix: efficientnet b0 no flip. Figure~\ref{fig:report-25}: Confusion matrix: efficientnet b0 horizontal flip. Figure~\ref{fig:report-26}: Confusion matrix: mobilenet v2 no flip. Figure~\ref{fig:report-27}: Confusion matrix: mobilenet v2 horizontal flip.
+
+Figure~\ref{fig:report-28}: Paired bootstrap differences.
+
+Figure~\ref{fig:report-29}: Bonferroni-adjusted paired-test p-values.
+
+The ten-bin calibration rows are in \hyperref[tab:csv-stage13_reliability_bins]{stage13\_reliability\_bins.csv}. MobileNetV2 with flip had the lowest ECE (0.033361); EfficientNet-B0 without flip had the lowest MCE (0.096949), Brier score (0.189300), and log loss (0.559767). The log-loss calculation clipped probabilities at \texttt{1\allowbreak{}e\allowbreak{}-\allowbreak{}1\allowbreak{}5}. No recalibration was fitted.
+
+\section{Paired comparisons and uncertainty}
+\label{md-13-independent-test-evaluation-5}
+
+There are six architecture-pair comparisons (three pairs within each flip condition) for each test family. DeLong compares paired ROC-AUC; exact McNemar compares paired correctness at 0.5. Bonferroni controls family-wise alpha at 0.05 across six comparisons. Thus, the raw-p comparison cutoff is \texttt{0\allowbreak{}.\allowbreak{}0\allowbreak{}5\allowbreak{}/\allowbreak{}6\allowbreak{} \allowbreak{}=\allowbreak{} \allowbreak{}0\allowbreak{}.\allowbreak{}0\allowbreak{}0\allowbreak{}8\allowbreak{}3\allowbreak{}3\allowbreak{}3\allowbreak{}\ldots{}}; equivalently, Bonferroni-adjusted p-values are compared with 0.05.
+
+ResNet18 versus MobileNetV2 ROC-AUC differences passed Bonferroni correction in both conditions (raw p=0.006808760416428255 and Bonferroni-adjusted p=0.04085256249856953 without flip; raw p=0.0002731721180144233 and Bonferroni-adjusted p=0.0016390327080865398 with flip). No McNemar comparison passed correction. These are paired image-level outcomes; unknown patient clustering could affect uncertainty.
+
+All six per-model bootstrap intervals and all paired difference intervals (2,000 image resamples, seed 42, percentile 95\% with linear interpolation) are preserved in \hyperref[tab:csv-stage13_model_bootstrap_intervals]{per-model intervals} and \hyperref[tab:csv-stage13_paired_bootstrap_differences]{paired intervals}. One-class draws are handled as documented in Appendix D. Intervals are not multiplicity adjusted and do not account for patient clustering or between-seed/site variation.
+
+\section{Provenance records}
+\label{md-13-independent-test-evaluation-6}
+
+Primary analysis records are \texttt{results/\allowbreak{}stage13\_\allowbreak{}independent\_\allowbreak{}test\_\allowbreak{}evaluation\_\allowbreak{}analysis/\allowbreak{}provenance/\allowbreak{}analysis\_\allowbreak{}metadata.\allowbreak{}json}, \texttt{output\_\allowbreak{}inventory.\allowbreak{}json}, and \texttt{reports/\allowbreak{}stage13\_\allowbreak{}test\_\allowbreak{}evaluation\_\allowbreak{}report.\allowbreak{}md}. Corrected-export validation and inventory reside in Attempt 02. The full 63-payload backup archive is \texttt{cloud/\allowbreak{}kaggle/\allowbreak{}validation\_\allowbreak{}outputs/\allowbreak{}backups/\allowbreak{}stage13\_\allowbreak{}independent\_\allowbreak{}test\_\allowbreak{}evaluation\_\allowbreak{}backup.\allowbreak{}zip}; its SHA-256 is recorded in \texttt{RESEARCH\_\allowbreak{}LOG.\allowbreak{}md} as \texttt{d\allowbreak{}e\allowbreak{}a\allowbreak{}d\allowbreak{}2\allowbreak{}b\allowbreak{}3\allowbreak{}5\allowbreak{}0\allowbreak{}a\allowbreak{}0\allowbreak{}1\allowbreak{}d\allowbreak{}6\allowbreak{}1\allowbreak{}5\allowbreak{}b\allowbreak{}5\allowbreak{}a\allowbreak{}7\allowbreak{}b\allowbreak{}3\allowbreak{}9\allowbreak{}c\allowbreak{}b\allowbreak{}f\allowbreak{}7\allowbreak{}3\allowbreak{}8\allowbreak{}0\allowbreak{}0\allowbreak{}e\allowbreak{}c\allowbreak{}f\allowbreak{}a\allowbreak{}c\allowbreak{}f\allowbreak{}8\allowbreak{}b\allowbreak{}2\allowbreak{}4\allowbreak{}2\allowbreak{}9\allowbreak{}a\allowbreak{}2\allowbreak{}b\allowbreak{}b\allowbreak{}9\allowbreak{}b\allowbreak{}c\allowbreak{}7\allowbreak{}a\allowbreak{}5\allowbreak{}f\allowbreak{}0\allowbreak{}2\allowbreak{}0\allowbreak{}c\allowbreak{}c\allowbreak{}e\allowbreak{}f\allowbreak{}4\allowbreak{}e\allowbreak{}9}. Preserve the exact source metadata/inventory when distributing results.
+
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/raster/stage13/roc_curves.svg.png}
+\setcounter{figure}{17}
+\caption[Stage 13 ROC curves]{Stage 13 ROC curves}
+\label{fig:report-18}
+\par\small\noindent\textit{Report asset:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}figures/\allowbreak{}stage13/\allowbreak{}roc\_\allowbreak{}curves.\allowbreak{}svg}. \textit{Underlying evidence:} Stage 13 metrics and corrected prediction outputs. \textit{Origin/status:} Existing analysis output; copied unchanged.\par\normalsize
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/raster/stage13/precision_recall_curves.svg.png}
+\setcounter{figure}{18}
+\caption[Stage 13 precision--recall curves]{Stage 13 precision--recall curves}
+\label{fig:report-19}
+\par\small\noindent\textit{Report asset:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}figures/\allowbreak{}stage13/\allowbreak{}precision\_\allowbreak{}recall\_\allowbreak{}curves.\allowbreak{}svg}. \textit{Underlying evidence:} Same Stage 13 machine-readable evidence. \textit{Origin/status:} Existing analysis output; copied unchanged.\par\normalsize
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/raster/stage13/calibration_reliability.svg.png}
+\setcounter{figure}{19}
+\caption[Stage 13 calibration reliability]{Stage 13 calibration reliability}
+\label{fig:report-20}
+\par\small\noindent\textit{Report asset:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}figures/\allowbreak{}stage13/\allowbreak{}calibration\_\allowbreak{}reliability.\allowbreak{}svg}. \textit{Underlying evidence:} Stage 13 reliability-bin CSV. \textit{Origin/status:} Existing analysis output; copied unchanged.\par\normalsize
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/raster/stage13/metric_comparison.svg.png}
+\setcounter{figure}{20}
+\caption[All-model metric comparison]{All-model metric comparison}
+\label{fig:report-21}
+\par\small\noindent\textit{Report asset:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}figures/\allowbreak{}stage13/\allowbreak{}metric\_\allowbreak{}comparison.\allowbreak{}svg}. \textit{Underlying evidence:} \texttt{stage13\_\allowbreak{}per\_\allowbreak{}model\_\allowbreak{}metrics.\allowbreak{}csv}. \textit{Origin/status:} Existing analysis output; copied unchanged.\par\normalsize
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/raster/stage13/confusion_resnet18_no_flip.svg.png}
+\setcounter{figure}{21}
+\caption[Confusion matrix: resnet18 no flip]{Confusion matrix: resnet18 no flip}
+\label{fig:report-22}
+\par\small\noindent\textit{Report asset:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}figures/\allowbreak{}stage13/\allowbreak{}confusion\_\allowbreak{}resnet18\_\allowbreak{}no\_\allowbreak{}flip.\allowbreak{}svg}. \textit{Underlying evidence:} \texttt{stage13\_\allowbreak{}per\_\allowbreak{}model\_\allowbreak{}metrics.\allowbreak{}csv} and \texttt{stage13\_\allowbreak{}classification\_\allowbreak{}comparison.\allowbreak{}csv}. \textit{Origin/status:} Existing figure copies in IEEE figure set; derived from the same metrics.\par\normalsize
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/raster/stage13/confusion_resnet18_horizontal_flip.svg.png}
+\setcounter{figure}{22}
+\caption[Confusion matrix: resnet18 horizontal flip]{Confusion matrix: resnet18 horizontal flip}
+\label{fig:report-23}
+\par\small\noindent\textit{Report asset:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}figures/\allowbreak{}stage13/\allowbreak{}confusion\_\allowbreak{}resnet18\_\allowbreak{}horizontal\_\allowbreak{}flip.\allowbreak{}svg}. \textit{Underlying evidence:} \texttt{stage13\_\allowbreak{}per\_\allowbreak{}model\_\allowbreak{}metrics.\allowbreak{}csv} and \texttt{stage13\_\allowbreak{}classification\_\allowbreak{}comparison.\allowbreak{}csv}. \textit{Origin/status:} Existing figure copies in IEEE figure set; derived from the same metrics.\par\normalsize
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/raster/stage13/confusion_efficientnet_b0_no_flip.svg.png}
+\setcounter{figure}{23}
+\caption[Confusion matrix: efficientnet b0 no flip]{Confusion matrix: efficientnet b0 no flip}
+\label{fig:report-24}
+\par\small\noindent\textit{Report asset:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}figures/\allowbreak{}stage13/\allowbreak{}confusion\_\allowbreak{}efficientnet\_\allowbreak{}b0\_\allowbreak{}no\_\allowbreak{}flip.\allowbreak{}svg}. \textit{Underlying evidence:} \texttt{stage13\_\allowbreak{}per\_\allowbreak{}model\_\allowbreak{}metrics.\allowbreak{}csv} and \texttt{stage13\_\allowbreak{}classification\_\allowbreak{}comparison.\allowbreak{}csv}. \textit{Origin/status:} Existing figure copies in IEEE figure set; derived from the same metrics.\par\normalsize
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/raster/stage13/confusion_efficientnet_b0_horizontal_flip.svg.png}
+\setcounter{figure}{24}
+\caption[Confusion matrix: efficientnet b0 horizontal flip]{Confusion matrix: efficientnet b0 horizontal flip}
+\label{fig:report-25}
+\par\small\noindent\textit{Report asset:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}figures/\allowbreak{}stage13/\allowbreak{}confusion\_\allowbreak{}efficientnet\_\allowbreak{}b0\_\allowbreak{}horizontal\_\allowbreak{}flip.\allowbreak{}svg}. \textit{Underlying evidence:} \texttt{stage13\_\allowbreak{}per\_\allowbreak{}model\_\allowbreak{}metrics.\allowbreak{}csv} and \texttt{stage13\_\allowbreak{}classification\_\allowbreak{}comparison.\allowbreak{}csv}. \textit{Origin/status:} Existing figure copies in IEEE figure set; derived from the same metrics.\par\normalsize
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/raster/stage13/confusion_mobilenet_v2_no_flip.svg.png}
+\setcounter{figure}{25}
+\caption[Confusion matrix: mobilenet v2 no flip]{Confusion matrix: mobilenet v2 no flip}
+\label{fig:report-26}
+\par\small\noindent\textit{Report asset:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}figures/\allowbreak{}stage13/\allowbreak{}confusion\_\allowbreak{}mobilenet\_\allowbreak{}v2\_\allowbreak{}no\_\allowbreak{}flip.\allowbreak{}svg}. \textit{Underlying evidence:} \texttt{stage13\_\allowbreak{}per\_\allowbreak{}model\_\allowbreak{}metrics.\allowbreak{}csv} and \texttt{stage13\_\allowbreak{}classification\_\allowbreak{}comparison.\allowbreak{}csv}. \textit{Origin/status:} Existing figure copies in IEEE figure set; derived from the same metrics.\par\normalsize
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/raster/stage13/confusion_mobilenet_v2_horizontal_flip.svg.png}
+\setcounter{figure}{26}
+\caption[Confusion matrix: mobilenet v2 horizontal flip. each at the fixed 0.5 threshold]{Confusion matrix: mobilenet v2 horizontal flip. each at the fixed 0.5 threshold}
+\label{fig:report-27}
+\par\small\noindent\textit{Report asset:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}figures/\allowbreak{}stage13/\allowbreak{}confusion\_\allowbreak{}mobilenet\_\allowbreak{}v2\_\allowbreak{}horizontal\_\allowbreak{}flip.\allowbreak{}svg}. \textit{Underlying evidence:} \texttt{stage13\_\allowbreak{}per\_\allowbreak{}model\_\allowbreak{}metrics.\allowbreak{}csv} and \texttt{stage13\_\allowbreak{}classification\_\allowbreak{}comparison.\allowbreak{}csv}. \textit{Origin/status:} Existing figure copies in IEEE figure set; derived from the same metrics.\par\normalsize
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/raster/stage13/paired_bootstrap_differences.svg.png}
+\setcounter{figure}{27}
+\caption[Paired bootstrap differences. directly visualized from the recorded interval CSV]{Paired bootstrap differences. directly visualized from the recorded interval CSV}
+\label{fig:report-28}
+\par\small\noindent\textit{Report asset:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}figures/\allowbreak{}stage13/\allowbreak{}paired\_\allowbreak{}bootstrap\_\allowbreak{}differences.\allowbreak{}svg}. \textit{Underlying evidence:} \texttt{tables/\allowbreak{}stage13\_\allowbreak{}paired\_\allowbreak{}bootstrap\_\allowbreak{}differences.\allowbreak{}csv}. \textit{Origin/status:} New report-specific chart of preserved results; no statistics recalculated.\par\normalsize
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/raster/stage13/corrected_pairwise_p_values.svg.png}
+\setcounter{figure}{28}
+\caption[Bonferroni-adjusted paired-test p-values. directly visualized from the recorded DeLong and McNemar CSVs. Neither chart recomputes statistics]{Bonferroni-adjusted paired-test p-values. directly visualized from the recorded DeLong and McNemar CSVs. Neither chart recomputes statistics}
+\label{fig:report-29}
+\par\small\noindent\textit{Report asset:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}figures/\allowbreak{}stage13/\allowbreak{}corrected\_\allowbreak{}pairwise\_\allowbreak{}p\_\allowbreak{}values.\allowbreak{}svg}. \textit{Underlying evidence:} \texttt{tables/\allowbreak{}stage13\_\allowbreak{}paired\_\allowbreak{}delong.\allowbreak{}csv}; \texttt{tables/\allowbreak{}stage13\_\allowbreak{}exact\_\allowbreak{}mcnemar.\allowbreak{}csv}. \textit{Origin/status:} New report-specific chart of preserved results; source significance flags retained.\par\normalsize
+\end{figure}

@@ -1,0 +1,69 @@
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {1}{\ignorespaces Image-level dataset partitions by literal directory label. The values are copied from the audit/split records; \texttt {f\allowbreak {}a\allowbreak {}l\allowbreak {}s\allowbreak {}e} and \texttt {t\allowbreak {}r\allowbreak {}u\allowbreak {}e} are intentionally shown as directory labels, not clinically adjudicated classes}}{14}{figure.caption.95}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2}{\ignorespaces Implemented software module map. This conceptual diagram summarizes the actual package boundaries; it is generated for this report, not a runtime trace}}{19}{figure.caption.105}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Research workflow and evidence boundary. The diagram shows the critical ordering: validation-based model selection occurs before Stage 13; Stage 13 is separately authorized; offline ID correction changes identifiers only; analysis does not rerun inference}}{20}{figure.caption.106}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4}{\ignorespaces ResNet18 training histories}}{26}{figure.caption.126}%
+\contentsline {figure}{\numberline {5}{\ignorespaces EfficientNet-B0 histories}}{26}{figure.caption.127}%
+\contentsline {figure}{\numberline {6}{\ignorespaces MobileNetV2 histories. Each plot compares training and validation loss for flip and no-flip. Curves are visual summaries; the original row-level history is the CSV in the archive}}{27}{figure.caption.128}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {7}{\ignorespaces Validation ROC curves. The curves describe ranking on the checkpoint-selection partition}}{33}{figure.caption.136}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Validation precision--recall curves. AP is reported using the project’s non-interpolated stepwise convention}}{34}{figure.caption.137}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Validation reliability diagram. Calibration estimates depend on bins and sample composition; they do not prove calibration on another population}}{35}{figure.caption.138}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Validation loss comparison}}{36}{figure.caption.139}%
+\contentsline {figure}{\numberline {11}{\ignorespaces Validation ROC-AUC comparison}}{36}{figure.caption.140}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {12}{\ignorespaces Common-error overlap}}{40}{figure.caption.146}%
+\contentsline {figure}{\numberline {13}{\ignorespaces per-model error distribution}}{40}{figure.caption.147}%
+\contentsline {figure}{\numberline {14}{\ignorespaces prediction disagreement}}{41}{figure.caption.148}%
+\contentsline {figure}{\numberline {15}{\ignorespaces FP/FN comparison. ; per-image case files remain in the archive and are not reproduced here}}{41}{figure.caption.149}%
+\contentsline {figure}{\numberline {16}{\ignorespaces Validation paired ROC-AUC intervals}}{42}{figure.caption.150}%
+\contentsline {figure}{\numberline {17}{\ignorespaces paired accuracy intervals. They visualize estimation intervals, not a replacement for corrected tests}}{42}{figure.caption.151}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {18}{\ignorespaces Stage 13 ROC curves}}{48}{figure.caption.164}%
+\contentsline {figure}{\numberline {19}{\ignorespaces Stage 13 precision--recall curves}}{49}{figure.caption.165}%
+\contentsline {figure}{\numberline {20}{\ignorespaces Stage 13 calibration reliability}}{50}{figure.caption.166}%
+\contentsline {figure}{\numberline {21}{\ignorespaces All-model metric comparison}}{51}{figure.caption.167}%
+\contentsline {figure}{\numberline {22}{\ignorespaces Confusion matrix: resnet18 no flip}}{52}{figure.caption.168}%
+\contentsline {figure}{\numberline {23}{\ignorespaces Confusion matrix: resnet18 horizontal flip}}{53}{figure.caption.169}%
+\contentsline {figure}{\numberline {24}{\ignorespaces Confusion matrix: efficientnet b0 no flip}}{54}{figure.caption.170}%
+\contentsline {figure}{\numberline {25}{\ignorespaces Confusion matrix: efficientnet b0 horizontal flip}}{55}{figure.caption.171}%
+\contentsline {figure}{\numberline {26}{\ignorespaces Confusion matrix: mobilenet v2 no flip}}{56}{figure.caption.172}%
+\contentsline {figure}{\numberline {27}{\ignorespaces Confusion matrix: mobilenet v2 horizontal flip. each at the fixed 0.5 threshold}}{57}{figure.caption.173}%
+\contentsline {figure}{\numberline {28}{\ignorespaces Paired bootstrap differences. directly visualized from the recorded interval CSV}}{58}{figure.caption.174}%
+\contentsline {figure}{\numberline {29}{\ignorespaces Bonferroni-adjusted paired-test p-values. directly visualized from the recorded DeLong and McNemar CSVs. Neither chart recomputes statistics}}{58}{figure.caption.175}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {30}{\ignorespaces ResNet18 Grad-CAM, false directory label. The two rows compare the no-flip and horizontal-flip conditions for the same validation image; the row annotations retain the archived prediction and target class}}{73}{figure.caption.192}%
+\contentsline {figure}{\numberline {31}{\ignorespaces ResNet18 Grad-CAM, true directory label. Same-image comparison across both flip conditions for the selected validation example}}{74}{figure.caption.193}%
+\contentsline {figure}{\numberline {32}{\ignorespaces EfficientNet-B0 Grad-CAM, false directory label. Same-image comparison across both flip conditions for the selected validation example}}{75}{figure.caption.194}%
+\contentsline {figure}{\numberline {33}{\ignorespaces EfficientNet-B0 Grad-CAM, true directory label. Same-image comparison across both flip conditions for the selected validation example}}{76}{figure.caption.195}%
+\contentsline {figure}{\numberline {34}{\ignorespaces MobileNetV2 Grad-CAM, false directory label. Same-image comparison across both flip conditions for the selected validation example}}{77}{figure.caption.196}%
+\contentsline {figure}{\numberline {35}{\ignorespaces MobileNetV2 Grad-CAM, true directory label. Same-image comparison across both flip conditions for the selected validation example}}{78}{figure.caption.197}%
+\contentsline {figure}{\numberline {41}{\ignorespaces CAR distributions across the six validation conditions. Box ranges, medians and observed extrema are computed from the 444 per-image values in each condition}}{79}{figure.caption.198}%
+\contentsline {figure}{\numberline {42}{\ignorespaces Protocol-specified no-flip group contrasts. Comparisons are validation-only and selection-affected}}{79}{figure.caption.199}%
+\contentsline {figure}{\numberline {43}{\ignorespaces Descriptive horizontal-flip versus no-flip mean differences. No inferential augmentation comparison was performed}}{80}{figure.caption.200}%
+\contentsline {figure}{\numberline {44}{\ignorespaces Representative CAR examples across the six validation conditions. The compact two-example-by-six-condition layout shows per-image CAR values and Grad-CAM overlays with the fixed ROI; original \texttt {t\allowbreak {}r\allowbreak {}a\allowbreak {}i\allowbreak {}n} paths and final validation partition are distinguished}}{80}{figure.caption.201}%
+\contentsline {figure}{\numberline {36}{\ignorespaces Three candidate geometries on a false-label training image. The original is compared with the Existing Candidate, Narrow Candidate 1 and Narrow Candidate 2; overlays are visual aids, not segmentations}}{81}{figure.caption.202}%
+\contentsline {figure}{\numberline {37}{\ignorespaces Three candidate geometries on a true-label training image. The same image and center are used for each geometry}}{81}{figure.caption.203}%
+\contentsline {figure}{\numberline {38}{\ignorespaces Narrow Candidate 1 overlay, false-label training example. This full-size review image shows the original and the proposed fixed ellipse}}{82}{figure.caption.204}%
+\contentsline {figure}{\numberline {39}{\ignorespaces Narrow Candidate 1 overlay, true-label training example. This is a separate training sample from the other operational directory label}}{83}{figure.caption.205}%
+\contentsline {figure}{\numberline {40}{\ignorespaces Overview of all 40 training-partition ROI review samples. Each card pairs an original with its Narrow Candidate 1 overlay; the 20 \texttt {f\allowbreak {}a\allowbreak {}l\allowbreak {}s\allowbreak {}e} and 20 \texttt {t\allowbreak {}r\allowbreak {}u\allowbreak {}e} records are identified by their exact image IDs}}{84}{figure.caption.206}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }

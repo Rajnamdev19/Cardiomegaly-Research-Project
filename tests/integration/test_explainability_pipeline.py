@@ -22,6 +22,7 @@ from cardiomegaly.explainability.pipeline import explain_validation_predictions
 from cardiomegaly.explainability.roi import (
     EllipseParameters,
     ROIConfiguration,
+    create_researcher_reported_verbal_approval,
     freeze_roi_configuration,
 )
 from cardiomegaly.models.base import TransferLearningModel
@@ -61,11 +62,16 @@ class ExplainabilityPipelineIntegrationTests(unittest.TestCase):
             image_height=8,
             epsilon=1e-8,
         )
+        approval = create_researcher_reported_verbal_approval(
+            provisional,
+            record_entry_date="2026-01-02",
+        )
         roi = freeze_roi_configuration(
             provisional,
-            reviewed_image_ids=("dev-reviewed-1",),
-            review_date="2026-01-02",
-            approved=True,
+            approval_record=approval,
+            approval_record_reference="tests/approval.json",
+            expected_geometry_sha256=approval.approved_geometry_sha256,
+            expected_configuration_sha256=approval.approved_configuration_sha256,
         )
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
@@ -92,6 +98,8 @@ class ExplainabilityPipelineIntegrationTests(unittest.TestCase):
                 classification_threshold=0.5,
                 prediction_group=group,
             )
+            directory_label = "true" if predicted else "false"
+            source_image_hash = "a" * 64
 
             artifacts = explain_validation_predictions(
                 [record],
@@ -103,6 +111,11 @@ class ExplainabilityPipelineIntegrationTests(unittest.TestCase):
                 experiment_identifier="synthetic-run",
                 checkpoint_sha256="synthetic-hash",
                 output_root=root / "results",
+                source_image_sha256_by_id={
+                    "development-1": source_image_hash,
+                },
+                original_partition_by_image_id={"development-1": "train"},
+                directory_label_by_image_id={"development-1": directory_label},
             )
             metadata = json.loads(
                 artifacts.gradcam_metadata.read_text(encoding="utf-8")
@@ -135,6 +148,17 @@ class ExplainabilityPipelineIntegrationTests(unittest.TestCase):
             car_rows[0]["roi_configuration_sha256"],
             roi.configuration_sha256,
         )
+        self.assertEqual(car_rows[0]["roi_geometry_sha256"], roi.geometry_sha256)
+        self.assertEqual(
+            car_rows[0]["approval_record_sha256"],
+            roi.approval_record_sha256,
+        )
+        self.assertEqual(car_rows[0]["partition"], "validation")
+        self.assertEqual(car_rows[0]["final_partition"], "validation")
+        self.assertEqual(car_rows[0]["original_partition"], "train")
+        self.assertEqual(car_rows[0]["directory_label"], directory_label)
+        self.assertEqual(car_rows[0]["source_image_sha256"], source_image_hash)
+        self.assertEqual(car_rows[0]["classification_threshold"], "0.5")
         self.assertEqual(car_rows[0]["checkpoint_sha256"], "synthetic-hash")
         self.assertEqual(len(summaries), 4)
         self.assertEqual(

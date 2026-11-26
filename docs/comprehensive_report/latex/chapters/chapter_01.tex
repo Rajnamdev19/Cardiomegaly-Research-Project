@@ -1,0 +1,48 @@
+\chapter{Front Matter and Record Control}
+\label{md-01-front-matter-record-control}
+
+\section{Report purpose}
+\label{md-01-front-matter-record-control-1}
+
+This report is the comprehensive research and technical record for the Cardiomegaly Classification Research Project. It documents the project from dataset preparation through the completed independent image-level evaluation and current Stage 14 work. It is intentionally broader than the publication manuscript: it includes implementation, engineering controls, six experiment records, exploratory validation analyses, model selection, test provenance, and limitations.
+
+The report is not a clinical performance assessment and does not establish that the local archive is a specific public dataset. It preserves uncertainty where original identity, label, patient, rights, or author evidence is unavailable.
+
+\section{Record scope and control}
+\label{md-01-front-matter-record-control-2}
+
+\begin{itemize}
+\item Fixed roadmap: \textbf{14 research stages exactly}.
+\item Status at this edition: \textbf{Stages 1--13 complete; Stage 14 in progress}.
+\item Approved Stage 12 roles: \textbf{ResNet18 without horizontal flip, primary}; \textbf{EfficientNet-B0 without horizontal flip, secondary}.
+\item Stage 13: completed once on six existing checkpoints; accepted metrics derive from corrected exports, not a second inference.
+\item Reviewed repository revision: \texttt{a\allowbreak{}f\allowbreak{}3\allowbreak{}6\allowbreak{}c\allowbreak{}2\allowbreak{}6} on \texttt{m\allowbreak{}a\allowbreak{}s\allowbreak{}t\allowbreak{}e\allowbreak{}r}. The working tree already contained unrelated-to-this-report manuscript changes.
+\item Report scope: source and documentation inspection; copy of existing aggregate CSVs/figures; generation of three report-specific diagrams and two Stage 13 statistical charts from preserved counts, outputs, and architecture. The charts only visualize existing aggregate values; no experiment, metric, or statistical analysis was rerun.
+\end{itemize}
+
+The repository root research ledger, \texttt{RESEARCH\_\allowbreak{}LOG.\allowbreak{}md}, is the status authority. Archived run records and machine-readable outputs are the strongest sources for experiment values. Decision and manuscript-preparation documents are useful for interpretation and cross-checking but are not substitutes for source outputs.
+
+\section{Evidence classes}
+\label{md-01-front-matter-record-control-3}
+
+The report labels evidence as:
+
+\begin{enumerate}
+\item \textbf{Verified from original evidence:} a claim directly supported by a source configuration, manifest, archive member, run record, prediction export, lock/authorization, or machine-readable analysis output.
+\item \textbf{Supported by derived analysis:} a metric, table, report, or figure computed from original evidence and preserved with its source.
+\item \textbf{Supported only by documentation:} a documented event or interpretation for which the corresponding raw artifact is not present in the inspected repository.
+\item \textbf{Unverified or unresolved:} evidence is absent, incomplete, conflicting, or unable to establish the claim.
+\end{enumerate}
+
+Evidence class does not imply scientific validity. For example, an image-level metric can be verified as an output while patient-level independence remains unverified.
+
+\section{Record-preservation rules}
+\label{md-01-front-matter-record-control-4}
+
+Historical records, including failed exports and earlier project statuses, remain point-in-time evidence. A failed or corrected artifact must not be silently replaced by its successor. Report copies of tables and figures are derivatives; source files remain in their original locations. Raw images, held-out images, credentials, per-image identifiers, and checkpoint payloads are not included here.
+
+\section{Scope exclusions}
+\label{md-01-front-matter-record-control-5}
+
+This report does not modify or reproduce the separate IEEE manuscript, research methodology, configurations, results, checkpoints, data, manifests, or historical logs. It does not claim that TeX compilation succeeded, that author declarations are resolved, or that exploratory explanation/ROI work is scientifically validated.
+

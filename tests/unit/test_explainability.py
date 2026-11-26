@@ -26,7 +26,9 @@ from cardiomegaly.explainability.gradcam import (
 from cardiomegaly.explainability.roi import (
     EllipseParameters,
     ROIConfiguration,
+    assert_narrow_candidate_1,
     create_ellipse_mask,
+    create_researcher_reported_verbal_approval,
     freeze_roi_configuration,
     load_roi_configuration,
     save_roi_configuration,
@@ -76,6 +78,20 @@ def _roi(status: str = "PROVISIONAL") -> ROIConfiguration:
         image_height=8,
         epsilon=1e-8,
         status=status,
+    )
+
+
+def _frozen_roi(configuration: ROIConfiguration) -> ROIConfiguration:
+    approval = create_researcher_reported_verbal_approval(
+        configuration,
+        record_entry_date="2026-01-02",
+    )
+    return freeze_roi_configuration(
+        configuration,
+        approval_record=approval,
+        approval_record_reference="tests/approval.json",
+        expected_geometry_sha256=approval.approved_geometry_sha256,
+        expected_configuration_sha256=approval.approved_configuration_sha256,
     )
 
 
@@ -212,30 +228,35 @@ class ROITests(unittest.TestCase):
             path = Path(temporary) / "roi.json"
             save_roi_configuration(provisional, path)
             loaded = load_roi_configuration(path)
-            with self.assertRaisesRegex(ValueError, "explicit approval"):
-                freeze_roi_configuration(
-                    loaded,
-                    reviewed_image_ids=("image-a",),
-                    review_date="2026-01-01",
-                    approved=False,
-                )
+            approval = create_researcher_reported_verbal_approval(
+                loaded,
+                record_entry_date="2026-01-01",
+            )
             frozen = freeze_roi_configuration(
                 loaded,
-                reviewed_image_ids=("image-a", "image-b"),
-                review_date="2026-01-01",
-                approved=True,
+                approval_record=approval,
+                approval_record_reference="roi_approval.json",
+                expected_geometry_sha256=approval.approved_geometry_sha256,
+                expected_configuration_sha256=approval.approved_configuration_sha256,
             )
             self.assertEqual(frozen.status, "FROZEN")
             self.assertTrue(frozen.approval_status)
-            self.assertNotEqual(
+            self.assertEqual(
                 frozen.configuration_sha256,
                 provisional.configuration_sha256,
             )
+            self.assertEqual(frozen.geometry_sha256, provisional.geometry_sha256)
+            self.assertEqual(frozen.review_date, None)
+            self.assertEqual(frozen.review_image_ids, ())
+            self.assertIsNone(frozen.approval_record.reviewer_name)
+            self.assertIsNone(frozen.approval_record.written_signature)
             frozen_path = Path(temporary) / "frozen.json"
             save_roi_configuration(frozen, frozen_path)
+            loaded_frozen = load_roi_configuration(frozen_path)
+            self.assertEqual(loaded_frozen.status, "FROZEN")
             self.assertEqual(
-                load_roi_configuration(frozen_path).status,
-                "FROZEN",
+                loaded_frozen.approval_record_sha256,
+                approval.approval_record_sha256,
             )
             with self.assertRaises(FileExistsError):
                 save_roi_configuration(frozen, path)
@@ -250,6 +271,87 @@ class ROITests(unittest.TestCase):
                 review_date="2026-01-01",
                 approval_status=True,
             )
+
+    def test_approval_metadata_does_not_change_geometry_or_config_hash(self) -> None:
+        candidate = _roi()
+        first_record = create_researcher_reported_verbal_approval(
+            candidate,
+            record_entry_date="2026-01-01",
+        )
+        second_record = create_researcher_reported_verbal_approval(
+            candidate,
+            record_entry_date="2026-01-02",
+        )
+        first = freeze_roi_configuration(
+            candidate,
+            approval_record=first_record,
+            approval_record_reference="approval-one.json",
+            expected_geometry_sha256=first_record.approved_geometry_sha256,
+            expected_configuration_sha256=first_record.approved_configuration_sha256,
+        )
+        second = freeze_roi_configuration(
+            candidate,
+            approval_record=second_record,
+            approval_record_reference="approval-two.json",
+            expected_geometry_sha256=second_record.approved_geometry_sha256,
+            expected_configuration_sha256=second_record.approved_configuration_sha256,
+        )
+
+        self.assertEqual(first.geometry_sha256, second.geometry_sha256)
+        self.assertEqual(first.configuration_sha256, second.configuration_sha256)
+        self.assertNotEqual(
+            first.approval_record_sha256,
+            second.approval_record_sha256,
+        )
+
+    def test_freeze_rejects_geometry_and_approval_binding_mismatches(self) -> None:
+        candidate = _roi()
+        approval = create_researcher_reported_verbal_approval(
+            candidate,
+            record_entry_date="2026-01-02",
+        )
+        with self.assertRaisesRegex(ValueError, "geometry SHA-256"):
+            freeze_roi_configuration(
+                candidate,
+                approval_record=approval,
+                approval_record_reference="approval.json",
+                expected_geometry_sha256="0" * 64,
+                expected_configuration_sha256=approval.approved_configuration_sha256,
+            )
+        changed = ROIConfiguration(
+            ellipse=EllipseParameters(0.5, 0.5, 0.3, 0.4),
+            image_width=8,
+            image_height=8,
+            epsilon=1e-8,
+        )
+        with self.assertRaisesRegex(ValueError, "geometry SHA-256"):
+            freeze_roi_configuration(
+                changed,
+                approval_record=approval,
+                approval_record_reference="approval.json",
+                expected_geometry_sha256=approval.approved_geometry_sha256,
+                expected_configuration_sha256=approval.approved_configuration_sha256,
+            )
+
+    def test_legacy_provisional_hash_is_verified_without_rewriting(self) -> None:
+        candidate_path = (
+            Path(__file__).resolve().parents[2]
+            / "results"
+            / "car"
+            / "roi_review"
+            / "final_human_review"
+            / "candidate_configuration.json"
+        )
+        candidate = load_roi_configuration(candidate_path)
+
+        self.assertEqual(
+            candidate.configuration_sha256,
+            "536a5a4987b1d02a89a3161748233b21ab68d9f469d501ae96964d924381927d",
+        )
+        self.assertEqual(candidate.status, "PROVISIONAL")
+        self.assertEqual(candidate.geometry_payload["mask_pixels"], 4540)
+        with self.assertRaisesRegex(ValueError, "Narrow Candidate 1"):
+            assert_narrow_candidate_1(_roi())
 
 
 class CardiacAttentionRatioTests(unittest.TestCase):

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "20261120T145139Z_d1db22cea497",
+  "figures": {
+    "condition_distributions": {
+      "path": "docs/comprehensive_report/figures/car/condition_distributions.png",
+      "sha256": "fcd36cb6f2788268ad837004d316f24dc323d2fe6d0471f6e2e3f8ded9cfd85a"
+    },
+    "no_flip_planned_contrasts": {
+      "path": "docs/comprehensive_report/figures/car/no_flip_planned_contrasts.png",
+      "sha256": "e7813cd87f3e6bddf4bf11694a4aa33cc7f5520ae87b2402009ef1d245a6cc42"
+    },
+    "augmentation_descriptive_differences": {
+      "path": "docs/comprehensive_report/figures/car/augmentation_descriptive_differences.png",
+      "sha256": "81bae08f2b567f5dba08095542fa171195e8fbecb73df36c49ed2cba9220c880"
+    },
+    "representative_examples": {
+      "path": "docs/comprehensive_report/figures/car/representative_examples.png",
+      "sha256": "250734df85fd3e04207bd06dced991521b406b4d1619ae31e4d7e051ab4b6c8c"
+    }
+  }
+}

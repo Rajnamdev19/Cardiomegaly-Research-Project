@@ -1,0 +1,70 @@
+\chapter{Statistical Methods and Results}
+\label{appendix-d}
+
+\label{md-d-statistical-methods-results}
+
+\section{Outcome definitions}
+\label{md-d-statistical-methods-results-1}
+
+\begin{itemize}
+\item \textbf{ROC-AUC:} ranking discrimination; threshold-independent.
+\item \textbf{Average Precision (AP):} non-interpolated stepwise precision--recall summary used as the project PR-AUC convention.
+\item \textbf{Fixed-threshold classification:} probability \texttt{>\allowbreak{}=\allowbreak{}0\allowbreak{}.\allowbreak{}5} is positive; confusion order is TN, FP, FN, TP.
+\item \textbf{Calibration:} ten equal-width probability bins for ECE/MCE and reliability; Brier and log loss are separate probabilistic scoring measures.
+\item \textbf{Stage 10 high-confidence wrong-class record:} one model-image observation where the incorrect class probability is at least 0.90. This is a model-image count, not a unique image or patient count.
+\end{itemize}
+
+\section{Validation protocol}
+\label{md-d-statistical-methods-results-2}
+
+The Stage 11 validation plan compared three architecture pairs separately for each flip condition. Paired DeLong tests compared ROC-AUC; two-sided exact McNemar tests compared binary correctness at 0.5. Each test family used six pairwise comparisons and Bonferroni alpha \texttt{0\allowbreak{}.\allowbreak{}0\allowbreak{}5\allowbreak{}/\allowbreak{}6\allowbreak{} \allowbreak{}=\allowbreak{} \allowbreak{}0\allowbreak{}.\allowbreak{}0\allowbreak{}0\allowbreak{}8\allowbreak{}3\allowbreak{}3\allowbreak{}3\allowbreak{}\ldots{}}. The plan describes two-sided DeLong normal approximation with half-credit tie handling and explicit degenerate-variance status. Bootstrap used 2,000 paired image resamples, seed 42, percentile 95\% intervals with linear interpolation; a shared index draw preserves pair matching. One-class draws were counted and excluded only for undefined AUC/AP interval calculations.
+
+The original comparison and bootstrap tables are copied in \hyperref[tab:csv-validation_statistical_comparisons]{validation\_statistical\_comparisons.csv} and \hyperref[tab:csv-validation_bootstrap_results]{validation\_bootstrap\_results.csv}. The archived summary states no comparison passed correction and all 12 paired ROC-AUC/accuracy difference intervals included zero. This statement remains exploratory because validation selected checkpoints.
+
+\section{Stage 13 protocol and output tables}
+\label{md-d-statistical-methods-results-3}
+
+Stage 13 used the same six pairwise architecture comparisons within flip conditions, on 1,114 paired test-image predictions, at threshold 0.5. Its 2,000 bootstrap resamples use seed 42 and percentile intervals with linear interpolation. Log-loss probability clipping is \texttt{1\allowbreak{}e\allowbreak{}-\allowbreak{}1\allowbreak{}5}. No flip-factor inferential test was run.
+
+The copies of original machine-readable outputs are:
+
+\noindent\footnotesize\textit{Source file:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}appendices/\allowbreak{}D\_\allowbreak{}statistical\_\allowbreak{}methods\_\allowbreak{}results.\allowbreak{}md}\par\normalsize
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.3873\linewidth}>{\raggedright\arraybackslash}p{0.5817\linewidth}}
+\caption{Stage 13 protocol and output tables (source Markdown table)}\label{tab:md-d-statistical-methods-results-1}\\
+\hline \textbf{Output} & \textbf{Report copy} \\ \hline
+\endfirsthead
+\multicolumn{2}{c}{\tablename\ \thetable{} -- continued}\\
+\hline \textbf{Output} & \textbf{Report copy} \\ \hline
+\endhead
+\hline \multicolumn{2}{r}{Continued on next page}\\
+\endfoot
+\hline
+\endlastfoot
+Model-wise intervals & \hyperref[tab:csv-stage13_model_bootstrap_intervals]{stage13\_model\_bootstrap\_intervals.csv} \\ \hline
+Paired ROC-AUC and accuracy differences & \hyperref[tab:csv-stage13_paired_bootstrap_differences]{stage13\_paired\_bootstrap\_differences.csv} \\ \hline
+DeLong test rows & \hyperref[tab:csv-stage13_paired_delong]{stage13\_paired\_delong.csv} \\ \hline
+McNemar test rows & \hyperref[tab:csv-stage13_exact_mcnemar]{stage13\_exact\_mcnemar.csv} \\ \hline
+\end{longtable}
+
+Two paired DeLong comparisons for ResNet18 versus MobileNetV2 passed Bonferroni correction: no-flip raw p=0.006808760, adjusted p=0.040852562; flip raw p=0.000273172, adjusted p=0.001639033. The per-comparison raw-p cutoff is \texttt{0\allowbreak{}.\allowbreak{}0\allowbreak{}5\allowbreak{}/\allowbreak{}6\allowbreak{} \allowbreak{}=\allowbreak{} \allowbreak{}0\allowbreak{}.\allowbreak{}0\allowbreak{}0\allowbreak{}8\allowbreak{}3\allowbreak{}3\allowbreak{}3\allowbreak{}\ldots{}}, equivalently the adjusted-p cutoff is 0.05. The other four adjusted DeLong comparisons did not pass. None of the six McNemar comparisons passed; the smallest reported adjusted p-value is 0.061864242. These are image-level comparisons, and patient clustering is not modeled.
+
+\section{Interpretation}
+\label{md-d-statistical-methods-results-4}
+
+Bootstrap intervals are descriptive image-resampling uncertainty intervals; they are not multiplicity-corrected and do not remove checkpoint-selection bias, patient clustering, or single-seed limitations. DeLong significance does not establish clinical importance. McNemar non-significance does not demonstrate equivalence. ECE values are bin-dependent. No result should be described as patient-level inference.
+
+
+\section{Complete machine-readable CSV tables}
+The following long tables preserve each copied CSV header, row, and numeric precision. The companion CSV files in \path{tables/} remain authoritative machine-readable copies.
+\subsection{Stage13 Exact Mcnemar}
+\input{tables/stage13_exact_mcnemar.tex}
+\subsection{Stage13 Model Bootstrap Intervals}
+\input{tables/stage13_model_bootstrap_intervals.tex}
+\subsection{Stage13 Paired Bootstrap Differences}
+\input{tables/stage13_paired_bootstrap_differences.tex}
+\subsection{Stage13 Paired Delong}
+\input{tables/stage13_paired_delong.tex}
+\subsection{Validation Bootstrap Results}
+\input{tables/validation_bootstrap_results.tex}
+\subsection{Validation Statistical Comparisons}
+\input{tables/validation_statistical_comparisons.tex}

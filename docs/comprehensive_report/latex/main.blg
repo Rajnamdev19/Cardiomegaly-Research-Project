@@ -1,0 +1,48 @@
+This is BibTeX, Version 0.99e
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+Reallocating 'name_of_file' (item size: 1) to 9 items.
+The style file: plainnat.bst
+Reallocating 'name_of_file' (item size: 1) to 11 items.
+Database file #1: references.bib
+You've used 19 entries,
+            2773 wiz_defined-function locations,
+            730 strings with 9594 characters,
+and the built_in function-call counts, 11765 in all, are:
+= -- 1049
+> -- 863
+< -- 14
++ -- 289
+- -- 270
+* -- 1022
+:= -- 1816
+add.period$ -- 83
+call.type$ -- 19
+change.case$ -- 147
+chr.to.int$ -- 19
+cite$ -- 38
+duplicate$ -- 462
+empty$ -- 790
+format.name$ -- 297
+if$ -- 2462
+int.to.chr$ -- 1
+int.to.str$ -- 1
+missing$ -- 18
+newline$ -- 128
+num.names$ -- 76
+pop$ -- 265
+preamble$ -- 1
+purify$ -- 128
+quote$ -- 0
+skip$ -- 425
+stack$ -- 0
+substring$ -- 386
+swap$ -- 88
+text.length$ -- 8
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 209
+warning$ -- 0
+while$ -- 84
+width$ -- 0
+write$ -- 307

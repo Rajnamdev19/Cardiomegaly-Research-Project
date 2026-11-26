@@ -1,0 +1,70 @@
+\relax 
+\citation{wang2017chestxray8,irvin2019chexpert}
+\citation{he2016resnet,tan2019efficientnet,sandler2018mobilenetv2}
+\citation{tajbakhsh2016cnn,shorten2019augmentation}
+\citation{yen2024cxr,chen2024prototype}
+\citation{szczepanski2022pother}
+\citation{guo2017calibration,vancalster2019calibration,delong1988roc,mcnemar1947sampling}
+\citation{guo2026cardiographformer}
+\citation{zenodoCardiomegaly}
+\citation{thiam2024cardiomegaly,zhu2025cad,yanar2025celm}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {II}Dataset and Study Design}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}Dataset and partitions}{2}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Image-level partition counts by operational directory label.}}{3}{}\protected@file@percent }
+\newlabel{tab:partitions}{{I}{3}{}{table.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Six-condition comparison and model roles}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {III}Methods}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Preprocessing and augmentation}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Architectures and training protocol}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Checkpoint selection and validation}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Frozen test evaluation and export correction}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-E}}Metrics and statistical analysis}{3}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Study workflow. The upper row shows the development and validation phase (Stages~1--12): dataset partitioning, six training conditions, two-phase transfer learning, validation-based checkpoint selection, and the Stage~12 checkpoint lock that formally gated test evaluation. The lower row shows the Stage~13 test evaluation: Attempt~01 generated predictions but had identifier collisions across class subdirectories; the deterministic offline correction changed only image identifiers while preserving all prediction values (\texttt  {non\_id\_cells\_changed~=~0}); Attempt~02 final analysis derived from the corrected exports. Patient-level independence and cross-partition overlap are unknown. Grad-CAM and Cardiac Attention Ratio (CAR) analyses were performed on the development-validation sample only as exploratory activation proxies and are not part of the held-out test evaluation.}}{4}{}\protected@file@percent }
+\newlabel{fig:workflow}{{1}{4}{}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-F}}Reproducibility}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Results}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Validation performance and calibration}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Comparative error analysis}{4}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Validation discrimination and fixed-threshold performance for all six conditions. Threshold is 0.5.}}{5}{}\protected@file@percent }
+\newlabel{tab:validation}{{II}{5}{}{table.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces ROC curves for all six conditions on the held-out test sample.}}{5}{}\protected@file@percent }
+\newlabel{fig:roc}{{2}{5}{}{figure.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Independent test performance}{5}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Ten-bin equal-width calibration reliability on the held-out test sample. Calibration is sample-specific.}}{5}{}\protected@file@percent }
+\newlabel{fig:calibration}{{3}{5}{}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}Paired test comparisons}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {V}Discussion}{5}{}\protected@file@percent }
+\citation{guo2026cardiographformer,zenodoCardiomegaly}
+\citation{thiam2024cardiomegaly,zhu2025cad,yanar2025celm}
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Stage 13 held-out test discrimination and fixed-threshold performance for all six frozen conditions.}}{6}{}\protected@file@percent }
+\newlabel{tab:test}{{III}{6}{}{table.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Stage 13 held-out test calibration metrics for all six frozen conditions.}}{6}{}\protected@file@percent }
+\newlabel{tab:test-calibration}{{IV}{6}{}{table.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Stage 13 paired architecture comparisons. Adjusted $p$-values are Bonferroni-corrected: $p_{\mathrm  {adj}} = \min (1,\, 6 \times p_{\mathrm  {raw}})$. The significance criterion is $p_{\mathrm  {adj}} < 0.05$ (equivalent to $p_{\mathrm  {raw}} < 0.008\overline  {3}$). A-only/B-only are discordant pairs correctly classified by A but not B / correctly classified by B but not A.}}{6}{}\protected@file@percent }
+\newlabel{tab:paired}{{V}{6}{}{table.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Limitations}{6}{}\protected@file@percent }
+\bibstyle{IEEEtran}
+\bibdata{references}
+\bibcite{wang2017chestxray8}{1}
+\bibcite{irvin2019chexpert}{2}
+\bibcite{he2016resnet}{3}
+\bibcite{tan2019efficientnet}{4}
+\bibcite{sandler2018mobilenetv2}{5}
+\bibcite{tajbakhsh2016cnn}{6}
+\bibcite{shorten2019augmentation}{7}
+\bibcite{yen2024cxr}{8}
+\bibcite{chen2024prototype}{9}
+\bibcite{szczepanski2022pother}{10}
+\bibcite{guo2017calibration}{11}
+\bibcite{vancalster2019calibration}{12}
+\bibcite{delong1988roc}{13}
+\bibcite{mcnemar1947sampling}{14}
+\bibcite{guo2026cardiographformer}{15}
+\bibcite{zenodoCardiomegaly}{16}
+\bibcite{thiam2024cardiomegaly}{17}
+\bibcite{zhu2025cad}{18}
+\bibcite{yanar2025celm}{19}
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Conclusion}{7}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{References}{7}{}\protected@file@percent }
+\gdef \@abspage@last{7}

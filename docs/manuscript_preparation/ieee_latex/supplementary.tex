@@ -1,0 +1,289 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{amsmath}
+
+\title{Supplementary Material for\\Architecture and Horizontal-Flip Comparisons for Binary Chest-Radiograph Classification}
+\author{}
+
+\begin{document}
+\maketitle
+
+\section{Experiment identities and checkpoint provenance}
+All six archived experiments used seed 42, batch size 32, the shared preprocessing and two-phase training schedule described in the main manuscript, and 15 recorded training-history entries. The following SHA-256 values are the checkpoint identities recorded in the experiment provenance and lock; they are reproduced as archival identifiers and were not recalculated for manuscript preparation.
+
+\begin{table*}[t]
+\centering
+\caption{Six archived experiments and recorded best-checkpoint SHA-256 values.}
+\label{tab:s1-checkpoints}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lll p{8.8cm}}
+\hline
+Experiment ID & Architecture & Flip & Recorded \texttt{best\_overall.pth} SHA-256\\
+\hline
+\texttt{resnet18\_no\_flip\_84379f5ec71e} & ResNet18 & No & \texttt{0994f13ff50e230ed0f042b0fe5f67394b33d58b926e45b8737d9bfe189f1c48}\\
+\texttt{resnet18\_horizontal\_flip\_06a436565256} & ResNet18 & Yes & \texttt{fc6a34320c80f21daf35565530101efeed9b5267f6e7a9ea8e37e56aee518998}\\
+\texttt{efficientnet\_b0\_no\_flip\_172a343a928e} & EfficientNet-B0 & No & \texttt{1b0a46b4db8eda4b01619215baa4ef8cfd6f75c211e1ea203cb8f2eec8e2071d}\\
+\texttt{efficientnet\_b0\_horizontal\_flip\_6a975bd7d674} & EfficientNet-B0 & Yes & \texttt{b2e48ada981ee95a57c69093036e6ba72d19a80a09e388bfc3c2bc8bba57d3e6}\\
+\texttt{mobilenet\_v2\_no\_flip\_42c7dd238088} & MobileNetV2 & No & \texttt{dee7bf8508e7fe67824e4c74b100cbd5e9b9242dc586a8d61dcd743209e97a96}\\
+\texttt{mobilenet\_v2\_horizontal\_flip\_98e1f9823674} & MobileNetV2 & Yes & \texttt{aaae3fee9efdd06caa197f26bc85a475f1e99f67608c5b365c85f4654de3a168}\\
+\hline
+\end{tabular}
+\end{table*}
+
+All six run provenance records bind source-package manifest SHA-256 \texttt{60aae9e07cfd75a42bf6d176dc111735a50ee85a41dea3fe8492389a11550423}. The manifest records base Git revision \texttt{862b348bd0123006a8977fa732a9ef9b67d1b305}; the revision field is metadata and does not establish byte-for-byte equivalence between the package and that revision. Archived environment metadata records Python 3.13.16, Torch 2.11.0+cu130, Torchvision 0.26.0+cu130, NumPy 2.1.3, Pillow 13.0.0, CUDA 13.0, and a Tesla T4 GPU.
+
+\section{Detailed training and preprocessing record}
+The input pipeline loaded configured native 128 $\times$ 128 grayscale PNGs, replicated the grayscale channel three times, converted to tensors, and applied ImageNet normalization with means $(0.485,0.456,0.406)$ and standard deviations $(0.229,0.224,0.225)$. Dimension mismatches were rejected; no resize was applied. Training used rotation up to $\pm 10^\circ$ and Torchvision brightness/contrast jitter with delta 0.1. The flip condition added random horizontal flip with probability 0.5. No vertical flip or hue transform was used. Evaluation used deterministic preprocessing.
+
+The classification head produced one logit and training used unweighted binary cross-entropy with logits. Phase one froze the backbone and trained the head for three epochs with Adam at learning rate 0.001. Phase two unfroze the final feature modules and classifier and trained for 12 additional epochs with a fresh Adam optimizer at learning rate 0.0001. The phase-two ReduceLROnPlateau scheduler monitored validation loss with mode \texttt{min}, factor 0.5, patience 3, relative threshold 0.0001, cooldown 0, minimum learning rate $10^{-7}$, and epsilon $10^{-8}$. Validation ROC-AUC selected the checkpoint; validation loss broke exact ties. The approved decision threshold was 0.5. Each condition was run once at seed 42.
+
+During training, the model wrapper keeps BatchNorm layers whose parameters are frozen in evaluation mode. BatchNorm layers in unfrozen modules remain trainable, consistent with the parameter trainability configured for those modules.
+
+\begin{table}[t]
+\centering
+\caption{Architecture-specific trainable feature modules in phase two.}
+\label{tab:s2-unfreezing}
+\footnotesize
+\begin{tabular}{ll}
+\hline
+Architecture & Unfrozen feature modules\\
+\hline
+ResNet18 & \texttt{layer4}\\
+EfficientNet-B0 & \texttt{features.7}, \texttt{features.8}\\
+MobileNetV2 & \texttt{features.17}, \texttt{features.18}\\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Validation calibration}
+\begin{table*}[t]
+\centering
+\caption{Validation calibration metrics for all six selected checkpoints. Validation informed checkpoint selection; these results are exploratory and selection-affected.}
+\label{tab:s3-validation-calibration}
+\footnotesize
+\begin{tabular}{lrrrrr}
+\hline
+Architecture and condition & ECE & MCE & Calibration slope & Brier & Log loss\\
+\hline
+ResNet18, no flip & 0.173038 & 0.366023 & 0.296060 & 0.204206 & 0.807379\\
+ResNet18, flip & 0.151327 & 0.265043 & 0.368833 & 0.203316 & 0.713968\\
+EfficientNet-B0, no flip & 0.045812 & 0.094716 & 0.860659 & 0.184413 & 0.553108\\
+EfficientNet-B0, flip & 0.066807 & 0.151436 & 0.755184 & 0.185288 & 0.560046\\
+MobileNetV2, no flip & 0.054160 & 0.106051 & 0.751810 & 0.188141 & 0.559467\\
+MobileNetV2, flip & 0.054928 & 0.138764 & 0.900294 & 0.189367 & 0.560145\\
+\hline
+\end{tabular}
+\end{table*}
+
+\section{Validation comparative error analysis}
+The Stage 10 analysis used 444 development-validation images, threshold 0.5, and the six recorded prediction sets. It was descriptive: no threshold optimization, hypothesis tests, p-values, or significance claims were used. A binary prediction disagreement means that the six predictions were not all identical. A high-confidence wrong-class model-image record means the incorrect predicted class had probability at least 0.90: a false negative had positive probability at most 0.10, and a false positive had positive probability at least 0.90. These definitions refer to images and model-image records, not independent patients.
+
+\begin{table*}[t]
+\centering
+\caption{Stage 10 per-model validation error counts at threshold 0.5.}
+\label{tab:s4-error-model}
+\footnotesize
+\begin{tabular}{lrrrrrrrr}
+\hline
+Architecture and condition & TP & TN & FP & FN & Error count & Error rate & Sensitivity & Specificity\\
+\hline
+ResNet18, no flip & 169 & 160 & 62 & 53 & 115 & 0.259009 & 0.761261 & 0.720721\\
+ResNet18, flip & 170 & 151 & 71 & 52 & 123 & 0.277027 & 0.765766 & 0.680180\\
+EfficientNet-B0, no flip & 170 & 152 & 70 & 52 & 122 & 0.274775 & 0.765766 & 0.684685\\
+EfficientNet-B0, flip & 155 & 170 & 52 & 67 & 119 & 0.268018 & 0.698198 & 0.765766\\
+MobileNetV2, no flip & 154 & 163 & 59 & 68 & 127 & 0.286036 & 0.693694 & 0.734234\\
+MobileNetV2, flip & 163 & 157 & 65 & 59 & 124 & 0.279279 & 0.734234 & 0.707207\\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Across-model Stage 10 descriptive counts.}
+\label{tab:s5-error-overlap}
+\footnotesize
+\begin{tabular}{lr}
+\hline
+Definition & Count\\
+\hline
+Misclassified by all six models & 30\\
+Misclassified by at least five models & 59\\
+Misclassified by exactly one model & 47\\
+Unanimous binary prediction across models & 242\\
+Any binary prediction disagreement & 202\\
+High-confidence wrong-class model-image records & 135\\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Validation paired statistical results}
+The frozen validation plan used three architecture pairs within each flip condition, paired DeLong tests for ROC-AUC, two-sided exact McNemar tests for thresholded correctness, and Bonferroni adjustment ($p_{\mathrm{adj}} = \min(1,\,6 \times p_{\mathrm{raw}})$; criterion $p_{\mathrm{adj}} < 0.05$) per six-comparison test family. None passed the corrected criterion.
+
+\begin{table*}[t]
+\centering
+\caption{Validation paired tests.}
+\label{tab:s6-validation-tests}
+\footnotesize
+\begin{tabular}{llrrrr}
+\hline
+Condition & Pair & DeLong raw $p$ & DeLong adjusted $p$ & McNemar raw $p$ & McNemar adjusted $p$\\
+\hline
+No flip & ResNet18--EfficientNet-B0 & 0.171990 & 1.000000 & 0.550709 & 1.000000\\
+No flip & ResNet18--MobileNetV2 & 0.096314 & 0.577887 & 0.256442 & 1.000000\\
+No flip & EfficientNet-B0--MobileNetV2 & 0.836122 & 1.000000 & 0.706882 & 1.000000\\
+Flip & ResNet18--EfficientNet-B0 & 0.689427 & 1.000000 & 0.766604 & 1.000000\\
+Flip & ResNet18--MobileNetV2 & 0.319163 & 1.000000 & 1.000000 & 1.000000\\
+Flip & EfficientNet-B0--MobileNetV2 & 0.521844 & 1.000000 & 0.706882 & 1.000000\\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Validation paired bootstrap 95\% intervals for architecture differences.}
+\label{tab:s7-validation-intervals}
+\footnotesize
+\begin{tabular}{llrr}
+\hline
+Condition & Pair (A$-$B) & ROC-AUC difference CI & Accuracy difference CI\\
+\hline
+No flip & ResNet18--EfficientNet-B0 & $[-0.009118,0.067195]$ & $[-0.027027,0.060811]$\\
+No flip & ResNet18--MobileNetV2 & $[-0.006699,0.070031]$ & $[-0.015766,0.069820]$\\
+No flip & EfficientNet-B0--MobileNetV2 & $[-0.033994,0.042102]$ & $[-0.038288,0.058559]$\\
+Flip & ResNet18--EfficientNet-B0 & $[-0.029864,0.046580]$ & $[-0.051802,0.033784]$\\
+Flip & ResNet18--MobileNetV2 & $[-0.016840,0.059781]$ & $[-0.042793,0.047297]$\\
+Flip & EfficientNet-B0--MobileNetV2 & $[-0.022986,0.050171]$ & $[-0.033784,0.058559]$\\
+\hline
+\end{tabular}
+\end{table*}
+
+Intervals are unadjusted paired percentile intervals from 2,000 image-level bootstrap resamples with seed 42. All 12 paired ROC-AUC and accuracy difference intervals include zero.
+
+\section{Stage 13 confusion counts and individual intervals}
+\begin{table*}[t]
+\centering
+\caption{Stage 13 confusion counts for all six frozen test conditions at threshold 0.5.}
+\label{tab:s8-confusion}
+\footnotesize
+\begin{tabular}{lrrrr}
+\hline
+Architecture and condition & TN & FP & FN & TP\\
+\hline
+ResNet18, no flip & 369 & 188 & 123 & 434\\
+ResNet18, flip & 392 & 165 & 125 & 432\\
+EfficientNet-B0, no flip & 374 & 183 & 138 & 419\\
+EfficientNet-B0, flip & 419 & 138 & 185 & 372\\
+MobileNetV2, no flip & 381 & 176 & 157 & 400\\
+MobileNetV2, flip & 379 & 178 & 155 & 402\\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Stage 13 unadjusted 95\% image-level percentile bootstrap intervals for individual metrics (2,000 resamples, seed 42).}
+\label{tab:s9-test-intervals}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\hline
+Architecture and condition & ROC-AUC & AP & Accuracy & F1\\
+\hline
+ResNet18, no flip & [0.789664, 0.838603] & [0.778953, 0.844713] & [0.694794, 0.748654] & [0.707612, 0.765046]\\
+ResNet18, flip & [0.789216, 0.836664] & [0.774402, 0.840155] & [0.714542, 0.764811] & [0.720484, 0.776042]\\
+EfficientNet-B0, no flip & [0.760592, 0.811972] & [0.728061, 0.803427] & [0.684897, 0.736984] & [0.692375, 0.750000]\\
+EfficientNet-B0, flip & [0.757466, 0.810696] & [0.725469, 0.802663] & [0.682226, 0.736984] & [0.664830, 0.728070]\\
+MobileNetV2, no flip & [0.754125, 0.806157] & [0.735303, 0.805223] & [0.675045, 0.727110] & [0.676716, 0.734089]\\
+MobileNetV2, flip & [0.739309, 0.792023] & [0.719561, 0.792972] & [0.675045, 0.727110] & [0.676389, 0.735418]\\
+\hline
+\end{tabular}
+\end{table*}
+
+Intervals are unadjusted ordinary image-level percentile intervals. They do not account for possible within-patient dependence or between-seed variability. The EfficientNet-B0/no-flip AP upper endpoint is 0.803427 at six decimal places, using the source value 0.8034274028540531.
+
+\section{Stage 13 paired test statistics}
+\begin{table*}[t]
+\centering
+\caption{Stage 13 paired DeLong and exact McNemar statistics. Adjusted $p$-values are Bonferroni-corrected: $p_{\mathrm{adj}} = \min(1,\,6 \times p_{\mathrm{raw}})$. The significance criterion is $p_{\mathrm{adj}} < 0.05$ (equivalent to $p_{\mathrm{raw}} < 0.008\overline{3}$).}
+\label{tab:s10-test-tests}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrrrr}
+\hline
+Condition & Pair & AUC diff. & DeLong raw $p$ & DeLong adj. $p$ & McNemar A/B & McNemar raw $p$ & McNemar adj. $p$\\
+\hline
+No flip & ResNet18--EfficientNet-B0 & 0.027404 & 0.036200 & 0.217201 & 162/152 & 0.611594 & 1.000000\\
+No flip & ResNet18--MobileNetV2 & 0.033644 & 0.006809 & 0.040853 & 151/129 & 0.209405 & 1.000000\\
+No flip & EfficientNet-B0--MobileNetV2 & 0.006240 & 0.632082 & 1.000000 & 147/135 & 0.512513 & 1.000000\\
+Flip & ResNet18--EfficientNet-B0 & 0.028835 & 0.024015 & 0.144092 & 163/130 & 0.061374 & 0.368245\\
+Flip & ResNet18--MobileNetV2 & 0.046795 & 0.000273 & 0.001639 & 156/113 & 0.010311 & 0.061864\\
+Flip & EfficientNet-B0--MobileNetV2 & 0.017960 & 0.155178 & 0.931066 & 138/128 & 0.581151 & 1.000000\\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Stage 13 paired image-level bootstrap intervals for architecture differences (2,000 resamples, seed 42).}
+\label{tab:s11-paired-intervals}
+\footnotesize
+\begin{tabular}{llrrrr}
+\hline
+Condition & Pair (A$-$B) & ROC-AUC difference & 95\% CI & Accuracy difference & 95\% CI\\
+\hline
+No flip & ResNet18--EfficientNet-B0 & 0.027404 & [0.002029, 0.053119] & 0.008977 & [-0.021544, 0.039520]\\
+No flip & ResNet18--MobileNetV2 & 0.033644 & [0.009550, 0.057748] & 0.019749 & [-0.010772, 0.050270]\\
+No flip & EfficientNet-B0--MobileNetV2 & 0.006240 & [-0.019716, 0.031023] & 0.010772 & [-0.019749, 0.040417]\\
+Flip & ResNet18--EfficientNet-B0 & 0.028835 & [0.004149, 0.054179] & 0.029623 & [-0.000920, 0.058348]\\
+Flip & ResNet18--MobileNetV2 & 0.046795 & [0.022894, 0.072640] & 0.038600 & [0.009874, 0.066450]\\
+Flip & EfficientNet-B0--MobileNetV2 & 0.017960 & [-0.006692, 0.041097] & 0.008977 & [-0.019771, 0.036804]\\
+\hline
+\end{tabular}
+\end{table*}
+
+These intervals are unadjusted estimation intervals. The prespecified inferential conclusions use the corrected DeLong and McNemar tests, not whether an unadjusted bootstrap interval excludes zero.
+
+\section{Stage 13 evaluation chronology and integrity}
+The approved evaluation loaded each of the six frozen checkpoints once to generate the initial predictions. The initial exports had 1,114 rows but only 557 unique filename-stem identifiers because names were reused across class directories. The attempt was retained. A deterministic offline mapping from manifest relative paths to canonical image IDs then changed only the identifier column in new exports. The corrected exports passed recorded row-count, uniqueness, manifest membership, label/order, and prediction-value preservation checks. Stage 13 analysis used those corrected exports; it did not load checkpoints or access image pixels, and no second inference was run. The balanced test partition is an image-level held-out sample, not evidence of patient independence, external validation, clinical validation, or natural-prevalence performance.
+
+\section{Precision-recall curves and confusion matrices}
+Figure~\ref{fig:s-prc} shows precision-recall curves for all six conditions on the held-out test sample. Because the test partition is balanced (557 images per operational label), the no-skill baseline is 0.5; curves are not estimates at natural clinical prevalence. Figures~\ref{fig:s-cm-nf} and~\ref{fig:s-cm-fl} show the six confusion matrices at threshold 0.5, arranged by augmentation condition. Confusion counts for each condition are also tabulated in Table~\ref{tab:s8-confusion}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/latex/precision_recall_curves.pdf}
+\caption{Held-out test precision-recall curves for all six conditions. The balanced test partition (557 per label) gives a no-skill baseline of 0.5. Curves summarize ranking performance and are not estimates at natural clinical prevalence.}
+\label{fig:s-prc}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\begin{tabular}{ccc}
+\includegraphics[width=0.31\textwidth]{figures/latex/confusion_resnet18_no_flip.pdf} &
+\includegraphics[width=0.31\textwidth]{figures/latex/confusion_efficientnet_b0_no_flip.pdf} &
+\includegraphics[width=0.31\textwidth]{figures/latex/confusion_mobilenet_v2_no_flip.pdf}
+\end{tabular}
+\caption{Confusion matrices for the three no-flip conditions on the held-out test sample at threshold 0.5. Left: ResNet18. Centre: EfficientNet-B0. Right: MobileNetV2. Rows are true operational labels (\texttt{true}/\texttt{false}); columns are predicted labels. The \texttt{false} and \texttt{true} labels are directory labels, not independently adjudicated clinical diagnoses.}
+\label{fig:s-cm-nf}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\begin{tabular}{ccc}
+\includegraphics[width=0.31\textwidth]{figures/latex/confusion_resnet18_horizontal_flip.pdf} &
+\includegraphics[width=0.31\textwidth]{figures/latex/confusion_efficientnet_b0_horizontal_flip.pdf} &
+\includegraphics[width=0.31\textwidth]{figures/latex/confusion_mobilenet_v2_horizontal_flip.pdf}
+\end{tabular}
+\caption{Confusion matrices for the three horizontal-flip conditions on the held-out test sample at threshold 0.5. Left: ResNet18. Centre: EfficientNet-B0. Right: MobileNetV2. Rows are true operational labels; columns are predicted labels. Labels are not independently adjudicated clinical diagnoses.}
+\label{fig:s-cm-fl}
+\end{figure*}
+
+\section{Exploratory validation-phase activation analyses}
+During validation-phase development only, Gradient-weighted Class Activation Mapping (Grad-CAM) was applied to the development-validation images to generate gradient-weighted activation overlays from the final convolutional layer. A Cardiac Attention Ratio (CAR) was computed as the mean Grad-CAM activation inside a fixed elliptical region-of-interest (ROI; center~0.50, 0.58; radii~0.28, 0.32 in fractional coordinates) divided by the global mean activation: $\mathrm{CAR} = \bar{A}_{\mathrm{ROI}} / \bar{A}_{\mathrm{global}}$. The ROI is a single fixed geometric ellipse; it does not adapt to individual anatomy and is not an anatomical cardiac segmentation. The ellipse geometry received verbal approval (researcher-reported; no written documentation of reviewer identity, qualifications, or reviewed-image IDs). These analyses were performed only on the 444-image development-validation partition and are exploratory activation proxies for internal development review. They were not evaluated on the held-out test partition. No CAR ranking is interpreted as a clinically meaningful measure of cardiac region attention, anatomical accuracy, or diagnostic effectiveness.
+
+\end{document}

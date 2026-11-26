@@ -1,38 +1,44 @@
-# IEEE conference LaTeX project
+# IEEE conference manuscript
 
-## Project structure
+## Files
 
-- `main.tex` - IEEEtran conference paper converted from the complete manuscript draft.
-- `references.bib` - BibTeX records for all 19 cited sources.
-- `figures/` - copies of 14 available approved project plots; the original SVG and PNG files are unchanged.
-- `figures/latex/` - vector-preserving PDF conversions of all nine SVG plots, used by `main.tex`.
-- `ieee_compile_check.md` - current validation and compilation status.
+- `main.tex` is the rewritten IEEEtran conference manuscript and the authoritative paper source for Stage 14.
+- `supplementary.tex` is the standalone supplementary-material source. It contains detailed interval tables, paired statistical results, Stage 10 error-analysis definitions and counts, confusion counts, and checkpoint/run provenance.
+- `references.bib` preserves the existing 19 bibliography records.
+- `figures/latex/` contains the existing vector PDF result plots used by the paper. `main.tex` uses the workflow, ROC, and calibration figures; detailed plots, confusion matrices, and precision-recall curves are used in the supplement.
+- `generate_study_workflow.py` is the source for the publication-quality workflow PDF and SVG.
+- `../manuscript_draft.md` is the historical Markdown draft; manuscript revisions are tracked in it separately from the authoritative TeX sources.
 
-The workflow figure is unavailable in the project artifacts and is represented by a clearly labelled placeholder in the paper. No figure was fabricated.
+The study-workflow vector figure is generated from the local manuscript source and is not fabricated from held-out images or analysis outputs. Author identities and institutional, ethics, privacy, funding, conflict, availability, contribution, and acknowledgment statements remain explicit inputs for the authors.
 
-The SVG-to-PDF figures were converted with `svglib` and ReportLab using vector drawing operations and the installed Arial font. The PDF files are separate from the original SVGs; no plot labels, data, or captions were edited.
+## Compile
 
-## Compile with pdfLaTeX and BibTeX
-
-The source uses the official `IEEEtran` class with `\documentclass[conference]{IEEEtran}`. Install a LaTeX distribution that includes IEEEtran and BibTeX. The figures are included as PDF/PNG files using `graphicx`; no SVG package, Inkscape, or shell escape is required. From this directory run:
+From this directory, compile the paper and supplement independently with an IEEEtran-capable LaTeX distribution:
 
 ```text
 pdflatex main.tex
 bibtex main
 pdflatex main.tex
 pdflatex main.tex
+
+pdflatex supplementary.tex
+pdflatex supplementary.tex
 ```
 
-## Required packages/tools
+Required components include IEEEtran, BibTeX, and the LaTeX packages loaded in each source. Figures are existing PDF assets; SVG conversion, shell escape, training, inference, and evaluation are not required. To regenerate only the workflow vector figure, run:
 
-- IEEEtran class (included in TeX Live/MiKTeX distributions)
-- `cite`, `graphicx`, `subfig`, `url`, `microtype`, `array`, `amsmath`
-- BibTeX
+```text
+python generate_study_workflow.py
+```
 
-SVG conversion was performed during project preparation and is not required to compile the LaTeX project.
+## Overleaf settings
 
-## Unresolved author inputs
+- Upload `overleaf_submission.zip` as a new Overleaf project, or upload its contents while preserving the directory structure.
+- Set `main.tex` as the main document and select pdfLaTeX as the compiler.
+- The main paper uses BibTeX with `IEEEtran` bibliography style and `references.bib`. Overleaf's automatic bibliography processing may be used; if configuring it explicitly, select BibTeX for `main`.
+- To build the supplementary material separately, select `supplementary.tex` as the main document. It has no bibliography and does not require a BibTeX run.
+- Keep the `figures/latex/` directory intact; `main.tex` references the workflow, ROC, and calibration PDFs by relative path.
 
-Author names and affiliations, corresponding-author identity/contact, funding, conflicts of interest, ethics/data-use and privacy determinations, data access/availability, code/artifact release scope, author contributions, and acknowledgments remain placeholders where applicable. These are not assertions of approval, authorization, funding status, or public availability.
+## Status
 
-The manuscript remains a draft and is not represented as accepted or ready for submission. The workflow figure placeholder requires an approved source workflow figure if one is to be included.
+Both manuscript PDFs compiled successfully and were visually inspected. Structural, citation-key, and referenced-asset checks are recorded in `ieee_compile_check.md`; author review remains required for final camera-ready float placement and scientific claims.

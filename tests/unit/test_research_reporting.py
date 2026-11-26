@@ -20,6 +20,7 @@ from cardiomegaly.evaluation.predictions import (
 from cardiomegaly.explainability.roi import (
     EllipseParameters,
     ROIConfiguration,
+    create_researcher_reported_verbal_approval,
     freeze_roi_configuration,
     save_roi_configuration,
 )
@@ -50,11 +51,17 @@ def _roi() -> ROIConfiguration:
 
 
 def _frozen_roi() -> ROIConfiguration:
+    configuration = _roi()
+    approval = create_researcher_reported_verbal_approval(
+        configuration,
+        record_entry_date="2026-01-02",
+    )
     return freeze_roi_configuration(
-        _roi(),
-        reviewed_image_ids=("reviewed-development-image",),
-        review_date="2026-01-02",
-        approved=True,
+        configuration,
+        approval_record=approval,
+        approval_record_reference="tests/approval.json",
+        expected_geometry_sha256=approval.approved_geometry_sha256,
+        expected_configuration_sha256=approval.approved_configuration_sha256,
     )
 
 
@@ -422,11 +429,18 @@ class ResearchReportTests(unittest.TestCase):
                 image_height=8,
                 epsilon=1e-8,
             )
+            other_approval = create_researcher_reported_verbal_approval(
+                other_candidate,
+                record_entry_date="2026-01-02",
+            )
             other_frozen = freeze_roi_configuration(
                 other_candidate,
-                reviewed_image_ids=("reviewed-development-image",),
-                review_date="2026-01-02",
-                approved=True,
+                approval_record=other_approval,
+                approval_record_reference="tests/other_approval.json",
+                expected_geometry_sha256=other_approval.approved_geometry_sha256,
+                expected_configuration_sha256=(
+                    other_approval.approved_configuration_sha256
+                ),
             )
             wrong_roi_path = save_roi_configuration(
                 other_frozen,

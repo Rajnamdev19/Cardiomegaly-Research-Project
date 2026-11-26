@@ -141,6 +141,11 @@ class CARRecord:
     roi_status: str
     experiment_identifier: str
     checkpoint_sha256: str
+    roi_geometry_sha256: str = ""
+    approval_record_sha256: str = ""
+    approval_record_reference: str = ""
+    partition: str = ""
+    split_manifest_sha256: str = ""
 
 
 @dataclass(frozen=True)
@@ -634,12 +639,27 @@ def mann_whitney_car_comparisons(
             raise ValueError("Unsupported CAR augmentation condition")
         if record.true_label not in (0, 1) or record.predicted_label not in (0, 1):
             raise ValueError("CAR record labels must be binary")
+        if record.partition and record.partition != "validation":
+            raise ValueError("CAR statistical analysis is validation-only")
         if not math.isfinite(record.car) or not 0 <= record.car <= 1:
             raise ValueError("CAR values must be finite and within [0, 1]")
+    for field_name in (
+        "roi_geometry_sha256",
+        "approval_record_sha256",
+        "approval_record_reference",
+        "partition",
+        "split_manifest_sha256",
+    ):
+        values = {getattr(record, field_name) for record in records}
+        if len(values) > 1:
+            raise ValueError(f"CAR records have inconsistent {field_name}")
+    no_flip = [record for record in records if record.augmentation == "no_flip"]
     for architecture in _ARCHITECTURES:
         experiment_id, checkpoint_sha256 = authorized_experiments[architecture]
         architecture_records = [
-            record for record in records if record.architecture == architecture
+            record
+            for record in no_flip
+            if record.architecture == architecture
         ]
         validate_car_prediction_alignment(
             architecture_records,
@@ -648,7 +668,6 @@ def mann_whitney_car_comparisons(
             checkpoint_sha256=checkpoint_sha256,
             roi_configuration_sha256=roi_configuration_sha256,
         )
-    no_flip = [record for record in records if record.augmentation == "no_flip"]
     corrected_alpha = alpha / _CAR_FAMILY_SIZE
     result: list[CARGroupComparison] = []
     for architecture in _ARCHITECTURES:
@@ -747,6 +766,8 @@ def validate_car_prediction_alignment(
             or car_record.roi_configuration_sha256 != roi_configuration_sha256
         ):
             raise ValueError("CAR ROI status or configuration hash mismatch")
+        if car_record.partition and car_record.partition != "validation":
+            raise ValueError("CAR prediction alignment is validation-only")
         prediction = predictions_by_id[car_record.image_id]
         if (
             car_record.true_label != prediction.true_label
@@ -800,6 +821,19 @@ def read_car_csv(
                         row.get("experiment_identifier") or ""
                     ).strip(),
                     checkpoint_sha256=(row.get("checkpoint_sha256") or "").strip(),
+                    roi_geometry_sha256=(
+                        row.get("roi_geometry_sha256") or ""
+                    ).strip(),
+                    approval_record_sha256=(
+                        row.get("approval_record_sha256") or ""
+                    ).strip(),
+                    approval_record_reference=(
+                        row.get("approval_record_reference") or ""
+                    ).strip(),
+                    partition=(row.get("partition") or "").strip(),
+                    split_manifest_sha256=(
+                        row.get("split_manifest_sha256") or ""
+                    ).strip(),
                 )
                 for row in rows
             )

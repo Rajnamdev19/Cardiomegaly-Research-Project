@@ -1,0 +1,45 @@
+\chapter{Stage-to-Evidence Index}
+\label{appendix-a}
+
+\label{md-a-stage-evidence-index}
+
+The stage numbering and completion status are taken from \texttt{RESEARCH\_\allowbreak{}LOG.\allowbreak{}md}. “Evidence” links identify primary records where present and narrative documentation otherwise. Historical engineering milestones are distinct.
+
+\noindent\footnotesize\textit{Source file:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}appendices/\allowbreak{}A\_\allowbreak{}stage\_\allowbreak{}evidence\_\allowbreak{}index.\allowbreak{}md}\par\normalsize
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.2540\linewidth}>{\raggedright\arraybackslash}p{0.1242\linewidth}>{\raggedright\arraybackslash}p{0.3746\linewidth}>{\raggedright\arraybackslash}p{0.2052\linewidth}}
+\caption{Stage-to-Evidence Index (source Markdown table)}\label{tab:md-a-stage-evidence-index-1}\\
+\hline \textbf{Stage} & \textbf{Status} & \textbf{Primary evidence paths} & \textbf{Main report location} \\ \hline
+\endfirsthead
+\multicolumn{4}{c}{\tablename\ \thetable{} -- continued}\\
+\hline \textbf{Stage} & \textbf{Status} & \textbf{Primary evidence paths} & \textbf{Main report location} \\ \hline
+\endhead
+\hline \multicolumn{4}{r}{Continued on next page}\\
+\endfoot
+\hline
+\endlastfoot
+1. Dataset preparation and research setup & Complete & \texttt{results/\allowbreak{}data\_\allowbreak{}audit/\allowbreak{}milestone2-\allowbreak{}final/\allowbreak{}audit\_\allowbreak{}report.\allowbreak{}json}; \texttt{results/\allowbreak{}data\_\allowbreak{}audit/\allowbreak{}milestone2-\allowbreak{}final/\allowbreak{}image\_\allowbreak{}manifest.\allowbreak{}csv}; \texttt{data/\allowbreak{}manifests/\allowbreak{}split\_\allowbreak{}manifest.\allowbreak{}csv}; \texttt{results/\allowbreak{}reports/\allowbreak{}split\_\allowbreak{}integrity\_\allowbreak{}report.\allowbreak{}json} & Chapters 4, 6 \\ \hline
+2. Model development & Complete & \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}models/\allowbreak{}}; \texttt{docs/\allowbreak{}architecture.\allowbreak{}md}; model tests & Chapters 4, 7 \\ \hline
+3. Model training & Complete & Six ZIP archives in \texttt{cloud/\allowbreak{}kaggle/\allowbreak{}experiment\_\allowbreak{}exports/\allowbreak{}}; \texttt{analysis\_\allowbreak{}outputs/\allowbreak{}all\_\allowbreak{}training\_\allowbreak{}history.\allowbreak{}csv}; \texttt{analysis\_\allowbreak{}outputs/\allowbreak{}consolidated\_\allowbreak{}experiment\_\allowbreak{}results.\allowbreak{}csv} & Chapters 4, 8, 9; Appendix B \\ \hline
+4. Reproducibility and checkpoint verification & Complete & \texttt{cloud/\allowbreak{}kaggle/\allowbreak{}private\_\allowbreak{}upload/\allowbreak{}source\_\allowbreak{}package/\allowbreak{}source\_\allowbreak{}manifest.\allowbreak{}json}; each run \texttt{artifact\_\allowbreak{}provenance.\allowbreak{}json}; compatibility workflow source and historical PASS record & Chapters 4, 14; Appendix E \\ \hline
+5. Validation inference & Complete & \texttt{validation\_\allowbreak{}outputs/\allowbreak{}backups/\allowbreak{}validation\_\allowbreak{}predictions\_\allowbreak{}backup.\allowbreak{}zip}; validation analysis bundle; inference runner and metadata & Chapters 4, 10 \\ \hline
+6. Prediction verification & Complete & Validation inference metadata and verification report in archived bundle; \texttt{RESEARCH\_\allowbreak{}LOG.\allowbreak{}md} Stage 6 & Chapters 4, 10 \\ \hline
+7. Performance evaluation & Complete & Validation \texttt{validation\_\allowbreak{}model\_\allowbreak{}metrics.\allowbreak{}csv}, \texttt{validation\_\allowbreak{}confusion\_\allowbreak{}matrices.\allowbreak{}csv}, report and prediction archives & Chapters 4, 10; Appendix C \\ \hline
+8. Calibration analysis & Complete & \texttt{validation\_\allowbreak{}calibration\_\allowbreak{}backup.\allowbreak{}zip}: metrics, bins, report, metadata and figure & Chapters 4, 10; Appendix C \\ \hline
+9. Prediction and analysis backups & Complete & Five validation ZIPs and \texttt{stage13\_\allowbreak{}independent\_\allowbreak{}test\_\allowbreak{}evaluation\_\allowbreak{}backup.\allowbreak{}zip}; archive integrity record in \texttt{RESEARCH\_\allowbreak{}LOG.\allowbreak{}md} & Chapters 4, 14; Appendix E \\ \hline
+10. Comparative error analysis & Complete & \texttt{validation\_\allowbreak{}error\_\allowbreak{}analysis\_\allowbreak{}backup.\allowbreak{}zip}: aggregate report/metadata/tables/plots & Chapters 4, 11; Appendix C \\ \hline
+11. Statistical comparative analysis & Complete & \texttt{validation\_\allowbreak{}statistical\_\allowbreak{}backup.\allowbreak{}zip}; \texttt{docs/\allowbreak{}validation\_\allowbreak{}statistical\_\allowbreak{}analysis\_\allowbreak{}plan.\allowbreak{}md}; statistical code & Chapters 4, 11; Appendix D \\ \hline
+12. Final model-selection decision & Complete & \texttt{MODEL\_\allowbreak{}SELECTION\_\allowbreak{}DECISION.\allowbreak{}md}; \texttt{RESEARCH\_\allowbreak{}LOG.\allowbreak{}md} Stage 12 & Chapters 4, 12 \\ \hline
+13. Independent test evaluation & Complete & lock/\allowbreak{}authorization; Attempt 01/\allowbreak{}02 directories; analysis metadata, output inventory, machine-readable outputs/\allowbreak{}report; consolidated backup ZIP & Chapters 4, 13; Appendices C--E \\ \hline
+14. Research paper preparation & In progress & \texttt{docs/\allowbreak{}manuscript\_\allowbreak{}preparation/\allowbreak{}}; this report directory; \texttt{RESEARCH\_\allowbreak{}LOG.\allowbreak{}md} Stage 14 & Chapters 1--16 \\ \hline
+\end{longtable}
+
+\section{Stage outputs versus verification}
+\label{md-a-stage-evidence-index-1}
+
+The ledger distinguishes producing an artifact from verifying it. For example, Stage 4 compatibility was load-only and did not run inference; Stage 13 did run authorized inference once. Stage 9 preservation includes owner-reported off-machine copying, which was not independently inspected in this workspace. The evidence register labels those boundaries.
+
+\section{Separate engineering milestone scheme}
+\label{md-a-stage-evidence-index-2}
+
+Engineering milestones 0--12 are listed in \texttt{docs/\allowbreak{}implementation\_\allowbreak{}plan.\allowbreak{}md} and historical \texttt{docs/\allowbreak{}PROJECT\_\allowbreak{}STATUS.\allowbreak{}md}; they are not appended to this stage table and do not change the fixed 14-stage roadmap.
+

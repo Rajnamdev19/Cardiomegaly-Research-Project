@@ -1,0 +1,73 @@
+\chapter{Checkpoint, Manifest, Archive and Stage 13 Provenance}
+\label{appendix-e}
+
+\label{md-e-provenance}
+
+\section{Dataset manifests and source package}
+\label{md-e-provenance-1}
+
+\noindent\footnotesize\textit{Source file:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}appendices/\allowbreak{}E\_\allowbreak{}provenance.\allowbreak{}md}\par\normalsize
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.2547\linewidth}>{\raggedright\arraybackslash}p{0.3487\linewidth}>{\raggedright\arraybackslash}p{0.3601\linewidth}}
+\caption{Dataset manifests and source package (source Markdown table)}\label{tab:md-e-provenance-1}\\
+\hline \textbf{Record} & \textbf{Path} & \textbf{Recorded value /\allowbreak{} role} \\ \hline
+\endfirsthead
+\multicolumn{3}{c}{\tablename\ \thetable{} -- continued}\\
+\hline \textbf{Record} & \textbf{Path} & \textbf{Recorded value /\allowbreak{} role} \\ \hline
+\endhead
+\hline \multicolumn{3}{r}{Continued on next page}\\
+\endfoot
+\hline
+\endlastfoot
+Audit JSON & \texttt{results/\allowbreak{}data\_\allowbreak{}audit/\allowbreak{}milestone2-\allowbreak{}final/\allowbreak{}audit\_\allowbreak{}report.\allowbreak{}json} & 5,552-image integrity summary \\ \hline
+Image manifest & \texttt{results/\allowbreak{}data\_\allowbreak{}audit/\allowbreak{}milestone2-\allowbreak{}final/\allowbreak{}image\_\allowbreak{}manifest.\allowbreak{}csv} & Per-image hashes/\allowbreak{}metadata \\ \hline
+Split manifest & \texttt{data/\allowbreak{}manifests/\allowbreak{}split\_\allowbreak{}manifest.\allowbreak{}csv} & Image-level train/\allowbreak{}validation/\allowbreak{}test assignment \\ \hline
+Source package manifest & \texttt{cloud/\allowbreak{}kaggle/\allowbreak{}private\_\allowbreak{}upload/\allowbreak{}source\_\allowbreak{}package/\allowbreak{}source\_\allowbreak{}manifest.\allowbreak{}json} & 77 listed files, configuration hash, Git revision field \\ \hline
+Source package \texttt{g\allowbreak{}i\allowbreak{}t\allowbreak{}\_\allowbreak{}c\allowbreak{}o\allowbreak{}m\allowbreak{}m\allowbreak{}i\allowbreak{}t} & Same & \texttt{8\allowbreak{}6\allowbreak{}2\allowbreak{}b\allowbreak{}3\allowbreak{}4\allowbreak{}8\allowbreak{}b\allowbreak{}d\allowbreak{}0\allowbreak{}1\allowbreak{}2\allowbreak{}3\allowbreak{}0\allowbreak{}0\allowbreak{}6\allowbreak{}a\allowbreak{}8\allowbreak{}9\allowbreak{}7\allowbreak{}7\allowbreak{}f\allowbreak{}a\allowbreak{}7\allowbreak{}3\allowbreak{}2\allowbreak{}a\allowbreak{}9\allowbreak{}e\allowbreak{}f\allowbreak{}9\allowbreak{}b\allowbreak{}6\allowbreak{}7\allowbreak{}d\allowbreak{}1\allowbreak{}b\allowbreak{}3\allowbreak{}0\allowbreak{}5} \\ \hline
+Training source-manifest SHA-256 & Run provenance /\allowbreak{} Stage 12 records & \texttt{6\allowbreak{}0\allowbreak{}a\allowbreak{}a\allowbreak{}e\allowbreak{}9\allowbreak{}e\allowbreak{}0\allowbreak{}7\allowbreak{}c\allowbreak{}f\allowbreak{}d\allowbreak{}7\allowbreak{}5\allowbreak{}a\allowbreak{}4\allowbreak{}2\allowbreak{}b\allowbreak{}f\allowbreak{}6\allowbreak{}d\allowbreak{}1\allowbreak{}7\allowbreak{}6\allowbreak{}d\allowbreak{}c\allowbreak{}1\allowbreak{}1\allowbreak{}1\allowbreak{}7\allowbreak{}3\allowbreak{}5\allowbreak{}a\allowbreak{}5\allowbreak{}0\allowbreak{}e\allowbreak{}e\allowbreak{}8\allowbreak{}5\allowbreak{}a\allowbreak{}4\allowbreak{}1\allowbreak{}d\allowbreak{}e\allowbreak{}a\allowbreak{}3\allowbreak{}f\allowbreak{}e\allowbreak{}8\allowbreak{}4\allowbreak{}9\allowbreak{}2\allowbreak{}3\allowbreak{}8\allowbreak{}9\allowbreak{}a\allowbreak{}1\allowbreak{}1\allowbreak{}5\allowbreak{}5\allowbreak{}0\allowbreak{}4\allowbreak{}2\allowbreak{}3} \\ \hline
+\end{longtable}
+
+The report did not rehash these source records. Local package inspection found five unmanifested \texttt{.\allowbreak{}pyc} files under package \texttt{\_\allowbreak{}\_\allowbreak{}p\allowbreak{}y\allowbreak{}c\allowbreak{}a\allowbreak{}c\allowbreak{}h\allowbreak{}e\allowbreak{}\_\allowbreak{}\_} directories. This unresolved exact-inventory discrepancy is recorded; no fix was applied.
+
+\section{Checkpoint identities}
+\label{md-e-provenance-2}
+
+The six \texttt{best\_\allowbreak{}overall.\allowbreak{}pth} hashes are recorded in the per-run \texttt{artifact\_\allowbreak{}provenance.\allowbreak{}json}, the experiment lock, and Appendix B. The local experiment ZIPs hold each selected checkpoint and run metadata. Stage 13 records that checkpoint hashes were verified immediately before load. This report does not bundle checkpoint files.
+
+\section{Stage 13 lock, authorization, and artifacts}
+\label{md-e-provenance-3}
+
+\noindent\footnotesize\textit{Source file:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}appendices/\allowbreak{}E\_\allowbreak{}provenance.\allowbreak{}md}\par\normalsize
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.2254\linewidth}>{\raggedright\arraybackslash}p{0.3973\linewidth}>{\raggedright\arraybackslash}p{0.3408\linewidth}}
+\caption{Stage 13 lock, authorization, and artifacts (source Markdown table)}\label{tab:md-e-provenance-2}\\
+\hline \textbf{Record} & \textbf{Path} & \textbf{Recorded SHA-256} \\ \hline
+\endfirsthead
+\multicolumn{3}{c}{\tablename\ \thetable{} -- continued}\\
+\hline \textbf{Record} & \textbf{Path} & \textbf{Recorded SHA-256} \\ \hline
+\endhead
+\hline \multicolumn{3}{r}{Continued on next page}\\
+\endfoot
+\hline
+\endlastfoot
+Experiment lock & \texttt{results/\allowbreak{}experiment\_\allowbreak{}lock.\allowbreak{}json} & \texttt{8\allowbreak{}a\allowbreak{}3\allowbreak{}5\allowbreak{}1\allowbreak{}7\allowbreak{}d\allowbreak{}2\allowbreak{}6\allowbreak{}c\allowbreak{}f\allowbreak{}e\allowbreak{}1\allowbreak{}0\allowbreak{}4\allowbreak{}d\allowbreak{}4\allowbreak{}4\allowbreak{}2\allowbreak{}e\allowbreak{}d\allowbreak{}d\allowbreak{}d\allowbreak{}2\allowbreak{}d\allowbreak{}0\allowbreak{}e\allowbreak{}f\allowbreak{}0\allowbreak{}a\allowbreak{}c\allowbreak{}6\allowbreak{}2\allowbreak{}5\allowbreak{}d\allowbreak{}7\allowbreak{}f\allowbreak{}0\allowbreak{}5\allowbreak{}1\allowbreak{}2\allowbreak{}b\allowbreak{}f\allowbreak{}4\allowbreak{}0\allowbreak{}4\allowbreak{}3\allowbreak{}a\allowbreak{}3\allowbreak{}3\allowbreak{}d\allowbreak{}3\allowbreak{}a\allowbreak{}d\allowbreak{}6\allowbreak{}b\allowbreak{}7\allowbreak{}2\allowbreak{}7\allowbreak{}d\allowbreak{}7\allowbreak{}2\allowbreak{}9\allowbreak{}b} \\ \hline
+Final-test authorization & \texttt{results/\allowbreak{}final\_\allowbreak{}test\_\allowbreak{}authorization.\allowbreak{}json} & \texttt{7\allowbreak{}d\allowbreak{}a\allowbreak{}7\allowbreak{}4\allowbreak{}1\allowbreak{}c\allowbreak{}0\allowbreak{}2\allowbreak{}a\allowbreak{}0\allowbreak{}1\allowbreak{}a\allowbreak{}2\allowbreak{}9\allowbreak{}5\allowbreak{}b\allowbreak{}8\allowbreak{}6\allowbreak{}8\allowbreak{}3\allowbreak{}2\allowbreak{}9\allowbreak{}a\allowbreak{}b\allowbreak{}9\allowbreak{}8\allowbreak{}8\allowbreak{}c\allowbreak{}6\allowbreak{}f\allowbreak{}a\allowbreak{}c\allowbreak{}5\allowbreak{}3\allowbreak{}b\allowbreak{}c\allowbreak{}9\allowbreak{}f\allowbreak{}2\allowbreak{}c\allowbreak{}5\allowbreak{}c\allowbreak{}c\allowbreak{}7\allowbreak{}f\allowbreak{}6\allowbreak{}a\allowbreak{}e\allowbreak{}d\allowbreak{}f\allowbreak{}4\allowbreak{}4\allowbreak{}7\allowbreak{}2\allowbreak{}f\allowbreak{}c\allowbreak{}b\allowbreak{}9\allowbreak{}9\allowbreak{}c\allowbreak{}e\allowbreak{}c\allowbreak{}e} \\ \hline
+Stage 13 report & \texttt{results/\allowbreak{}stage13\_\allowbreak{}independent\_\allowbreak{}test\_\allowbreak{}evaluation\_\allowbreak{}analysis/\allowbreak{}reports/\allowbreak{}stage13\_\allowbreak{}test\_\allowbreak{}evaluation\_\allowbreak{}report.\allowbreak{}md} & \texttt{8\allowbreak{}3\allowbreak{}4\allowbreak{}7\allowbreak{}e\allowbreak{}a\allowbreak{}6\allowbreak{}4\allowbreak{}7\allowbreak{}1\allowbreak{}8\allowbreak{}9\allowbreak{}5\allowbreak{}d\allowbreak{}0\allowbreak{}1\allowbreak{}a\allowbreak{}c\allowbreak{}c\allowbreak{}d\allowbreak{}d\allowbreak{}5\allowbreak{}b\allowbreak{}0\allowbreak{}3\allowbreak{}6\allowbreak{}7\allowbreak{}0\allowbreak{}f\allowbreak{}6\allowbreak{}b\allowbreak{}2\allowbreak{}f\allowbreak{}e\allowbreak{}b\allowbreak{}2\allowbreak{}8\allowbreak{}f\allowbreak{}8\allowbreak{}6\allowbreak{}4\allowbreak{}c\allowbreak{}1\allowbreak{}5\allowbreak{}f\allowbreak{}6\allowbreak{}0\allowbreak{}4\allowbreak{}3\allowbreak{}3\allowbreak{}c\allowbreak{}f\allowbreak{}6\allowbreak{}7\allowbreak{}8\allowbreak{}0\allowbreak{}5\allowbreak{}a\allowbreak{}b\allowbreak{}9\allowbreak{}b\allowbreak{}0\allowbreak{}d\allowbreak{}f} \\ \hline
+Analysis output inventory & \texttt{results/\allowbreak{}stage13\_\allowbreak{}independent\_\allowbreak{}test\_\allowbreak{}evaluation\_\allowbreak{}analysis/\allowbreak{}output\_\allowbreak{}inventory.\allowbreak{}json} & \texttt{e\allowbreak{}b\allowbreak{}f\allowbreak{}b\allowbreak{}d\allowbreak{}7\allowbreak{}f\allowbreak{}7\allowbreak{}8\allowbreak{}9\allowbreak{}7\allowbreak{}0\allowbreak{}5\allowbreak{}5\allowbreak{}4\allowbreak{}4\allowbreak{}4\allowbreak{}1\allowbreak{}7\allowbreak{}3\allowbreak{}2\allowbreak{}3\allowbreak{}e\allowbreak{}1\allowbreak{}2\allowbreak{}7\allowbreak{}6\allowbreak{}1\allowbreak{}0\allowbreak{}7\allowbreak{}b\allowbreak{}9\allowbreak{}e\allowbreak{}7\allowbreak{}1\allowbreak{}d\allowbreak{}8\allowbreak{}c\allowbreak{}d\allowbreak{}d\allowbreak{}2\allowbreak{}4\allowbreak{}d\allowbreak{}8\allowbreak{}a\allowbreak{}9\allowbreak{}0\allowbreak{}c\allowbreak{}b\allowbreak{}7\allowbreak{}b\allowbreak{}0\allowbreak{}1\allowbreak{}e\allowbreak{}3\allowbreak{}0\allowbreak{}1\allowbreak{}c\allowbreak{}f\allowbreak{}5\allowbreak{}2\allowbreak{}b\allowbreak{}8\allowbreak{}7} \\ \hline
+Attempt 02 validation report & \texttt{results/\allowbreak{}stage13\_\allowbreak{}independent\_\allowbreak{}test\_\allowbreak{}evaluation\_\allowbreak{}attempt\_\allowbreak{}02/\allowbreak{}validation\_\allowbreak{}report.\allowbreak{}json} & \texttt{c\allowbreak{}0\allowbreak{}d\allowbreak{}d\allowbreak{}8\allowbreak{}9\allowbreak{}2\allowbreak{}7\allowbreak{}7\allowbreak{}3\allowbreak{}e\allowbreak{}9\allowbreak{}1\allowbreak{}5\allowbreak{}3\allowbreak{}e\allowbreak{}0\allowbreak{}1\allowbreak{}e\allowbreak{}b\allowbreak{}b\allowbreak{}9\allowbreak{}7\allowbreak{}a\allowbreak{}6\allowbreak{}9\allowbreak{}6\allowbreak{}5\allowbreak{}7\allowbreak{}f\allowbreak{}9\allowbreak{}a\allowbreak{}5\allowbreak{}6\allowbreak{}b\allowbreak{}9\allowbreak{}f\allowbreak{}b\allowbreak{}6\allowbreak{}1\allowbreak{}3\allowbreak{}5\allowbreak{}3\allowbreak{}8\allowbreak{}3\allowbreak{}1\allowbreak{}5\allowbreak{}a\allowbreak{}5\allowbreak{}e\allowbreak{}f\allowbreak{}f\allowbreak{}0\allowbreak{}3\allowbreak{}e\allowbreak{}5\allowbreak{}6\allowbreak{}7\allowbreak{}b\allowbreak{}5\allowbreak{}7\allowbreak{}b\allowbreak{}7\allowbreak{}6} \\ \hline
+Attempt 02 inventory & \texttt{results/\allowbreak{}stage13\_\allowbreak{}independent\_\allowbreak{}test\_\allowbreak{}evaluation\_\allowbreak{}attempt\_\allowbreak{}02/\allowbreak{}output\_\allowbreak{}inventory.\allowbreak{}json} & \texttt{b\allowbreak{}4\allowbreak{}3\allowbreak{}f\allowbreak{}a\allowbreak{}0\allowbreak{}c\allowbreak{}4\allowbreak{}e\allowbreak{}f\allowbreak{}3\allowbreak{}5\allowbreak{}c\allowbreak{}a\allowbreak{}d\allowbreak{}9\allowbreak{}1\allowbreak{}f\allowbreak{}1\allowbreak{}1\allowbreak{}2\allowbreak{}7\allowbreak{}2\allowbreak{}9\allowbreak{}3\allowbreak{}7\allowbreak{}b\allowbreak{}0\allowbreak{}7\allowbreak{}3\allowbreak{}a\allowbreak{}3\allowbreak{}0\allowbreak{}1\allowbreak{}7\allowbreak{}2\allowbreak{}e\allowbreak{}7\allowbreak{}0\allowbreak{}9\allowbreak{}2\allowbreak{}a\allowbreak{}b\allowbreak{}2\allowbreak{}0\allowbreak{}a\allowbreak{}6\allowbreak{}b\allowbreak{}5\allowbreak{}4\allowbreak{}c\allowbreak{}c\allowbreak{}f\allowbreak{}f\allowbreak{}d\allowbreak{}e\allowbreak{}9\allowbreak{}2\allowbreak{}5\allowbreak{}9\allowbreak{}4\allowbreak{}9\allowbreak{}e\allowbreak{}b} \\ \hline
+Combined Stage 13 archive & \texttt{cloud/\allowbreak{}kaggle/\allowbreak{}validation\_\allowbreak{}outputs/\allowbreak{}backups/\allowbreak{}stage13\_\allowbreak{}independent\_\allowbreak{}test\_\allowbreak{}evaluation\_\allowbreak{}backup.\allowbreak{}zip} & \texttt{d\allowbreak{}e\allowbreak{}a\allowbreak{}d\allowbreak{}2\allowbreak{}b\allowbreak{}3\allowbreak{}5\allowbreak{}0\allowbreak{}a\allowbreak{}0\allowbreak{}1\allowbreak{}d\allowbreak{}6\allowbreak{}1\allowbreak{}5\allowbreak{}b\allowbreak{}5\allowbreak{}a\allowbreak{}7\allowbreak{}b\allowbreak{}3\allowbreak{}9\allowbreak{}c\allowbreak{}b\allowbreak{}f\allowbreak{}7\allowbreak{}3\allowbreak{}8\allowbreak{}0\allowbreak{}0\allowbreak{}e\allowbreak{}c\allowbreak{}f\allowbreak{}a\allowbreak{}c\allowbreak{}f\allowbreak{}8\allowbreak{}b\allowbreak{}2\allowbreak{}4\allowbreak{}2\allowbreak{}9\allowbreak{}a\allowbreak{}2\allowbreak{}b\allowbreak{}b\allowbreak{}9\allowbreak{}b\allowbreak{}c\allowbreak{}7\allowbreak{}a\allowbreak{}5\allowbreak{}f\allowbreak{}0\allowbreak{}2\allowbreak{}0\allowbreak{}c\allowbreak{}c\allowbreak{}e\allowbreak{}f\allowbreak{}4\allowbreak{}e\allowbreak{}9} \\ \hline
+\end{longtable}
+
+These values are transcribed from project records and earlier documented verification; this report does not recalculate SHA-256 values. The test lock/authorization are unsigned local controls, not cryptographic authentication.
+
+\section{Attempt chronology and source-output chain}
+\label{md-e-provenance-4}
+
+Frozen lock + approval + manifests + six hash-identified checkpoints → Attempt 01 predictions → manifest path-to-canonical-ID correction in Attempt 02 → metric/calibration/statistical/plot/report outputs → hash inventory and consolidated archive.
+
+Attempt 01 remains the inference-origin record. Attempt 02 preserves all non-ID prediction values and corrects IDs offline. Stage 13 analysis used Attempt 02; metadata says no images or checkpoints were accessed during analysis and no inference was performed during analysis. Raw prediction rows and held-out image contents are excluded from this report.
+
+\section{Limits on provenance}
+\label{md-e-provenance-5}
+
+Checksums establish byte identity relative to a trusted recorded digest, not author identity, dataset label validity, patient independence, or scientific truth. The local private source package revision is older than the current repository and includes five unmanifested bytecode files; do not claim exact current-source reproduction until resolved.
+

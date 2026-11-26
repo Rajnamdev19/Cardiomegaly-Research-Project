@@ -1,0 +1,137 @@
+\chapter{Validation Results}
+\label{md-10-validation-results}
+
+\section{Scope and selection effect}
+\label{md-10-validation-results-1}
+
+Validation contains 444 manifest-defined images, 222 per literal directory label. The same partition was used for model checkpoint selection by validation ROC-AUC. All validation performance and calibration results are therefore exploratory and selection-affected; they are not independent confirmation or final unbiased estimates.
+
+\section{Six-model performance}
+\label{md-10-validation-results-2}
+
+The exact copied aggregate table is \hyperref[tab:csv-validation_per_model_metrics]{validation\_per\_model\_metrics.csv}; confusion counts are in \hyperref[tab:csv-validation_confusion_matrices]{validation\_confusion\_matrices.csv}. The per-model rows include ROC-AUC, non-interpolated AP, accuracy, precision, sensitivity, specificity, F1, Brier score and log loss.
+
+\begin{landscape}
+\small
+\noindent\footnotesize\textit{Source file:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}chapters/\allowbreak{}10\_\allowbreak{}validation\_\allowbreak{}results.\allowbreak{}md}\par\normalsize
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.1548\linewidth}>{\raggedright\arraybackslash}p{0.0894\linewidth}>{\raggedright\arraybackslash}p{0.0894\linewidth}>{\raggedright\arraybackslash}p{0.0894\linewidth}>{\raggedright\arraybackslash}p{0.0948\linewidth}>{\raggedright\arraybackslash}p{0.1048\linewidth}>{\raggedright\arraybackslash}p{0.1048\linewidth}>{\raggedright\arraybackslash}p{0.0894\linewidth}>{\raggedright\arraybackslash}p{0.1139\linewidth}}
+\caption{Six-model performance (source Markdown table)}\label{tab:md-10-validation-results-1}\\
+\hline \textbf{Model /\allowbreak{} condition} & \textbf{ROC-AUC} & \textbf{AP} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Sensitivity} & \textbf{Specificity} & \textbf{F1} & \textbf{\texttt{TN/\allowbreak{}FP/\allowbreak{}FN/\allowbreak{}TP}} \\ \hline
+\endfirsthead
+\multicolumn{9}{c}{\tablename\ \thetable{} -- continued}\\
+\hline \textbf{Model /\allowbreak{} condition} & \textbf{ROC-AUC} & \textbf{AP} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Sensitivity} & \textbf{Specificity} & \textbf{F1} & \textbf{\texttt{TN/\allowbreak{}FP/\allowbreak{}FN/\allowbreak{}TP}} \\ \hline
+\endhead
+\hline \multicolumn{9}{r}{Continued on next page}\\
+\endfoot
+\hline
+\endlastfoot
+ResNet18, no flip & \texttt{0.\allowbreak{}824061} & \texttt{0.\allowbreak{}827209} & \texttt{0.\allowbreak{}740991} & \texttt{0.\allowbreak{}731602} & \texttt{0.\allowbreak{}761261} & \texttt{0.\allowbreak{}720721} & \texttt{0.\allowbreak{}746137} & \texttt{160/\allowbreak{}62/\allowbreak{}53/\allowbreak{}169} \\ \hline
+ResNet18, flip & \texttt{0.\allowbreak{}805495} & \texttt{0.\allowbreak{}803890} & \texttt{0.\allowbreak{}722973} & \texttt{0.\allowbreak{}705394} & \texttt{0.\allowbreak{}765766} & \texttt{0.\allowbreak{}680180} & \texttt{0.\allowbreak{}734341} & \texttt{151/\allowbreak{}71/\allowbreak{}52/\allowbreak{}170} \\ \hline
+EfficientNet-B0, no flip & \texttt{0.\allowbreak{}796486} & \texttt{0.\allowbreak{}770747} & \texttt{0.\allowbreak{}725225} & \texttt{0.\allowbreak{}708333} & \texttt{0.\allowbreak{}765766} & \texttt{0.\allowbreak{}684685} & \texttt{0.\allowbreak{}735931} & \texttt{152/\allowbreak{}70/\allowbreak{}52/\allowbreak{}170} \\ \hline
+EfficientNet-B0, flip & \texttt{0.\allowbreak{}797784} & \texttt{0.\allowbreak{}779046} & \texttt{0.\allowbreak{}731982} & \texttt{0.\allowbreak{}748792} & \texttt{0.\allowbreak{}698198} & \texttt{0.\allowbreak{}765766} & \texttt{0.\allowbreak{}722611} & \texttt{170/\allowbreak{}52/\allowbreak{}67/\allowbreak{}155} \\ \hline
+MobileNetV2, no flip & \texttt{0.\allowbreak{}792428} & \texttt{0.\allowbreak{}779210} & \texttt{0.\allowbreak{}713964} & \texttt{0.\allowbreak{}723005} & \texttt{0.\allowbreak{}693694} & \texttt{0.\allowbreak{}734234} & \texttt{0.\allowbreak{}708046} & \texttt{163/\allowbreak{}59/\allowbreak{}68/\allowbreak{}154} \\ \hline
+MobileNetV2, flip & \texttt{0.\allowbreak{}785651} & \texttt{0.\allowbreak{}782588} & \texttt{0.\allowbreak{}720721} & \texttt{0.\allowbreak{}714912} & \texttt{0.\allowbreak{}734234} & \texttt{0.\allowbreak{}707207} & \texttt{0.\allowbreak{}724444} & \texttt{157/\allowbreak{}65/\allowbreak{}59/\allowbreak{}163} \\ \hline
+\end{longtable}
+
+\normalsize
+\end{landscape}
+
+At threshold 0.5, ResNet18 without flip led reported ROC-AUC, AP, accuracy and F1, while the other measures show trade-offs across conditions. No table represents a clinically validated reference-label comparison.
+
+\section{ROC and precision--recall}
+\label{md-10-validation-results-3}
+
+Figure~\ref{fig:report-7}: Validation ROC curves.
+
+Figure~\ref{fig:report-8}: Validation precision--recall curves.
+
+The curves are descriptive; the report does not re-compute AUC/AP. No inferential test of the flip factor was specified.
+
+\section{Calibration}
+\label{md-10-validation-results-4}
+
+Calibration uses ten equal-width bins. The full table, including calibration intercept/slope statuses, is \hyperref[tab:csv-validation_calibration_metrics]{validation\_calibration\_metrics.csv}; bin-level values are \hyperref[tab:csv-validation_calibration_bins]{validation\_calibration\_bins.csv}.
+
+\begin{landscape}
+\small
+\noindent\footnotesize\textit{Source file:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}chapters/\allowbreak{}10\_\allowbreak{}validation\_\allowbreak{}results.\allowbreak{}md}\par\normalsize
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.2436\linewidth}>{\raggedright\arraybackslash}p{0.1407\linewidth}>{\raggedright\arraybackslash}p{0.1407\linewidth}>{\raggedright\arraybackslash}p{0.1407\linewidth}>{\raggedright\arraybackslash}p{0.1407\linewidth}>{\raggedright\arraybackslash}p{0.1407\linewidth}}
+\caption{Calibration (source Markdown table)}\label{tab:md-10-validation-results-2}\\
+\hline \textbf{Model /\allowbreak{} condition} & \textbf{ECE} & \textbf{MCE} & \textbf{Slope} & \textbf{Brier} & \textbf{Log loss} \\ \hline
+\endfirsthead
+\multicolumn{6}{c}{\tablename\ \thetable{} -- continued}\\
+\hline \textbf{Model /\allowbreak{} condition} & \textbf{ECE} & \textbf{MCE} & \textbf{Slope} & \textbf{Brier} & \textbf{Log loss} \\ \hline
+\endhead
+\hline \multicolumn{6}{r}{Continued on next page}\\
+\endfoot
+\hline
+\endlastfoot
+ResNet18, no flip & \texttt{0.\allowbreak{}173038} & \texttt{0.\allowbreak{}366023} & \texttt{0.\allowbreak{}296060} & \texttt{0.\allowbreak{}204206} & \texttt{0.\allowbreak{}807379} \\ \hline
+ResNet18, flip & \texttt{0.\allowbreak{}151327} & \texttt{0.\allowbreak{}265043} & \texttt{0.\allowbreak{}368833} & \texttt{0.\allowbreak{}203316} & \texttt{0.\allowbreak{}713968} \\ \hline
+EfficientNet-B0, no flip & \texttt{0.\allowbreak{}045812} & \texttt{0.\allowbreak{}094716} & \texttt{0.\allowbreak{}860659} & \texttt{0.\allowbreak{}184413} & \texttt{0.\allowbreak{}553108} \\ \hline
+EfficientNet-B0, flip & \texttt{0.\allowbreak{}066807} & \texttt{0.\allowbreak{}151436} & \texttt{0.\allowbreak{}755184} & \texttt{0.\allowbreak{}185288} & \texttt{0.\allowbreak{}560046} \\ \hline
+MobileNetV2, no flip & \texttt{0.\allowbreak{}054160} & \texttt{0.\allowbreak{}106051} & \texttt{0.\allowbreak{}751810} & \texttt{0.\allowbreak{}188141} & \texttt{0.\allowbreak{}559467} \\ \hline
+MobileNetV2, flip & \texttt{0.\allowbreak{}054928} & \texttt{0.\allowbreak{}138764} & \texttt{0.\allowbreak{}900294} & \texttt{0.\allowbreak{}189367} & \texttt{0.\allowbreak{}560145} \\ \hline
+\end{longtable}
+
+\normalsize
+\end{landscape}
+
+Figure~\ref{fig:report-9}: Validation reliability diagram.
+
+\section{Validation comparisons and limitations}
+\label{md-10-validation-results-5}
+
+Figure~\ref{fig:report-10}: Validation loss comparison.
+
+Figure~\ref{fig:report-11}: Validation ROC-AUC comparison.
+
+The archived Stage 11 statistical report states no architecture comparison passed the prespecified Bonferroni threshold and all 12 paired ROC-AUC/accuracy difference bootstrap intervals included zero. Individual values are retained in the statistical appendix tables rather than inferred from this summary. As validation selected each checkpoint, these observations are exploratory. They do not prove equivalence or justify claims about expected external performance.
+
+
+\paragraph{Validation versus test calibration.} The EfficientNet-B0 no-flip validation ECE is 0.04581247015671621 (reported as 0.045812 in the rounded validation summary) on the checkpoint-selection validation partition. This is distinct from the MobileNetV2 flip Stage 13 test ECE of 0.03336134707953118 (reported as 0.033361) on the separate held-out test sample. These values come from different partitions and model conditions; neither should be substituted for the other. The full-precision values are transcribed from the corresponding aggregate metric CSVs.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/validation/validation_roc_comparison.png}
+\setcounter{figure}{6}
+\caption[Validation ROC curves. The curves describe ranking on the checkpoint-selection partition]{Validation ROC curves. The curves describe ranking on the checkpoint-selection partition}
+\label{fig:report-7}
+\par\small\noindent\textit{Report asset:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}figures/\allowbreak{}validation/\allowbreak{}validation\_\allowbreak{}roc\_\allowbreak{}comparison.\allowbreak{}png}. \textit{Underlying evidence:} Validation predictions in \texttt{validation\_\allowbreak{}analysis\_\allowbreak{}bundle.\allowbreak{}zip}; metric summary. \textit{Origin/status:} Existing generated validation figure.\par\normalsize
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/validation/validation_precision_recall_comparison.png}
+\setcounter{figure}{7}
+\caption[Validation precision--recall curves. AP is reported using the project’s non-interpolated stepwise convention]{Validation precision--recall curves. AP is reported using the project’s non-interpolated stepwise convention}
+\label{fig:report-8}
+\par\small\noindent\textit{Report asset:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}figures/\allowbreak{}validation/\allowbreak{}validation\_\allowbreak{}precision\_\allowbreak{}recall\_\allowbreak{}comparison.\allowbreak{}png}. \textit{Underlying evidence:} Same validation prediction archive. \textit{Origin/status:} Existing generated validation figure.\par\normalsize
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/validation/validation_calibration_reliability.png}
+\setcounter{figure}{8}
+\caption[Validation reliability diagram. Calibration estimates depend on bins and sample composition; they do not prove calibration on another population]{Validation reliability diagram. Calibration estimates depend on bins and sample composition; they do not prove calibration on another population}
+\label{fig:report-9}
+\par\small\noindent\textit{Report asset:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}figures/\allowbreak{}validation/\allowbreak{}validation\_\allowbreak{}calibration\_\allowbreak{}reliability.\allowbreak{}png}. \textit{Underlying evidence:} \texttt{validation\_\allowbreak{}calibration\_\allowbreak{}bins.\allowbreak{}csv} and metrics in calibration backup. \textit{Origin/status:} Existing generated validation figure.\par\normalsize
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/validation/validation_loss_comparison.png}
+\setcounter{figure}{9}
+\caption[Validation loss comparison]{Validation loss comparison}
+\label{fig:report-10}
+\par\small\noindent\textit{Report asset:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}figures/\allowbreak{}validation/\allowbreak{}validation\_\allowbreak{}loss\_\allowbreak{}comparison.\allowbreak{}png}. \textit{Underlying evidence:} \texttt{all\_\allowbreak{}training\_\allowbreak{}history.\allowbreak{}csv}, consolidated results. \textit{Origin/status:} Existing generated experiment-analysis figure.\par\normalsize
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/validation/validation_roc_auc_comparison.png}
+\setcounter{figure}{10}
+\caption[Validation ROC-AUC comparison]{Validation ROC-AUC comparison}
+\label{fig:report-11}
+\par\small\noindent\textit{Report asset:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}figures/\allowbreak{}validation/\allowbreak{}validation\_\allowbreak{}roc\_\allowbreak{}auc\_\allowbreak{}comparison.\allowbreak{}png}. \textit{Underlying evidence:} Same as Fig. 10. \textit{Origin/status:} Existing generated experiment-analysis figure.\par\normalsize
+\end{figure}

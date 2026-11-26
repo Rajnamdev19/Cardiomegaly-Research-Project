@@ -1,0 +1,43 @@
+\chapter{Complete 14-Stage Research Chronology}
+\label{md-04-research-chronology}
+
+The sequence and status below follow the authoritative \texttt{RESEARCH\_\allowbreak{}LOG.\allowbreak{}md}. The separate engineering milestones in \texttt{docs/\allowbreak{}implementation\_\allowbreak{}plan.\allowbreak{}md} and \texttt{docs/\allowbreak{}PROJECT\_\allowbreak{}STATUS.\allowbreak{}md} are historical project-management records, not additional research stages.
+
+\noindent\footnotesize\textit{Source file:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}chapters/\allowbreak{}04\_\allowbreak{}research\_\allowbreak{}chronology.\allowbreak{}md}\par\normalsize
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.1619\linewidth}>{\raggedright\arraybackslash}p{0.0792\linewidth}>{\raggedright\arraybackslash}p{0.2387\linewidth}>{\raggedright\arraybackslash}p{0.2387\linewidth}>{\raggedright\arraybackslash}p{0.2339\linewidth}}
+\caption{Complete 14-Stage Research Chronology (source Markdown table)}\label{tab:md-04-research-chronology-1}\\
+\hline \textbf{Stage} & \textbf{Status} & \textbf{Work, decision and purpose} & \textbf{Principal outputs and verification} & \textbf{Remaining limitation} \\ \hline
+\endfirsthead
+\multicolumn{5}{c}{\tablename\ \thetable{} -- continued}\\
+\hline \textbf{Stage} & \textbf{Status} & \textbf{Work, decision and purpose} & \textbf{Principal outputs and verification} & \textbf{Remaining limitation} \\ \hline
+\endhead
+\hline \multicolumn{5}{r}{Continued on next page}\\
+\endfoot
+\hline
+\endlastfoot
+1. Dataset preparation and research setup & Complete & Inventory and audit the supplied image collection; create manifests and investigate identity and split integrity. & 5,552-file image manifest, audit report, split manifest and integrity reports. Records report 128\(\times\)128 grayscale PNGs and no exact duplicates. & Dataset identity, labels and license not independently established; patient overlap unknown. \\ \hline
+2. Model development & Complete & Implement three CNNs with a one-logit binary head and controlled phase trainability. & ResNet18, EfficientNet-B0, MobileNetV2 source, model factory, trainability helpers and tests. & Model architecture is not evidence of clinical validity. \\ \hline
+3. Model training & Complete & Train all three architectures under each of two flip conditions using one shared 15-epoch protocol. & Six run archives, per-run histories/\allowbreak{}configuration/\allowbreak{}environment/\allowbreak{}provenance, selected checkpoints. & One seed and one split; no repeated-run variance assessment. \\ \hline
+4. Reproducibility and checkpoint verification & Complete & Package source/\allowbreak{}runtime; verify the six model/\allowbreak{}checkpoint identities and strict architecture/\allowbreak{}state-dictionary compatibility. & Source package manifest; reported Kaggle load-only compatibility PASS; hashes cross-checked before Stage 13 load. & Package revision is historical; local package now has five unlisted bytecode files (see Ch. 14). \\ \hline
+5. Validation inference & Complete & Generate predictions only for the 444 manifest-approved validation images, through separately gated runner. & Six validation prediction exports and metadata, retained in verified backup archives. & Predictions influenced checkpoint selection; validation is exploratory. \\ \hline
+6. Prediction verification & Complete & Confirm validation sample membership, order, IDs, labels, and pairing across all six exports. & Phase-A verification and inference metadata described in \texttt{RESEARCH\_\allowbreak{}LOG.\allowbreak{}md}; canonical relative-path IDs. & This validation flow is distinct from the later Stage 13 test ID defect. \\ \hline
+7. Performance evaluation & Complete & Compare all six models at threshold 0.5 and report ROC-AUC, AP, threshold metrics, and confusion counts. & Validation metrics/report and tables in \texttt{validation\_\allowbreak{}analysis\_\allowbreak{}bundle.\allowbreak{}zip}. & Selection-affected; not independent final performance. \\ \hline
+8. Calibration analysis & Complete & Describe probability calibration using fixed equal-width bins and proper scoring summaries. & Calibration metrics, bins, report, metadata and reliability plot in calibration backup. & Calibration metrics depend on binning/\allowbreak{}sample; no external calibration assessment. \\ \hline
+9. Prediction and analysis backups & Complete & Preserve validation and Stage 13 result bundles and verify archive manifests. & Five validation archives and consolidated Stage 13 backup; Stage 13 backup reported as 63 payload files with SHA-256 verification. & Separate-laptop copy is owner-reported; it was not inspected in this workspace. \\ \hline
+10. Comparative error analysis & Complete & Describe common errors, disagreement, per-model FP/\allowbreak{}FN and high-confidence errors. & Error report, metadata, per-model/\allowbreak{}per-image tables, aggregate overlap plots in error-analysis backup. & Descriptive only; 135 is model-image records, not unique images; no causal explanation. \\ \hline
+11. Statistical comparative analysis & Complete & Compare architecture pairs within flip strata with paired DeLong and exact McNemar, and paired bootstrap intervals. & Validation statistical plan, comparison/\allowbreak{}interval CSVs, metadata/\allowbreak{}report and plots. & Exploratory, selection-affected, image-level; no flip-factor test; patient clustering unknown. \\ \hline
+12. Final model-selection decision & Complete & Approve primary/\allowbreak{}secondary research roles and freeze six-model test protocol using validation evidence. & \texttt{MODEL\_\allowbreak{}SELECTION\_\allowbreak{}DECISION.\allowbreak{}md}; primary ResNet18 no-flip; secondary EfficientNet-B0 no-flip. & No corrected validation comparison established superiority. \\ \hline
+13. Independent test evaluation & Complete & Evaluate all six frozen checkpoints on the supplied 1,114-image test partition at threshold 0.5, after explicit authorization. & Attempt 01 original predictions; Attempt 02 ID-only corrected exports; metrics, calibration, tests, intervals, report, plots, inventories and backup. & Patient independence unknown; balanced sample, no external/\allowbreak{}clinical validation. \\ \hline
+14. Research paper preparation & In progress & Reconcile project documentation, develop separate IEEE paper, verify compilation readiness, and now prepare this comprehensive report. & Documentation reconciliation; \texttt{docs/\allowbreak{}manuscript\_\allowbreak{}preparation/\allowbreak{}ieee\_\allowbreak{}latex/\allowbreak{}}; this linked comprehensive report. & TeX toolchain unavailable in local environment; author input and evidence gaps remain. \\ \hline
+\end{longtable}
+
+\section{Chronological interpretation}
+\label{md-04-research-chronology-1}
+
+The dataset audit and split decision precede model training. The validation predictions then support performance/calibration/error/statistical analyses; those analyses precede Stage 12 model roles. Stage 13 uses the frozen six-checkpoint protocol. Attempt 01 remains the record of inference; Attempt 02 changes only canonical IDs offline; downstream analysis uses Attempt 02. Stage 13 results did not change model selection or threshold.
+
+\section{Distinct engineering milestones}
+\label{md-04-research-chronology-2}
+
+Engineering milestones 0--12 created package foundations, data auditing, splitting, preprocessing, models, a training engine, evaluation, efficiency tools, ROI/Grad-CAM/CAR tooling, error/statistics, reporting, and reproducibility controls. They are documented in \texttt{docs/\allowbreak{}implementation\_\allowbreak{}plan.\allowbreak{}md} and historical \texttt{docs/\allowbreak{}PROJECT\_\allowbreak{}STATUS.\allowbreak{}md}. Their numbering and content do not align one-to-one with the fixed research stages: for example, engineering Milestones 10--11 aggregate activities separated across research Stages 10--11. Earlier milestone statements such as “not yet trained” or “test not performed” are snapshots and are superseded by the current ledger and later original artifacts.
+

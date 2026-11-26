@@ -1,0 +1,89 @@
+\chapter*{Comprehensive Research Project Report}
+\phantomsection
+\addcontentsline{toc}{chapter}{Comprehensive Research Project Report}
+\label{md-comprehensive-research-project-report}
+
+\section*{Cardiomegaly Classification Research Project}
+\phantomsection
+\addcontentsline{toc}{section}{Cardiomegaly Classification Research Project}
+\label{md-comprehensive-research-project-report-1}
+
+\textbf{Stage 14 deliverable --- research project record} \textbf{Roadmap status:} Stages 1--13 complete; Stage 14 in progress. \textbf{Report status:} Evidence-based report with an auxiliary research and engineering activity ledger. \textbf{CAR status:} Narrow Candidate 1 was frozen with researcher-reported verbal approval; validation-only CAR and protocol-specified no-flip comparisons were completed for all six conditions. \textbf{Repository revision reviewed:} \texttt{a\allowbreak{}f\allowbreak{}3\allowbreak{}6\allowbreak{}c\allowbreak{}2\allowbreak{}6} (\texttt{m\allowbreak{}a\allowbreak{}s\allowbreak{}t\allowbreak{}e\allowbreak{}r}); pre-existing manuscript worktree changes are not part of this report.
+
+\begin{quote}\textbf{Scope and safety statement.} This report documents the research and engineering journey through Stage 13 and the current Stage 14 work. It is not the separate IEEE manuscript, a clinical validation, or a claim of diagnostic effectiveness. Training, classification evaluation, classification metrics, and Stage 13 analyses were not rerun. Validation-only CAR calculations used per-image Grad-CAM forward/gradient passes with existing frozen checkpoints and archived prediction outputs; the CAR contrasts are selection-affected. Selected training-partition ROI review images are included as qualitative evidence only. Held-out test image contents, full prediction exports, credentials, and restricted dataset files are not included.\end{quote}
+
+\section*{How to read this report}
+\phantomsection
+\addcontentsline{toc}{section}{How to read this report}
+\label{md-comprehensive-research-project-report-2}
+
+This report is one continuous document split into linked chapters and appendices. Read chapters 1--16 in order. Original artifacts and machine-readable data take precedence over narrative summaries; see \hyperref[frontmatter-evidence-register]{Evidence Register} for each claim’s evidence class and uncertainty. Figures and their provenance are catalogued in \hyperref[frontmatter-visual-asset-register]{Visual Asset Register}.
+
+\section*{Chapters}
+\phantomsection
+\addcontentsline{toc}{section}{Chapters}
+\label{md-comprehensive-research-project-report-3}
+
+\begin{enumerate}
+\item \hyperref[md-01-front-matter-record-control]{Front Matter and Record Control}
+\item \hyperref[md-02-executive-summary]{Executive Summary}
+\item \hyperref[md-03-background-research-questions]{Project Background and Research Questions}
+\item \hyperref[md-04-research-chronology]{Complete 14-Stage Research Chronology}
+\item \hyperref[md-05-literature-methodological-rationale]{Literature Review and Methodological Rationale}
+\item \hyperref[md-06-dataset-provenance-governance]{Dataset, Provenance and Governance}
+\item \hyperref[md-07-software-architecture-implementation]{Software Architecture and Implementation}
+\item \hyperref[md-08-protocol-reproducibility]{Experimental Protocol and Reproducibility}
+\item \hyperref[md-09-six-experiments]{Complete Records of All Six Experiments}
+\item \hyperref[md-10-validation-results]{Validation Results}
+\item \hyperref[md-11-error-statistical-analyses]{Comparative Error and Statistical Analyses}
+\item \hyperref[md-12-model-selection]{Stage 12 Model-Selection Rationale}
+\item \hyperref[md-13-independent-test-evaluation]{Stage 13 Independent Test Evaluation}
+\item \hyperref[md-14-engineering-deployment-verification]{Engineering, Deployment and Verification History}
+\item \hyperref[md-15-discussion-limitations]{Integrated Discussion and Limitations}
+\item \hyperref[md-16-conclusions-future-research]{Conclusions and Future Research}
+\end{enumerate}
+
+\section*{Appendices}
+\phantomsection
+\addcontentsline{toc}{section}{Appendices}
+\label{md-comprehensive-research-project-report-4}
+
+\begin{itemize}
+\item \hyperref[md-a-stage-evidence-index]{A. Stage-to-Evidence Index}
+\item \hyperref[md-b-experiment-configurations-histories]{B. Six-Run Configurations and Full Epoch Histories}
+\item \hyperref[md-c-complete-metrics]{C. Complete Validation and Test Metrics}
+\item \hyperref[md-d-statistical-methods-results]{D. Statistical Methods and Results}
+\item \hyperref[md-e-provenance]{E. Checkpoint, Manifest, Archive and Stage 13 Provenance}
+\item \hyperref[md-f-software-catalog]{F. Software Module, Script and Test Catalog}
+\item \hyperref[md-g-visual-catalog]{G. Visual Evidence Catalog}
+\item \hyperref[md-h-glossary-open-inputs]{H. Glossary and Unresolved Author Inputs}
+\item \hyperref[md-i-auxiliary-research-engineering-ledger]{I. Auxiliary Research and Engineering Activity Ledger}
+\end{itemize}
+
+\section*{Evidence and visual registers}
+\phantomsection
+\addcontentsline{toc}{section}{Evidence and visual registers}
+\label{md-comprehensive-research-project-report-5}
+
+\begin{itemize}
+\item \hyperref[frontmatter-evidence-register]{Claim-to-source Evidence Register}
+\item \hyperref[frontmatter-visual-asset-register]{Visual Asset Register}
+\item \hyperref[frontmatter-report-readme]{Report organization and usage notes}
+\end{itemize}
+
+\section*{Principal conclusions, narrowly stated}
+\phantomsection
+\addcontentsline{toc}{section}{Principal conclusions, narrowly stated}
+\label{md-comprehensive-research-project-report-6}
+
+The project completed a six-condition comparison of three ImageNet-initialized convolutional architectures under two training-time horizontal-flip conditions, using one seed and an image-level train/validation/test partition. Validation results informed the Stage 12 roles: ResNet18 without flip is the approved primary model; EfficientNet-B0 without flip is the approved secondary calibration-focused model. Stage 13 evaluated all six frozen checkpoints on 1,114 balanced held-out images at threshold 0.5. Its analysis used corrected prediction identifiers after the first inference export’s basename IDs failed uniqueness checks; prediction values were preserved and inference was not repeated.
+
+Results are bounded to this supplied sample and protocol. Dataset identity and label provenance remain uncertain; the negative directory label is not established as clinically normal; patient-level independence and cross-partition patient overlap are unknown; natural clinical prevalence is unknown; no external or clinical validation or multi-seed/multi-site assessment was performed.
+
+\section*{Report-specific visual evidence}
+\phantomsection
+\addcontentsline{toc}{section}{Report-specific visual evidence}
+\label{md-comprehensive-research-project-report-7}
+
+The figure copies under \texttt{figures/\allowbreak{}} do not alter original figures. They are embedded in the corresponding compiled chapters and individually traceable in the Visual Asset Register. Three report-specific SVG diagrams were generated from the audited partition counts, the recorded workflow, and the source-module architecture; two statistical charts visualize preserved Stage 13 aggregate CSV values without recalculating results. Selected training-partition ROI review examples and two validation Grad-CAM examples are included; no held-out test image was used.
+

@@ -1,0 +1,52 @@
+{
+  "purpose": "Report-local visual selection from the existing provisional human-review package",
+  "review_partition": "training",
+  "source_review_manifest": "results/car/roi_review/final_human_review/review_manifest.csv",
+  "source_review_manifest_sha256": "da63f02c8528ad809afe1c90f03af31cf9e2472187c51f60220974f925ecbffe",
+  "sample_count": 40,
+  "label_counts": {
+    "false": 20,
+    "true": 20
+  },
+  "selected_geometry": "Narrow Candidate 1; PROVISIONAL; approval_status=false",
+  "selected_comparison_examples": [
+    "cardiomegaly_set/train/false/1409",
+    "cardiomegaly_set/train/true/2023"
+  ],
+  "selected_final_overlay_examples": [
+    "cardiomegaly_set/train/false/1090",
+    "cardiomegaly_set/train/true/2023"
+  ],
+  "test_images_accessed": false,
+  "assets": {
+    "roi_candidate_geometry_false_1409.png": {
+      "source": "results/car/roi_review/candidate_8f542b6a550b/second_review/individual_comparisons/01_cardiomegaly_set_train_false_1409.png",
+      "source_sha256": "9372fe6fc9a66dfe424bcdccc8895475184bc8e00ee29ea15d2cb3e6b6eba8c2",
+      "report_copy": "docs/comprehensive_report/figures/roi/roi_candidate_geometry_false_1409.png",
+      "report_sha256": "9372fe6fc9a66dfe424bcdccc8895475184bc8e00ee29ea15d2cb3e6b6eba8c2"
+    },
+    "roi_candidate_geometry_true_2023.png": {
+      "source": "results/car/roi_review/candidate_8f542b6a550b/second_review/individual_comparisons/21_cardiomegaly_set_train_true_2023.png",
+      "source_sha256": "dc0e9c79667db832c06a935f23ff774e46701d5c0d9a0410331f1c7e25b0c8b4",
+      "report_copy": "docs/comprehensive_report/figures/roi/roi_candidate_geometry_true_2023.png",
+      "report_sha256": "dc0e9c79667db832c06a935f23ff774e46701d5c0d9a0410331f1c7e25b0c8b4"
+    },
+    "roi_final_overlay_false_1090.png": {
+      "source": "results/car/roi_review/final_human_review/individual_comparisons/cardiomegaly_set_train_false_1090.png",
+      "source_sha256": "db7ab5224ee13b05a5b3f35205cb69d2a1e9f6904efb9dff47270e24619f8597",
+      "report_copy": "docs/comprehensive_report/figures/roi/roi_final_overlay_false_1090.png",
+      "report_sha256": "db7ab5224ee13b05a5b3f35205cb69d2a1e9f6904efb9dff47270e24619f8597"
+    },
+    "roi_final_overlay_true_2023.png": {
+      "source": "results/car/roi_review/final_human_review/individual_comparisons/cardiomegaly_set_train_true_2023.png",
+      "source_sha256": "c313b86099e9c77288ddc51acc2be704624a05507c3557453ab611957eea57cf",
+      "report_copy": "docs/comprehensive_report/figures/roi/roi_final_overlay_true_2023.png",
+      "report_sha256": "c313b86099e9c77288ddc51acc2be704624a05507c3557453ab611957eea57cf"
+    }
+  },
+  "contact_sheet": {
+    "path": "docs/comprehensive_report/figures/roi/roi_contact_sheet_40_training_samples.png",
+    "sha256": "d5ace0ae838913fa7640ab9dd6b040d887b536322d876ca6a26bbcbc6099bf76",
+    "inputs_are_review_manifest_training_originals_and_overlays": true
+  }
+}

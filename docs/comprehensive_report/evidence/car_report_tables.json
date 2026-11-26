@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "run_id": "20261120T145139Z_d1db22cea497",
+  "tables": {
+    "condition_summary": {
+      "path": "docs/comprehensive_report/tables/stage14_car_condition_summary.csv",
+      "sha256": "34334e48791be5bac20c84f14e60c19dbfafd06bd7337519257df107c11af13c"
+    },
+    "prespecified_no_flip_contrasts": {
+      "path": "docs/comprehensive_report/tables/stage14_car_no_flip_planned_contrasts.csv",
+      "sha256": "1e5d803cfd693b6e0d6ecc02e918347e26dff31cb5efe76cf24a248fb450c6ec"
+    },
+    "augmentation_descriptive_summary": {
+      "path": "docs/comprehensive_report/tables/stage14_car_augmentation_descriptive_summary.csv",
+      "sha256": "51414bc048eea4a6f51ce8bd0733b4dd2e67132ac82dc5eee23c7d33f6579188"
+    }
+  }
+}

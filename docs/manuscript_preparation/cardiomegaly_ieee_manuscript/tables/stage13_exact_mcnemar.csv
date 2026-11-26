@@ -1,0 +1,7 @@
+condition,model_a,model_b,correct_a,correct_b,a_correct_b_incorrect,a_incorrect_b_correct,discordant_pairs,p_value,corrected_p_value,corrected_alpha,significant,family_size,test_name
+no_flip,resnet18,efficientnet_b0,803,793,162,152,314,0.6115944971661512,1.0,0.008333333333333333,False,6,two-sided exact McNemar test
+no_flip,resnet18,mobilenet_v2,803,781,151,129,280,0.20940486069925635,1.0,0.008333333333333333,False,6,two-sided exact McNemar test
+no_flip,efficientnet_b0,mobilenet_v2,793,781,147,135,282,0.5125134982685585,1.0,0.008333333333333333,False,6,two-sided exact McNemar test
+horizontal_flip,resnet18,efficientnet_b0,824,791,163,130,293,0.06137414188288903,0.3682448512973342,0.008333333333333333,False,6,two-sided exact McNemar test
+horizontal_flip,resnet18,mobilenet_v2,824,781,156,113,269,0.010310706963973876,0.061864241783843255,0.008333333333333333,False,6,two-sided exact McNemar test
+horizontal_flip,efficientnet_b0,mobilenet_v2,791,781,138,128,266,0.581151017642014,1.0,0.008333333333333333,False,6,two-sided exact McNemar test

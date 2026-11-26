@@ -1,0 +1,3173 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.11)  20 NOV 2026 20:57
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**./main.tex
+(main.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/base\book.cls
+Document Class: book 2025/01/22 v1.4n Standard LaTeX document class
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/base\bk11.clo
+File: bk11.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count275
+\c@chapter=\count276
+\c@section=\count277
+\c@subsection=\count278
+\c@subsubsection=\count279
+\c@paragraph=\count280
+\c@subparagraph=\count281
+\c@figure=\count282
+\c@table=\count283
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen148
+)
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty
+Package: inputenc 2024/02/08 v1.3d Input encoding file
+\inpenc@prehook=\toks17
+\inpenc@posthook=\toks18
+)
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+)
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.sty
+Package: geometry 2026/03/07 v6.0 Page Geometry
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks19
+)
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+))
+\Gm@cnth=\count284
+\Gm@cntv=\count285
+\c@Gm@tempcnt=\count286
+\Gm@bindingoffset=\dimen149
+\Gm@wd@mp=\dimen150
+\Gm@odd@mp=\dimen151
+\Gm@even@mp=\dimen152
+\Gm@layoutwidth=\dimen153
+\Gm@layoutheight=\dimen154
+\Gm@layouthoffset=\dimen155
+\Gm@layoutvoffset=\dimen156
+\Gm@dimlist=\toks20
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg))
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
+Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+)
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.c
+fg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen157
+\Gin@req@width=\dimen158
+) (C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/tools\longtable.sty
+Package: longtable 2025-10-13 v4.24 Multi-page Table package (DPC)
+\LTleft=\skip51
+\LTright=\skip52
+\LTpre=\skip53
+\LTpost=\skip54
+\LTchunksize=\count287
+\LTcapwidth=\dimen159
+\LT@head=\box53
+\LT@firsthead=\box54
+\LT@foot=\box55
+\LT@lastfoot=\box56
+\LT@gbox=\box57
+\LT@cols=\count288
+\LT@rows=\count289
+\c@LT@tables=\count290
+\c@LT@chunks=\count291
+\LT@p@ftn=\toks21
+) (C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen160
+\lightrulewidth=\dimen161
+\cmidrulewidth=\dimen162
+\belowrulesep=\dimen163
+\belowbottomsep=\dimen164
+\aboverulesep=\dimen165
+\abovetopsep=\dimen166
+\cmidrulesep=\dimen167
+\cmidrulekern=\dimen168
+\defaultaddspace=\dimen169
+\@cmidla=\count292
+\@cmidlb=\count293
+\@aboverulesep=\dimen170
+\@belowrulesep=\dimen171
+\@thisruleclass=\count294
+\@lastruleclass=\count295
+\@thisrulewidth=\dimen172
+) (C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
+Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
+\col@sep=\dimen173
+\ar@mcellbox=\box58
+\extrarowheight=\dimen174
+\NC@list=\toks22
+\extratabsurround=\skip55
+\backup@length=\skip56
+\ar@cellbox=\box59
+)
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/pdflscape\pdflscape.sty
+Package: pdflscape 2022-10-27 v0.13 Display of landscape pages in PDF
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/pdflscape\pdflscape-nom
+etadata.sty
+Package: pdflscape-nometadata 2022-10-28 v0.13 Display of landscape pages in PD
+F (HO)
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/graphics\lscape.sty
+Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
+)
+Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
+))
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/enumitem\enumitem.sty
+Package: enumitem 2025/02/06 v3.11 Customized lists
+\labelindent=\skip57
+\enit@outerparindent=\dimen175
+\enit@toks=\toks23
+\enit@inbox=\box60
+\enit@count@id=\count296
+\enitdp@description=\count297
+)
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
+\Urlmuskip=\muskip17
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/xurl\xurl.sty
+Package: xurl 2022/01/09 v 0.10 modify URL breaks
+)
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/natbib\natbib.sty
+Package: natbib 2010/09/13 8.31b (PWD, AO)
+\bibhang=\skip58
+\bibsep=\skip59
+LaTeX Info: Redefining \cite on input line 694.
+\c@NAT@ctr=\count298
+)
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption.sty
+Package: caption 2023/08/05 v3.6o Customizing captions (AR)
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption3.sty
+Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
+\caption@tempdima=\dimen176
+\captionmargin=\dimen177
+\caption@leftmargin=\dimen178
+\caption@rightmargin=\dimen179
+\caption@width=\dimen180
+\caption@indent=\dimen181
+\caption@parindent=\dimen182
+\caption@hangindent=\dimen183
+Package caption Info: Standard document class detected.
+)
+\c@caption@flags=\count299
+\c@continuedfloat=\count300
+Package caption Info: longtable package is loaded.
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/caption\ltcaption.sty
+Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
+))
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.sty
+Package: microtype 2026/03/01 v3.2d Micro-typographical refinements (RS)
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count301
+)
+\MT@toks=\toks24
+\MT@tempbox=\box61
+\MT@count=\count302
+LaTeX Info: Redefining \noprotrusionifhmode on input line 1084.
+LaTeX Info: Redefining \leftprotrusion on input line 1085.
+\MT@prot@toks=\toks25
+LaTeX Info: Redefining \rightprotrusion on input line 1104.
+LaTeX Info: Redefining \textls on input line 1449.
+\MT@outer@kern=\dimen184
+LaTeX Info: Redefining \microtypecontext on input line 2053.
+LaTeX Info: Redefining \textmicrotypecontext on input line 2070.
+\MT@listname@count=\count303
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype-pdf
+tex.def
+File: microtype-pdftex.def 2026/03/01 v3.2d Definitions specific to pdftex (RS)
+
+LaTeX Info: Redefining \lsstyle on input line 944.
+LaTeX Info: Redefining \lslig on input line 944.
+\MT@outer@space=\skip60
+)
+Package microtype Info: Loading configuration file microtype.cfg.
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.cfg
+File: microtype.cfg 2026/03/01 v3.2d microtype main configuration file (RS)
+)
+LaTeX Info: Redefining \microtypesetup on input line 3065.
+) (C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count304
+\float@exts=\toks26
+\float@box=\box62
+\@float@everytoks=\toks27
+\@floatcapt=\box63
+)
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/fancyhdr\fancyhdr.sty
+Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
+
+\f@nch@headwidth=\skip61
+\f@nch@offset@elh=\skip62
+\f@nch@offset@erh=\skip63
+\f@nch@offset@olh=\skip64
+\f@nch@offset@orh=\skip65
+\f@nch@offset@elf=\skip66
+\f@nch@offset@erf=\skip67
+\f@nch@offset@olf=\skip68
+\f@nch@offset@orf=\skip69
+\f@nch@height=\skip70
+\f@nch@footalignment=\skip71
+\f@nch@widthL=\skip72
+\f@nch@widthC=\skip73
+\f@nch@widthR=\skip74
+\@temptokenb=\toks28
+)
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/titlesec\titlesec.sty
+Package: titlesec 2025/01/04 v2.17 Sectioning titles
+\ttl@box=\box64
+\beforetitleunit=\skip75
+\aftertitleunit=\skip76
+\ttl@plus=\dimen185
+\ttl@minus=\dimen186
+\ttl@toksa=\toks29
+\titlewidth=\dimen187
+\titlewidthlast=\dimen188
+\titlewidthfirst=\dimen189
+)
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
+Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+)
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdefine
+keys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescape.s
+ty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+)
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexcmds
+.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.s
+ty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+))
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+)
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+Package: nameref 2025-06-21 v2.57 Cross-referencing by name of section
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\gettit
+lestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+\c@section@level=\count305
+)
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringenc.s
+ty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
+)
+\@linkdim=\dimen190
+\Hy@linkcounter=\count306
+\Hy@pagecounter=\count307
+ (C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
+File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+) (C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count308
+ (C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def
+File: puenc.def 2025-07-12 v7.01o Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Option `hypertexnames' set `false' on input line 4066.
+Package hyperref Info: Hyper figures OFF on input line 4195.
+Package hyperref Info: Link nesting OFF on input line 4200.
+Package hyperref Info: Hyper index ON on input line 4203.
+Package hyperref Info: Plain pages OFF on input line 4210.
+Package hyperref Info: Backreferencing OFF on input line 4215.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4462.
+\c@Hy@tempcnt=\count309
+LaTeX Info: Redefining \url on input line 4801.
+\XeTeXLinkMargin=\dimen191
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintcalc
+.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count310
+\Field@Width=\dimen192
+\Fld@charsize=\dimen193
+Package hyperref Info: Hyper figures OFF on input line 6078.
+Package hyperref Info: Link nesting OFF on input line 6083.
+Package hyperref Info: Hyper index ON on input line 6086.
+Package hyperref Info: backreferencing OFF on input line 6093.
+Package hyperref Info: Link coloring OFF on input line 6098.
+Package hyperref Info: Link coloring with OCG OFF on input line 6103.
+Package hyperref Info: PDF/A mode OFF on input line 6108.
+\Hy@abspage=\count311
+\c@Item=\count312
+\c@Hfootnote=\count313
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
+File: hpdftex.def 2025-07-12 v7.01o Hyperref driver for pdfTeX
+\Fld@listcount=\count314
+\c@bookmark@seq@number=\count315
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfil
+echeck.sty
+Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniquec
+ounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+84.
+)
+\Hy@SectionHShift=\skip77
+)
+Package hyperref Info: Option `colorlinks' set `true' on input line 20.
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf
+tex.def
+File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count316
+) (main.aux)
+\openout1 = `main.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 34.
+LaTeX Font Info:    ... okay on input line 34.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 34.
+LaTeX Font Info:    ... okay on input line 34.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 34.
+LaTeX Font Info:    ... okay on input line 34.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 34.
+LaTeX Font Info:    ... okay on input line 34.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 34.
+LaTeX Font Info:    ... okay on input line 34.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 34.
+LaTeX Font Info:    ... okay on input line 34.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 34.
+LaTeX Font Info:    ... okay on input line 34.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 34.
+LaTeX Font Info:    ... okay on input line 34.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 34.
+LaTeX Font Info:    ... okay on input line 34.
+
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(79.66771pt, 449.55356pt, 68.2866pt)
+* v-part:(T,H,B)=(71.13188pt, 702.78308pt, 71.13188pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=449.55356pt
+* \textheight=702.78308pt
+* \oddsidemargin=7.39772pt
+* \evensidemargin=7.39772pt
+* \topmargin=-36.0119pt
+* \headheight=15.0pt
+* \headsep=19.8738pt
+* \topskip=11.0pt
+* \footskip=27.46295pt
+* \marginparwidth=53.0pt
+* \marginparsep=7.0pt
+* \columnsep=10.0pt
+* \skip\footins=10.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
+ii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count317
+\scratchdimen=\dimen194
+\scratchbox=\box65
+\nofMPsegments=\count318
+\nofMParguments=\count319
+\everyMPshowfont=\toks30
+\MPscratchCnt=\count320
+\MPscratchDim=\dimen195
+\MPnumerator=\count321
+\makeMPintoPDFobject=\count322
+\everyMPtoPDFconversion=\toks31
+)
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-b
+ase.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.c
+fg
+File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
+))
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: float package is loaded.
+Package caption Info: hyperref package is loaded.
+Package caption Info: End \AtBeginDocument code.
+LaTeX Info: Redefining \microtypecontext on input line 34.
+Package microtype Info: Applying patch `item' on input line 34.
+Package microtype Info: Applying patch `toc' on input line 34.
+Package microtype Info: Applying patch `eqnum' on input line 34.
+Package microtype Info: Applying patch `footnote' on input line 34.
+Package microtype Info: Applying patch `verbatim' on input line 34.
+LaTeX Info: Redefining \microtypesetup on input line 34.
+Package microtype Info: Generating PDF output.
+Package microtype Info: Character protrusion enabled (level 2).
+Package microtype Info: Using default protrusion set `alltext'.
+Package microtype Info: Automatic font expansion enabled (level 2),
+(microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
+Package microtype Info: Using default expansion set `alltext-nott'.
+Package microtype Info: Patching command `\showhyphens'.
+Package microtype Info: No adjustment of tracking.
+Package microtype Info: No adjustment of interword spacing.
+Package microtype Info: No adjustment of character kerning.
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-cmr.cfg
+File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
+(RS)
+)
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/graphics\color.sty
+Package: color 2025/01/14 v1.3e Standard LaTeX Color (DPC)
+
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package color Info: Driver file: pdftex.def on input line 149.
+(C:\Users\rajna\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx)
+)
+Package hyperref Info: Link coloring ON on input line 34.
+ (main.out) (main.out)
+\@outlinefile=\write3
+\openout3 = `main.out'.
+
+ (frontmatter/title.tex
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <10.95> on input line 13.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <8> on input line 13.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line 13.
+ [1
+
+
+
+{C:/Users/rajna/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/rajn
+a/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/cm-super/cm-super-t1.enc}]) (fr
+ontmatter/abstract.tex)
+(frontmatter/declarations.tex [1
+
+]) (frontmatter/report_overview.tex [2
+
+]
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `cmtt' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+
+[3
+
+] [4{C:/Users/rajna/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/cm-super/cm-s
+uper-ts1.enc}]) (frontmatter/report_readme.tex [5] [6
+
+])
+(frontmatter/evidence_register.tex [7] [8
+
+]
+Overfull \hbox (702.78308pt too wide) detected at line 12
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 11--14
+[] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 14--17
+[] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 17--19
+[] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 19--21
+[] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 21--58
+[] [] [] [] [] []
+ []
+
+[9
+
+] [10] [11] [12] [13] [14] [15] [16] [17] [18] [19] [20] [21] [22] [23]
+[24] [25] [26]) (frontmatter/visual_asset_register.tex [27
+
+
+]
+Overfull \hbox (702.78308pt too wide) detected at line 17
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 16--19
+[] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 19--22
+[] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 22--24
+[] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 24--26
+[] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 26--66
+[] [] [] [] [] []
+ []
+
+[28
+
+] [29] [30] [31] [32] [33] [34] [35] [36]
+Overfull \hbox (5.88705pt too wide) in paragraph at lines 79--80
+\T1/cmtt/m/n/10.95 analysis_outputs/ \T1/cmr/m/n/10.95 (-20) and mem-bers of \T
+1/cmtt/m/n/10.95 cloud/kaggle/experiment_exports/cardiomegaly_
+ []
+
+
+Overfull \hbox (6.95016pt too wide) in paragraph at lines 80--81
+\T1/cmtt/m/n/10.95 validation_analysis_bundle.zip\T1/cmr/m/n/10.95 (-20) , \T1/
+cmtt/m/n/10.95 validation_calibration_backup.zip\T1/cmr/m/n/10.95 (-20) , \T1/c
+mtt/m/n/10.95 validation_
+ []
+
+
+Overfull \hbox (0.10648pt too wide) in paragraph at lines 81--82
+\T1/cmtt/m/n/10.95 plots/\T1/cmr/m/n/10.95 (-20) ; a preser-va-tion copy is in 
+\T1/cmtt/m/n/10.95 cloud/kaggle/validation_outputs/backups/stage13_
+ []
+
+
+Overfull \hbox (3.68767pt too wide) in paragraph at lines 83--84
+[]\T1/cmr/m/n/10.95 (-20) Preprocessing com-par-i-son/QC im-age: \T1/cmtt/m/n/1
+0.95 results/figures/preprocessing/preprocessing_
+ []
+
+
+Overfull \hbox (35.33432pt too wide) in paragraph at lines 92--93
+\T1/cmtt/m/n/10.95 second_review/geometry_comparison.md \T1/cmr/m/n/10.95 (-20)
+ and \T1/cmtt/m/n/10.95 results/car/roi_review/candidate_8f542b6a550b/
+ []
+
+[37
+
+]) [38] (main.toc
+Overfull \hbox (6.41441pt too wide) detected at line 19
+ []\T1/cmr/m/n/10.95 xxvii
+ []
+
+
+Overfull \hbox (12.16057pt too wide) detected at line 20
+ []\T1/cmr/m/n/10.95 xxxvii
+ []
+
+
+Overfull \hbox (12.16057pt too wide) detected at line 21
+ []\T1/cmr/m/n/10.95 xxxvii
+ []
+
+
+Overfull \hbox (15.18666pt too wide) detected at line 22
+ []\T1/cmr/m/n/10.95 xxxviii
+ []
+
+[39
+
+] [40] [41] [42])
+\tf@toc=\write4
+\openout4 = `main.toc'.
+
+ [43] (main.lof [44
+
+])
+\tf@lof=\write5
+\openout5 = `main.lof'.
+
+ [45] (main.lot
+Overfull \hbox (9.4405pt too wide) detected at line 2
+ []\T1/cmr/m/n/10.95 xxviii
+ []
+
+[46
+
+])
+\tf@lot=\write6
+\openout6 = `main.lot'.
+
+ [47] (chapters/chapter_01.tex
+Chapter 1.
+
+Overfull \hbox (3.08916pt too wide) in paragraph at lines 20--21
+[]\T1/cmr/m/n/10.95 (-20) Report scope: source and doc-u-men-ta-tion in-spec-ti
+on; copy of ex-ist-ing ag-gre-gate CSVs/figures;
+ []
+
+[1
+
+
+]) (chapters/chapter_02.tex [2]
+Chapter 2.
+
+Overfull \hbox (58.5332pt too wide) in paragraph at lines 23--24
+\T1/cmr/m/n/10.95 (-20) phase train-ing; six archived runs and check-point prov
+e-nance; val-i-da-tion pre-dic-tion/calibration/error/statistical
+ []
+
+[3
+
+]
+Overfull \hbox (2.26108pt too wide) in paragraph at lines 39--40
+[]\T1/cmr/m/n/10.95 (-20) Stage 13: \T1/cmtt/m/n/10.95 results/stage13_independ
+ent_test_evaluation/ \T1/cmr/m/n/10.95 (-20) (At-tempt 01) and \T1/cmtt/m/n/10.
+95 results/
+ []
+
+
+Overfull \hbox (23.66661pt too wide) in paragraph at lines 39--40
+\T1/cmtt/m/n/10.95 stage13_independent_test_evaluation_attempt_02/ \T1/cmr/m/n/
+10.95 (-20) and \T1/cmtt/m/n/10.95 results/stage13_independent_
+ []
+
+) (chapters/chapter_03.tex [4]
+Chapter 3.
+[5
+
+]) (chapters/chapter_04.tex [6]
+Chapter 4.
+
+Overfull \hbox (449.55356pt too wide) detected at line 8
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 7--10
+[] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 10--13
+[] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 13--15
+[] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 15--17
+[] [] [] [] []
+ []
+
+
+Overfull \hbox (8.8561pt too wide) in paragraph at lines 18--18
+[]|\T1/cmr/m/n/10.95 (-20) Complete|  
+ []
+
+
+Overfull \hbox (8.8561pt too wide) in paragraph at lines 19--19
+[]|\T1/cmr/m/n/10.95 (-20) Complete|  
+ []
+
+
+Overfull \hbox (8.8561pt too wide) in paragraph at lines 20--20
+[]|\T1/cmr/m/n/10.95 (-20) Complete|  
+ []
+
+
+Overfull \hbox (8.8561pt too wide) in paragraph at lines 21--21
+[]|\T1/cmr/m/n/10.95 (-20) Complete|  
+ []
+
+
+Overfull \hbox (8.8561pt too wide) in paragraph at lines 22--22
+[]|\T1/cmr/m/n/10.95 (-20) Complete|  
+ []
+
+
+Overfull \hbox (8.8561pt too wide) in paragraph at lines 23--23
+[]|\T1/cmr/m/n/10.95 (-20) Complete|  
+ []
+
+
+Overfull \hbox (8.8561pt too wide) in paragraph at lines 24--24
+[]|\T1/cmr/m/n/10.95 (-20) Complete|  
+ []
+
+
+Overfull \hbox (8.8561pt too wide) in paragraph at lines 25--25
+[]|\T1/cmr/m/n/10.95 (-20) Complete|  
+ []
+
+
+Overfull \hbox (8.8561pt too wide) in paragraph at lines 26--26
+[]|\T1/cmr/m/n/10.95 (-20) Complete|  
+ []
+
+
+Overfull \hbox (8.8561pt too wide) in paragraph at lines 27--27
+[]|\T1/cmr/m/n/10.95 (-20) Complete|  
+ []
+
+
+Overfull \hbox (8.8561pt too wide) in paragraph at lines 28--28
+[]|\T1/cmr/m/n/10.95 (-20) Complete|  
+ []
+
+
+Overfull \hbox (8.8561pt too wide) in paragraph at lines 29--29
+[]|\T1/cmr/m/n/10.95 (-20) Complete|  
+ []
+
+
+Overfull \hbox (8.8561pt too wide) in paragraph at lines 30--30
+[]|\T1/cmr/m/n/10.95 (-20) Complete|  
+ []
+
+
+Overfull \hbox (2.45845pt too wide) in paragraph at lines 31--31
+\T1/cmr/m/n/10.95 (-20) progress|  
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 17--32
+[] [] [] [] []
+ []
+
+ignored error: Infinite glue shrinkage found in box being split [7
+
+]
+ignored error: Infinite glue shrinkage found in box being split [8])
+(chapters/chapter_05.tex [9]
+Chapter 5.
+
+Overfull \hbox (28.74376pt too wide) in paragraph at lines 14--15
+\T1/cmr/m/n/10.95 (-20) NIH ChestX-ray8 and CheX-pert il-lus-trate large-scale 
+chest-radiograph clas-si-fi-ca-tion and weak/uncertain
+ []
+
+[10
+
+]) (chapters/chapter_06.tex [11]
+Chapter 6.
+
+Overfull \hbox (449.55356pt too wide) detected at line 11
+[]
+ []
+
+LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <10.95> not available
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 12.
+
+Underfull \hbox (badness 10000) in alignment at lines 10--13
+[] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 13--16
+[] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 16--18
+[] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 18--20
+[] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 20--26
+[] [] [] []
+ []
+
+
+Overfull \hbox (15.0655pt too wide) in paragraph at lines 43--44
+[]\T1/cmr/m/n/10.95 (-20) See \T1/cmtt/m/n/10.95 docs/data_card.md\T1/cmr/m/n/1
+0.95 (-20) , \T1/cmtt/m/n/10.95 docs/references.md\T1/cmr/m/n/10.95 (-20) , and
+ \T1/cmtt/m/n/10.95 docs/decisions/002-patient-identity-
+ []
+
+[12
+
+]
+Overfull \hbox (4.44513pt too wide) in paragraph at lines 57--58
+[]\T1/cmr/m/n/10.95 (-20) Image-integrity man-i-fest: \T1/cmtt/m/n/10.95 result
+s/data_audit/milestone2-final/image_manifest.csv\T1/cmr/m/n/10.95 (-20) . 
+ []
+
+[13]
+<figures/raster/diagrams/dataset_split_counts.svg.png, id=1564, 1658.195pt x 88
+7.315pt>
+File: figures/raster/diagrams/dataset_split_counts.svg.png Graphic file (type p
+ng)
+<use figures/raster/diagrams/dataset_split_counts.svg.png>
+Package pdftex.def Info: figures/raster/diagrams/dataset_split_counts.svg.png  
+used on input line 80.
+(pdftex.def)             Requested size: 449.55356pt x 240.55309pt.
+) (chapters/chapter_07.tex [14 <./figures/raster/diagrams/dataset_split_counts.
+svg.png (PNG copy)>]
+Chapter 7.
+
+Overfull \hbox (31.0551pt too wide) in paragraph at lines 21--22
+\T1/cmr/m/n/10.95 (-20) cated builders. \T1/cmtt/m/n/10.95 src/cardiomegaly/mod
+els/resnet18.py\T1/cmr/m/n/10.95 (-20) , \T1/cmtt/m/n/10.95 src/cardiomegaly/mo
+dels/efficientnet.
+ []
+
+[15
+
+] [16]
+Overfull \hbox (702.78308pt too wide) detected at line 27
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 26--29
+[] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 29--32
+[] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 32--34
+[] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 34--36
+[] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 36--40
+[] [] [] [] [] []
+ []
+
+[17
+
+]
+Overfull \hbox (4.34163pt too wide) in paragraph at lines 55--56
+\T1/cmtt/m/n/10.95 src/cardiomegaly/evaluation/metrics.py \T1/cmr/m/n/10.95 (-2
+0) val-i-dates la-bels/probabilities and de-fines the thresh-
+ []
+
+
+Overfull \hbox (28.76317pt too wide) in paragraph at lines 66--67
+[]\T1/cmtt/m/n/10.95 src/cardiomegaly/explainability/ \T1/cmr/m/n/10.95 (-20) c
+on-tains architecture-specific Grad-CAM, pro-vi-sional/frozen
+ []
+
+[18
+
+]
+<figures/raster/diagrams/software_architecture.svg.png, id=1590, 2119.92pt x 11
+56.32pt>
+File: figures/raster/diagrams/software_architecture.svg.png Graphic file (type 
+png)
+<use figures/raster/diagrams/software_architecture.svg.png>
+Package pdftex.def Info: figures/raster/diagrams/software_architecture.svg.png 
+ used on input line 83.
+(pdftex.def)             Requested size: 449.55356pt x 245.19865pt.
+<figures/raster/diagrams/research_workflow.svg.png, id=1591, 2505.36pt x 1100.1
+1pt>
+File: figures/raster/diagrams/research_workflow.svg.png Graphic file (type png)
+
+<use figures/raster/diagrams/research_workflow.svg.png>
+Package pdftex.def Info: figures/raster/diagrams/research_workflow.svg.png  use
+d on input line 92.
+(pdftex.def)             Requested size: 449.55356pt x 197.39017pt.
+) (chapters/chapter_08.tex [19 <./figures/raster/diagrams/software_architecture
+.svg.png (PNG copy)>] [20 <./figures/raster/diagrams/research_workflow.svg.png 
+(PNG copy)>]
+Chapter 8.
+[21
+
+]) (chapters/chapter_09.tex [22]
+Chapter 9.
+[23
+
+]
+Overfull \hbox (702.78308pt too wide) detected at line 18
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 17--20
+[] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 20--23
+[] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 23--25
+[] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 25--27
+[] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 27--34
+[] [] [] [] [] []
+ []
+
+[24
+
+]
+Overfull \hbox (6.70093pt too wide) in paragraph at lines 52--53
+\T1/cmr/m/n/10.95 (-20) Archive: \T1/cmtt/m/n/10.95 cloud/kaggle/experiment_exp
+orts/resnet18_horizontal_flip_06a436565256.zip\T1/cmr/m/n/10.95 (-20) .
+ []
+
+
+Overfull \hbox (1.04256pt too wide) in paragraph at lines 57--58
+\T1/cmr/m/n/10.95 (-20) Archive: \T1/cmtt/m/n/10.95 cloud/kaggle/experiment_exp
+orts/efficientnet_b0_no_flip_172a343a928e.zip\T1/cmr/m/n/10.95 (-20) .
+ []
+
+
+Overfull \hbox (24.53111pt too wide) in paragraph at lines 62--63
+\T1/cmr/m/n/10.95 (-20) Archive: \T1/cmtt/m/n/10.95 cloud/kaggle/experiment_exp
+orts/efficientnet_b0_horizontal_flip_6a975bd7d674.
+ []
+
+
+Overfull \hbox (9.00174pt too wide) in paragraph at lines 67--68
+\T1/cmr/m/n/10.95 (-20) Archive: \T1/cmtt/m/n/10.95 cloud/kaggle/experiment_exp
+orts/mobilenet_v2_no_flip_42c7dd238088.zip\T1/cmr/m/n/10.95 (-20) . The
+ []
+
+
+Overfull \hbox (7.556pt too wide) in paragraph at lines 72--73
+\T1/cmr/m/n/10.95 (-20) Archive: \T1/cmtt/m/n/10.95 cloud/kaggle/experiment_exp
+orts/mobilenet_v2_horizontal_flip_98e1f9823674.
+ []
+
+
+Overfull \hbox (2.64453pt too wide) in paragraph at lines 77--78
+\T1/cmr/m/n/10.95 (-20) All six archives re-port 15 com-pleted his-tory en-trie
+s. The train-ing curves dis-play train-ing/validation
+ []
+
+<figures/training/resnet18_training_curves.png, id=1622, 722.7pt x 433.62pt>
+File: figures/training/resnet18_training_curves.png Graphic file (type png)
+<use figures/training/resnet18_training_curves.png>
+Package pdftex.def Info: figures/training/resnet18_training_curves.png  used on
+ input line 82.
+(pdftex.def)             Requested size: 449.55356pt x 269.73485pt.
+<figures/training/efficientnet_b0_training_curves.png, id=1624, 722.7pt x 433.6
+2pt>
+File: figures/training/efficientnet_b0_training_curves.png Graphic file (type p
+ng)
+<use figures/training/efficientnet_b0_training_curves.png>
+Package pdftex.def Info: figures/training/efficientnet_b0_training_curves.png  
+used on input line 91.
+(pdftex.def)             Requested size: 449.55356pt x 269.73485pt.
+<figures/training/mobilenet_v2_training_curves.png, id=1625, 722.7pt x 433.62pt
+>
+File: figures/training/mobilenet_v2_training_curves.png Graphic file (type png)
+
+<use figures/training/mobilenet_v2_training_curves.png>
+Package pdftex.def Info: figures/training/mobilenet_v2_training_curves.png  use
+d on input line 100.
+(pdftex.def)             Requested size: 449.55356pt x 269.73485pt.
+) (chapters/chapter_10.tex [25
+
+] [26 <./figures/training/resnet18_training_curves.png> <./figures/training/eff
+icientnet_b0_training_curves.png>] [27 <./figures/training/mobilenet_v2_trainin
+g_curves.png>]
+Chapter 10.
+[28
+
+]
+Overfull \hbox (702.78308pt too wide) detected at line 18
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 17--20
+[] [] [] [] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 20--23
+[] [] [] [] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 23--25
+[] [] [] [] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 25--27
+[] [] [] [] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 27--34
+[] [] [] [] [] [] [] [] []
+ []
+
+[29
+
+] [30
+
+]
+Overfull \hbox (702.78308pt too wide) detected at line 59
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 58--61
+[] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 61--64
+[] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 64--66
+[] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 66--68
+[] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 68--75
+[] [] [] [] [] []
+ []
+
+[31
+
+]
+Overfull \hbox (45.79211pt too wide) in paragraph at lines 92--93
+[] []\T1/cmr/bx/n/10.95 (-20) Val-i-da-tion ver-sus test cal-i-bra-tion.[] \T1/
+cmr/m/n/10.95 (-20) The EfficientNet-B0 no-flip val-i-da-tion ECE is 0.04581247
+015671621
+ []
+
+<figures/validation/validation_roc_comparison.png, id=1669, 578.16pt x 505.89pt
+>
+File: figures/validation/validation_roc_comparison.png Graphic file (type png)
+<use figures/validation/validation_roc_comparison.png>
+Package pdftex.def Info: figures/validation/validation_roc_comparison.png  used
+ on input line 96.
+(pdftex.def)             Requested size: 449.55356pt x 393.35751pt.
+<figures/validation/validation_precision_recall_comparison.png, id=1670, 578.16
+pt x 505.89pt>
+File: figures/validation/validation_precision_recall_comparison.png Graphic fil
+e (type png)
+<use figures/validation/validation_precision_recall_comparison.png>
+Package pdftex.def Info: figures/validation/validation_precision_recall_compari
+son.png  used on input line 105.
+(pdftex.def)             Requested size: 449.55356pt x 393.35751pt.
+<figures/validation/validation_calibration_reliability.png, id=1671, 578.16pt x
+ 505.89pt>
+File: figures/validation/validation_calibration_reliability.png Graphic file (t
+ype png)
+<use figures/validation/validation_calibration_reliability.png>
+Package pdftex.def Info: figures/validation/validation_calibration_reliability.
+png  used on input line 114.
+(pdftex.def)             Requested size: 449.55356pt x 393.35751pt.
+<figures/validation/validation_loss_comparison.png, id=1672, 794.97pt x 433.62p
+t>
+File: figures/validation/validation_loss_comparison.png Graphic file (type png)
+
+<use figures/validation/validation_loss_comparison.png>
+Package pdftex.def Info: figures/validation/validation_loss_comparison.png  use
+d on input line 123.
+(pdftex.def)             Requested size: 449.55356pt x 245.2141pt.
+<figures/validation/validation_roc_auc_comparison.png, id=1673, 794.97pt x 433.
+62pt>
+File: figures/validation/validation_roc_auc_comparison.png Graphic file (type p
+ng)
+<use figures/validation/validation_roc_auc_comparison.png>
+Package pdftex.def Info: figures/validation/validation_roc_auc_comparison.png  
+used on input line 132.
+(pdftex.def)             Requested size: 449.55356pt x 245.2141pt.
+) (chapters/chapter_11.tex [32
+
+] [33 <./figures/validation/validation_roc_comparison.png>] [34 <./figures/vali
+dation/validation_precision_recall_comparison.png>] [35 <./figures/validation/v
+alidation_calibration_reliability.png>] [36 <./figures/validation/validation_lo
+ss_comparison.png> <./figures/validation/validation_roc_auc_comparison.png>]
+Chapter 11.
+[37
+
+]
+Overfull \hbox (702.78308pt too wide) detected at line 13
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 12--15
+[] [] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 15--18
+[] [] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 18--20
+[] [] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 20--22
+[] [] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 22--29
+[] [] [] [] [] [] []
+ []
+
+[38
+
+]
+<figures/validation/common_error_overlap.png, id=1717, 578.16pt x 361.35pt>
+File: figures/validation/common_error_overlap.png Graphic file (type png)
+<use figures/validation/common_error_overlap.png>
+Package pdftex.def Info: figures/validation/common_error_overlap.png  used on i
+nput line 60.
+(pdftex.def)             Requested size: 449.55356pt x 280.96967pt.
+<figures/validation/model_wise_error_distribution.png, id=1718, 867.24pt x 433.
+62pt>
+File: figures/validation/model_wise_error_distribution.png Graphic file (type p
+ng)
+<use figures/validation/model_wise_error_distribution.png>
+Package pdftex.def Info: figures/validation/model_wise_error_distribution.png  
+used on input line 69.
+(pdftex.def)             Requested size: 449.55356pt x 224.77573pt.
+<figures/validation/prediction_disagreement_distribution.png, id=1719, 578.16pt
+ x 361.35pt>
+File: figures/validation/prediction_disagreement_distribution.png Graphic file 
+(type png)
+<use figures/validation/prediction_disagreement_distribution.png>
+Package pdftex.def Info: figures/validation/prediction_disagreement_distributio
+n.png  used on input line 78.
+(pdftex.def)             Requested size: 449.55356pt x 280.96967pt.
+<figures/validation/false_positive_false_negative_comparison.png, id=1720, 867.
+24pt x 433.62pt>
+File: figures/validation/false_positive_false_negative_comparison.png Graphic f
+ile (type png)
+<use figures/validation/false_positive_false_negative_comparison.png>
+Package pdftex.def Info: figures/validation/false_positive_false_negative_compa
+rison.png  used on input line 87.
+(pdftex.def)             Requested size: 449.55356pt x 224.77573pt.
+<figures/validation/validation_paired_auc_differences.png, id=1721, 794.97pt x 
+433.62pt>
+File: figures/validation/validation_paired_auc_differences.png Graphic file (ty
+pe png)
+<use figures/validation/validation_paired_auc_differences.png>
+Package pdftex.def Info: figures/validation/validation_paired_auc_differences.p
+ng  used on input line 96.
+(pdftex.def)             Requested size: 449.55356pt x 245.2141pt.
+<figures/validation/validation_paired_accuracy_differences.png, id=1722, 794.97
+pt x 433.62pt>
+File: figures/validation/validation_paired_accuracy_differences.png Graphic fil
+e (type png)
+<use figures/validation/validation_paired_accuracy_differences.png>
+Package pdftex.def Info: figures/validation/validation_paired_accuracy_differen
+ces.png  used on input line 105.
+(pdftex.def)             Requested size: 449.55356pt x 245.2141pt.
+) (chapters/chapter_12.tex [39
+
+] [40 <./figures/validation/common_error_overlap.png> <./figures/validation/mod
+el_wise_error_distribution.png>] [41 <./figures/validation/prediction_disagreem
+ent_distribution.png> <./figures/validation/false_positive_false_negative_compa
+rison.png>] [42 <./figures/validation/validation_paired_auc_differences.png> <.
+/figures/validation/validation_paired_accuracy_differences.png>]
+Chapter 12.
+[43
+
+]) (chapters/chapter_13.tex [44]
+Chapter 13.
+[45
+
+]
+Overfull \hbox (702.78308pt too wide) detected at line 29
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 28--31
+[] [] [] [] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 31--34
+[] [] [] [] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 34--36
+[] [] [] [] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 36--38
+[] [] [] [] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 38--45
+[] [] [] [] [] [] [] [] []
+ []
+
+[46
+
+]
+Overfull \hbox (5.1279pt too wide) in paragraph at lines 83--84
+\T1/cmtt/m/n/10.95 provenance/analysis_metadata.json\T1/cmr/m/n/10.95 (-20) , \
+T1/cmtt/m/n/10.95 output_inventory.json\T1/cmr/m/n/10.95 (-20) , and \T1/cmtt/m
+/n/10.95 reports/stage13_test_
+ []
+
+<figures/raster/stage13/roc_curves.svg.png, id=1780, 3212.0pt x 2409.0pt>
+File: figures/raster/stage13/roc_curves.svg.png Graphic file (type png)
+<use figures/raster/stage13/roc_curves.svg.png>
+Package pdftex.def Info: figures/raster/stage13/roc_curves.svg.png  used on inp
+ut line 88.
+(pdftex.def)             Requested size: 449.55356pt x 337.14743pt.
+<figures/raster/stage13/precision_recall_curves.svg.png, id=1781, 3212.0pt x 24
+09.0pt>
+File: figures/raster/stage13/precision_recall_curves.svg.png Graphic file (type
+ png)
+<use figures/raster/stage13/precision_recall_curves.svg.png>
+Package pdftex.def Info: figures/raster/stage13/precision_recall_curves.svg.png
+  used on input line 97.
+(pdftex.def)             Requested size: 449.55356pt x 337.14743pt.
+<figures/raster/stage13/calibration_reliability.svg.png, id=1782, 3011.25pt x 2
+208.25pt>
+File: figures/raster/stage13/calibration_reliability.svg.png Graphic file (type
+ png)
+<use figures/raster/stage13/calibration_reliability.svg.png>
+Package pdftex.def Info: figures/raster/stage13/calibration_reliability.svg.png
+  used on input line 106.
+(pdftex.def)             Requested size: 449.55356pt x 329.67323pt.
+<figures/raster/stage13/metric_comparison.svg.png, id=1783, 3613.5pt x 2810.5pt
+>
+File: figures/raster/stage13/metric_comparison.svg.png Graphic file (type png)
+<use figures/raster/stage13/metric_comparison.svg.png>
+Package pdftex.def Info: figures/raster/stage13/metric_comparison.svg.png  used
+ on input line 115.
+(pdftex.def)             Requested size: 449.55356pt x 349.63913pt.
+<figures/raster/stage13/confusion_resnet18_no_flip.svg.png, id=1784, 3212.0pt x
+ 2409.0pt>
+File: figures/raster/stage13/confusion_resnet18_no_flip.svg.png Graphic file (t
+ype png)
+<use figures/raster/stage13/confusion_resnet18_no_flip.svg.png>
+Package pdftex.def Info: figures/raster/stage13/confusion_resnet18_no_flip.svg.
+png  used on input line 124.
+(pdftex.def)             Requested size: 449.55356pt x 337.14743pt.
+<figures/raster/stage13/confusion_resnet18_horizontal_flip.svg.png, id=1785, 32
+12.0pt x 2409.0pt>
+File: figures/raster/stage13/confusion_resnet18_horizontal_flip.svg.png Graphic
+ file (type png)
+<use figures/raster/stage13/confusion_resnet18_horizontal_flip.svg.png>
+Package pdftex.def Info: figures/raster/stage13/confusion_resnet18_horizontal_f
+lip.svg.png  used on input line 133.
+(pdftex.def)             Requested size: 449.55356pt x 337.14743pt.
+<figures/raster/stage13/confusion_efficientnet_b0_no_flip.svg.png, id=1786, 321
+2.0pt x 2409.0pt>
+File: figures/raster/stage13/confusion_efficientnet_b0_no_flip.svg.png Graphic 
+file (type png)
+<use figures/raster/stage13/confusion_efficientnet_b0_no_flip.svg.png>
+Package pdftex.def Info: figures/raster/stage13/confusion_efficientnet_b0_no_fl
+ip.svg.png  used on input line 142.
+(pdftex.def)             Requested size: 449.55356pt x 337.14743pt.
+<figures/raster/stage13/confusion_efficientnet_b0_horizontal_flip.svg.png, id=1
+787, 3212.0pt x 2409.0pt>
+File: figures/raster/stage13/confusion_efficientnet_b0_horizontal_flip.svg.png 
+Graphic file (type png)
+<use figures/raster/stage13/confusion_efficientnet_b0_horizontal_flip.svg.png>
+Package pdftex.def Info: figures/raster/stage13/confusion_efficientnet_b0_horiz
+ontal_flip.svg.png  used on input line 151.
+(pdftex.def)             Requested size: 449.55356pt x 337.14743pt.
+<figures/raster/stage13/confusion_mobilenet_v2_no_flip.svg.png, id=1788, 3212.0
+pt x 2409.0pt>
+File: figures/raster/stage13/confusion_mobilenet_v2_no_flip.svg.png Graphic fil
+e (type png)
+<use figures/raster/stage13/confusion_mobilenet_v2_no_flip.svg.png>
+Package pdftex.def Info: figures/raster/stage13/confusion_mobilenet_v2_no_flip.
+svg.png  used on input line 160.
+(pdftex.def)             Requested size: 449.55356pt x 337.14743pt.
+<figures/raster/stage13/confusion_mobilenet_v2_horizontal_flip.svg.png, id=1789
+, 3212.0pt x 2409.0pt>
+File: figures/raster/stage13/confusion_mobilenet_v2_horizontal_flip.svg.png Gra
+phic file (type png)
+<use figures/raster/stage13/confusion_mobilenet_v2_horizontal_flip.svg.png>
+Package pdftex.def Info: figures/raster/stage13/confusion_mobilenet_v2_horizont
+al_flip.svg.png  used on input line 169.
+(pdftex.def)             Requested size: 449.55356pt x 337.14743pt.
+<figures/raster/stage13/paired_bootstrap_differences.svg.png, id=1790, 2669.975
+pt x 1272.755pt>
+File: figures/raster/stage13/paired_bootstrap_differences.svg.png Graphic file 
+(type png)
+<use figures/raster/stage13/paired_bootstrap_differences.svg.png>
+Package pdftex.def Info: figures/raster/stage13/paired_bootstrap_differences.sv
+g.png  used on input line 178.
+(pdftex.def)             Requested size: 449.55356pt x 214.28748pt.
+<figures/raster/stage13/corrected_pairwise_p_values.svg.png, id=1791, 2669.975p
+t x 1272.755pt>
+File: figures/raster/stage13/corrected_pairwise_p_values.svg.png Graphic file (
+type png)
+<use figures/raster/stage13/corrected_pairwise_p_values.svg.png>
+Package pdftex.def Info: figures/raster/stage13/corrected_pairwise_p_values.svg
+.png  used on input line 187.
+(pdftex.def)             Requested size: 449.55356pt x 214.28748pt.
+) (chapters/chapter_14.tex [47
+
+] [48 <./figures/raster/stage13/roc_curves.svg.png (PNG copy)>] [49 <./figures/
+raster/stage13/precision_recall_curves.svg.png (PNG copy)>] [50 <./figures/rast
+er/stage13/calibration_reliability.svg.png (PNG copy)>] [51 <./figures/raster/s
+tage13/metric_comparison.svg.png (PNG copy)>]
+[52 <./figures/raster/stage13/confusion_resnet18_no_flip.svg.png (PNG copy)>]
+[53 <./figures/raster/stage13/confusion_resnet18_horizontal_flip.svg.png (PNG c
+opy)>] [54 <./figures/raster/stage13/confusion_efficientnet_b0_no_flip.svg.png 
+(PNG copy)>] [55 <./figures/raster/stage13/confusion_efficientnet_b0_horizontal
+_flip.svg.png (PNG copy)>] [56 <./figures/raster/stage13/confusion_mobilenet_v2
+_no_flip.svg.png (PNG copy)>] [57 <./figures/raster/stage13/confusion_mobilenet
+_v2_horizontal_flip.svg.png (PNG copy)>] [58 <./figures/raster/stage13/paired_b
+ootstrap_differences.svg.png (PNG copy)> <./figures/raster/stage13/corrected_pa
+irwise_p_values.svg.png (PNG copy)>]
+Chapter 14.
+[59
+
+]
+Overfull \hbox (45.28891pt too wide) in paragraph at lines 41--42
+\T1/cmr/m/n/10.95 (-20) Architecture-specific Grad-CAM tar-get adapters are im-
+ple-mented in \T1/cmtt/m/n/10.95 src/cardiomegaly/explainability/
+ []
+
+
+Overfull \hbox (7.13437pt too wide) in paragraph at lines 41--42
+\T1/cmtt/m/n/10.95 gradcam.py \T1/cmr/m/n/10.95 (-20) for ResNet18 (\T1/cmtt/m/
+n/10.95 layer4.1\T1/cmr/m/n/10.95 (-20) ), EfficientNet-B0 (\T1/cmtt/m/n/10.95 
+features.8\T1/cmr/m/n/10.95 (-20) ) and Mo-bileNetV2 (\T1/cmtt/m/n/10.95 featur
+es.
+ []
+
+
+Overfull \hbox (29.13582pt too wide) in paragraph at lines 41--42
+\T1/cmtt/m/n/10.95 18\T1/cmr/m/n/10.95 (-20) ). The or-ches-tra-tion and valida
+tion-only ex-e-cu-tion gates are in \T1/cmtt/m/n/10.95 src/cardiomegaly/explain
+ability/
+ []
+
+[60] [61]
+Overfull \hbox (702.78308pt too wide) detected at line 67
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 66--69
+[] [] [] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 69--72
+[] [] [] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 72--74
+[] [] [] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 74--76
+[] [] [] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 76--89
+[] [] [] [] [] [] [] []
+ []
+
+[62
+
+] [63]
+Overfull \hbox (8.2081pt too wide) in paragraph at lines 112--113
+[]\T1/cmr/m/n/10.95 (-20) The frozen con-fig-u-ra-tion is \T1/cmtt/m/n/10.95 re
+sults/car/roi_review/final_human_review/frozen_narrow_
+ []
+
+
+Overfull \hbox (7.90215pt too wide) in paragraph at lines 112--113
+\T1/cmtt/m/n/10.95 review/researcher_reported_verbal_approval.json\T1/cmr/m/n/1
+0.95 (-20) . The ear-lier \T1/cmtt/m/n/10.95 candidate_configuration.
+ []
+
+
+Overfull \hbox (8.87476pt too wide) in paragraph at lines 112--113
+\T1/cmtt/m/n/10.95 second_review/geometry_comparison.md \T1/cmr/m/n/10.95 (-20)
+ and \T1/cmtt/m/n/10.95 .json\T1/cmr/m/n/10.95 (-20) ; ge-o-met-ric cov-er-age 
+is not cardiac-silhouette
+ []
+
+[64
+
+]
+Overfull \hbox (0.15276pt too wide) in paragraph at lines 119--120
+\T1/cmr/m/n/10.95 (-20) paths---\T1/cmtt/m/n/10.95 cardiomegaly_set/train/false
+/10 \T1/cmr/m/n/10.95 (-20) and \T1/cmtt/m/n/10.95 cardiomegaly_set/train/true/
+1000\T1/cmr/m/n/10.95 (-20) ---while
+ []
+
+[65]
+Overfull \hbox (702.78308pt too wide) detected at line 127
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 126--129
+[] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 129--132
+[] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 132--134
+[] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 134--136
+[] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 136--143
+[] [] [] [] [] []
+ []
+
+[66
+
+] [67
+
+]
+Overfull \hbox (702.78308pt too wide) detected at line 157
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 156--159
+[] [] [] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 159--162
+[] [] [] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 162--164
+[] [] [] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 164--166
+[] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (8.11957pt too wide) in paragraph at lines 172--172
+[]|\T1/cmr/m/n/10.95 (-20) 0.000000000000000950|  
+ []
+
+
+Overfull \hbox (5.80327pt too wide) in paragraph at lines 172--172
+[]|\T1/cmr/m/n/10.95 (-20) 0.000000000000005700|  
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 166--173
+[] [] [] [] [] [] [] []
+ []
+
+[68
+
+]
+Overfull \hbox (5.99976pt too wide) in paragraph at lines 180--181
+[]\T1/cmr/m/n/10.95 (-20) The flip-minus-no-flip mean CAR dif-fer-ences were -0
+.0033 for ResNet18, -0.0074 for EfficientNet-
+ []
+
+[69
+
+]
+Overfull \hbox (35.42975pt too wide) in paragraph at lines 214--214
+[]\T1/cmr/bx/n/10.95 (-20) HUMAN RE-VIEW STA-TUS: AP-PROVED ON THE BA-SIS OF RE
+SEARCHER-
+ []
+
+
+Overfull \hbox (449.55356pt too wide) detected at line 225
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 224--227
+[] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 227--230
+[] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 230--232
+[] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 232--234
+[] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 234--250
+[] []
+ []
+
+[70]
+Overfull \hbox (39.05942pt too wide) in paragraph at lines 269--270
+\T1/cmtt/m/n/10.95 scripts/visualize_preprocessing.py \T1/cmr/m/n/10.95 (-20) p
+ro-duced \T1/cmtt/m/n/10.95 results/figures/preprocessing/preprocessing_
+ []
+
+
+Overfull \hbox (13.83763pt too wide) in paragraph at lines 269--270
+\T1/cmtt/m/n/10.95 no_flip_84379f5ec71e.zip\T1/cmr/m/n/10.95 (-20) , \T1/cmtt/m
+/n/10.95 cloud/kaggle/experiment_exports/resnet18_horizontal_flip_
+ []
+
+
+Overfull \hbox (33.0761pt too wide) in paragraph at lines 269--270
+\T1/cmtt/m/n/10.95 06a436565256.zip\T1/cmr/m/n/10.95 (-20) , \T1/cmtt/m/n/10.95
+ cloud/kaggle/experiment_exports/efficientnet_b0_no_flip_172a343a928e.
+ []
+
+
+Overfull \hbox (4.78424pt too wide) in paragraph at lines 269--270
+\T1/cmtt/m/n/10.95 zip\T1/cmr/m/n/10.95 (-20) , \T1/cmtt/m/n/10.95 cloud/kaggle
+/experiment_exports/efficientnet_b0_horizontal_flip_6a975bd7d674.
+ []
+
+
+Overfull \hbox (18.32982pt too wide) in paragraph at lines 269--270
+\T1/cmtt/m/n/10.95 zip\T1/cmr/m/n/10.95 (-20) , \T1/cmtt/m/n/10.95 cloud/kaggle
+/experiment_exports/mobilenet_v2_no_flip_42c7dd238088.zip \T1/cmr/m/n/10.95 (-2
+0) and \T1/cmtt/m/n/10.95 cloud/
+ []
+
+
+Overfull \hbox (10.472pt too wide) in paragraph at lines 271--272
+\T1/cmtt/m/n/10.95 cloud/kaggle/validation_compatibility_staging/validation_che
+ckpoint_compatibility.
+ []
+
+
+Overfull \hbox (34.19849pt too wide) in paragraph at lines 271--272
+\T1/cmtt/m/n/10.95 py\T1/cmr/m/n/10.95 (-20) ; the re-ported com-pat-i-bil-ity 
+out-put was \T1/cmtt/m/n/10.95 /kaggle/working/validation_checkpoint_compatibil
+ity.
+ []
+
+[71]
+Overfull \hbox (30.81274pt too wide) in paragraph at lines 275--276
+\T1/cmtt/m/n/10.95 cardiomegaly/__pycache__/__init__.cpython-313.pyc\T1/cmr/m/n
+/10.95 (-20) , \T1/cmtt/m/n/10.95 cloud/kaggle/private_upload/source_
+ []
+
+
+Overfull \hbox (1.95506pt too wide) in paragraph at lines 275--276
+\T1/cmtt/m/n/10.95 package/src/cardiomegaly/data/__pycache__/__init__.cpython-3
+13.pyc\T1/cmr/m/n/10.95 (-20) , \T1/cmtt/m/n/10.95 cloud/kaggle/
+ []
+
+
+Overfull \hbox (34.23715pt too wide) in paragraph at lines 275--276
+\T1/cmtt/m/n/10.95 private_upload/source_package/src/cardiomegaly/data/__pycach
+e__/configuration.cpython-
+ []
+
+
+Overfull \hbox (19.496pt too wide) in paragraph at lines 275--276
+\T1/cmtt/m/n/10.95 313.pyc\T1/cmr/m/n/10.95 (-20) , \T1/cmtt/m/n/10.95 cloud/ka
+ggle/private_upload/source_package/src/cardiomegaly/data/__pycache_
+ []
+
+
+Overfull \hbox (51.74359pt too wide) in paragraph at lines 275--276
+\T1/cmtt/m/n/10.95 _/dataset.cpython-313.pyc \T1/cmr/m/n/10.95 (-20) and \T1/cm
+tt/m/n/10.95 cloud/kaggle/private_upload/source_package/src/cardiomegaly/
+ []
+
+<figures/gradcam/gradcam_resnet18_false_validation.png, id=1922, 190.7928pt x 1
+83.084pt>
+File: figures/gradcam/gradcam_resnet18_false_validation.png Graphic file (type 
+png)
+<use figures/gradcam/gradcam_resnet18_false_validation.png>
+Package pdftex.def Info: figures/gradcam/gradcam_resnet18_false_validation.png 
+ used on input line 280.
+(pdftex.def)             Requested size: 449.55356pt x 431.41238pt.
+<figures/gradcam/gradcam_resnet18_true_validation.png, id=1923, 190.7928pt x 18
+3.084pt>
+File: figures/gradcam/gradcam_resnet18_true_validation.png Graphic file (type p
+ng)
+<use figures/gradcam/gradcam_resnet18_true_validation.png>
+Package pdftex.def Info: figures/gradcam/gradcam_resnet18_true_validation.png  
+used on input line 289.
+(pdftex.def)             Requested size: 449.55356pt x 431.41238pt.
+<figures/gradcam/gradcam_efficientnet_b0_false_validation.png, id=1924, 190.792
+8pt x 183.084pt>
+File: figures/gradcam/gradcam_efficientnet_b0_false_validation.png Graphic file
+ (type png)
+<use figures/gradcam/gradcam_efficientnet_b0_false_validation.png>
+Package pdftex.def Info: figures/gradcam/gradcam_efficientnet_b0_false_validati
+on.png  used on input line 298.
+(pdftex.def)             Requested size: 449.55356pt x 431.41238pt.
+<figures/gradcam/gradcam_efficientnet_b0_true_validation.png, id=1925, 190.7928
+pt x 183.084pt>
+File: figures/gradcam/gradcam_efficientnet_b0_true_validation.png Graphic file 
+(type png)
+<use figures/gradcam/gradcam_efficientnet_b0_true_validation.png>
+Package pdftex.def Info: figures/gradcam/gradcam_efficientnet_b0_true_validatio
+n.png  used on input line 307.
+(pdftex.def)             Requested size: 449.55356pt x 431.41238pt.
+<figures/gradcam/gradcam_mobilenet_v2_false_validation.png, id=1926, 190.7928pt
+ x 183.084pt>
+File: figures/gradcam/gradcam_mobilenet_v2_false_validation.png Graphic file (t
+ype png)
+<use figures/gradcam/gradcam_mobilenet_v2_false_validation.png>
+Package pdftex.def Info: figures/gradcam/gradcam_mobilenet_v2_false_validation.
+png  used on input line 316.
+(pdftex.def)             Requested size: 449.55356pt x 431.41238pt.
+<figures/gradcam/gradcam_mobilenet_v2_true_validation.png, id=1927, 190.7928pt 
+x 183.084pt>
+File: figures/gradcam/gradcam_mobilenet_v2_true_validation.png Graphic file (ty
+pe png)
+<use figures/gradcam/gradcam_mobilenet_v2_true_validation.png>
+Package pdftex.def Info: figures/gradcam/gradcam_mobilenet_v2_true_validation.p
+ng  used on input line 325.
+(pdftex.def)             Requested size: 449.55356pt x 431.41238pt.
+<figures/car/condition_distributions.png, id=1928, 433.62pt x 192.72pt>
+File: figures/car/condition_distributions.png Graphic file (type png)
+<use figures/car/condition_distributions.png>
+Package pdftex.def Info: figures/car/condition_distributions.png  used on input
+ line 334.
+(pdftex.def)             Requested size: 449.55356pt x 199.8124pt.
+<figures/car/no_flip_planned_contrasts.png, id=1929, 433.62pt x 264.99pt>
+File: figures/car/no_flip_planned_contrasts.png Graphic file (type png)
+<use figures/car/no_flip_planned_contrasts.png>
+Package pdftex.def Info: figures/car/no_flip_planned_contrasts.png  used on inp
+ut line 343.
+(pdftex.def)             Requested size: 449.55356pt x 274.74207pt.
+<figures/car/augmentation_descriptive_differences.png, id=1930, 433.62pt x 144.
+54pt>
+File: figures/car/augmentation_descriptive_differences.png Graphic file (type p
+ng)
+<use figures/car/augmentation_descriptive_differences.png>
+Package pdftex.def Info: figures/car/augmentation_descriptive_differences.png  
+used on input line 352.
+(pdftex.def)             Requested size: 449.55356pt x 149.85928pt.
+<figures/car/representative_examples.png, id=1931, 295.3434pt x 115.632pt>
+File: figures/car/representative_examples.png Graphic file (type png)
+<use figures/car/representative_examples.png>
+Package pdftex.def Info: figures/car/representative_examples.png  used on input
+ line 361.
+(pdftex.def)             Requested size: 449.55356pt x 176.02534pt.
+<figures/roi/roi_candidate_geometry_false_1409.png, id=1932, 1082.0425pt x 321.
+2pt>
+File: figures/roi/roi_candidate_geometry_false_1409.png Graphic file (type png)
+
+<use figures/roi/roi_candidate_geometry_false_1409.png>
+Package pdftex.def Info: figures/roi/roi_candidate_geometry_false_1409.png  use
+d on input line 370.
+(pdftex.def)             Requested size: 449.55356pt x 133.44745pt.
+<figures/roi/roi_candidate_geometry_true_2023.png, id=1933, 1082.0425pt x 321.2
+pt>
+File: figures/roi/roi_candidate_geometry_true_2023.png Graphic file (type png)
+<use figures/roi/roi_candidate_geometry_true_2023.png>
+Package pdftex.def Info: figures/roi/roi_candidate_geometry_true_2023.png  used
+ on input line 379.
+(pdftex.def)             Requested size: 449.55356pt x 133.44745pt.
+<figures/roi/roi_final_overlay_false_1090.png, id=1934, 1100.11pt x 740.7675pt>
+
+File: figures/roi/roi_final_overlay_false_1090.png Graphic file (type png)
+<use figures/roi/roi_final_overlay_false_1090.png>
+Package pdftex.def Info: figures/roi/roi_final_overlay_false_1090.png  used on 
+input line 388.
+(pdftex.def)             Requested size: 449.55356pt x 302.71065pt.
+<figures/roi/roi_final_overlay_true_2023.png, id=1935, 1100.11pt x 740.7675pt>
+File: figures/roi/roi_final_overlay_true_2023.png Graphic file (type png)
+<use figures/roi/roi_final_overlay_true_2023.png>
+Package pdftex.def Info: figures/roi/roi_final_overlay_true_2023.png  used on i
+nput line 397.
+(pdftex.def)             Requested size: 449.55356pt x 302.71065pt.
+<figures/roi/roi_contact_sheet_40_training_samples.png, id=1936, 337.26pt x 327
+.624pt>
+File: figures/roi/roi_contact_sheet_40_training_samples.png Graphic file (type 
+png)
+<use figures/roi/roi_contact_sheet_40_training_samples.png>
+Package pdftex.def Info: figures/roi/roi_contact_sheet_40_training_samples.png 
+ used on input line 406.
+(pdftex.def)             Requested size: 449.55356pt x 436.71925pt.
+) (chapters/chapter_15.tex [72] [73 <./figures/gradcam/gradcam_resnet18_false_v
+alidation.png (PNG copy)>] [74 <./figures/gradcam/gradcam_resnet18_true_validat
+ion.png (PNG copy)>] [75 <./figures/gradcam/gradcam_efficientnet_b0_false_valid
+ation.png (PNG copy)>] [76 <./figures/gradcam/gradcam_efficientnet_b0_true_vali
+dation.png (PNG copy)>] [77 <./figures/gradcam/gradcam_mobilenet_v2_false_valid
+ation.png (PNG copy)>] [78 <./figures/gradcam/gradcam_mobilenet_v2_true_validat
+ion.png (PNG copy)>] [79 <./figures/car/condition_distributions.png (PNG copy)>
+ <./figures/car/no_flip_planned_contrasts.png (PNG copy)>] [80 <./figures/car/a
+ugmentation_descriptive_differences.png (PNG copy)> <./figures/car/representati
+ve_examples.png (PNG copy)>] [81 <./figures/roi/roi_candidate_geometry_false_14
+09.png (PNG copy)> <./figures/roi/roi_candidate_geometry_true_2023.png (PNG cop
+y)>] [82 <./figures/roi/roi_final_overlay_false_1090.png (PNG copy)>] [83 <./fi
+gures/roi/roi_final_overlay_true_2023.png (PNG copy)>] [84 <./figures/roi/roi_c
+ontact_sheet_40_training_samples.png (PNG copy)>]
+Chapter 15.
+[85
+
+]) (chapters/chapter_16.tex [86]
+Chapter 16.
+) (appendices/appendix_A.tex [87
+
+] [88]
+Appendix A.
+
+Overfull \hbox (449.55356pt too wide) detected at line 10
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 9--12
+[] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 12--15
+[] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 15--17
+[] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 17--19
+[] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 19--34
+[] [] [] []
+ []
+
+ignored error: Infinite glue shrinkage found in box being split [89
+
+])
+(appendices/appendix_B.tex [90]
+Appendix B.
+
+Overfull \hbox (449.55356pt too wide) detected at line 13
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 12--15
+[] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 15--18
+[] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 18--20
+[] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 20--22
+[] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 22--38
+[] []
+ []
+
+[91
+
+]
+Overfull \hbox (702.78308pt too wide) detected at line 47
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 46--49
+[] [] [] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 49--52
+[] [] [] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 52--54
+[] [] [] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 54--56
+[] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (12.1408pt too wide) in paragraph at lines 57--57
+[]|\T1/cmr/m/n/10.95 (-20) 0.8073763933267679|  
+ []
+
+
+Overfull \hbox (6.23207pt too wide) in paragraph at lines 58--58
+[]|\T1/cmr/m/n/10.95 (-20) 0.8054946838730622|  
+ []
+
+
+Overfull \hbox (12.1408pt too wide) in paragraph at lines 58--58
+[]|\T1/cmr/m/n/10.95 (-20) 0.7139675821269955|  
+ []
+
+
+Overfull \hbox (6.23207pt too wide) in paragraph at lines 59--59
+[]|\T1/cmr/m/n/10.95 (-20) 0.7964856748640532|  
+ []
+
+
+Overfull \hbox (12.1408pt too wide) in paragraph at lines 59--59
+[]|\T1/cmr/m/n/10.95 (-20) 0.5531080123540517|  
+ []
+
+
+Overfull \hbox (6.23207pt too wide) in paragraph at lines 60--60
+[]|\T1/cmr/m/n/10.95 (-20) 0.7977842707572438|  
+ []
+
+
+Overfull \hbox (12.1408pt too wide) in paragraph at lines 60--60
+[]|\T1/cmr/m/n/10.95 (-20) 0.5600457191467285|  
+ []
+
+
+Overfull \hbox (0.897pt too wide) in paragraph at lines 61--61
+[]|\T1/cmr/m/n/10.95 (-20) 0.792427562697833|  
+ []
+
+
+Overfull \hbox (12.1408pt too wide) in paragraph at lines 61--61
+[]|\T1/cmr/m/n/10.95 (-20) 0.5594673403748521|  
+ []
+
+
+Overfull \hbox (6.23207pt too wide) in paragraph at lines 62--62
+[]|\T1/cmr/m/n/10.95 (-20) 0.7856505153802451|  
+ []
+
+
+Overfull \hbox (12.1408pt too wide) in paragraph at lines 62--62
+[]|\T1/cmr/m/n/10.95 (-20) 0.5601450478708422|  
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 56--63
+[] [] [] [] [] [] [] []
+ []
+
+[92
+
+]
+Overfull \hbox (9.5552pt too wide) in paragraph at lines 79--80
+[]\T1/cmtt/m/n/10.95 cloud/kaggle/experiment_exports/efficientnet_b0_horizontal
+_flip_6a975bd7d674.
+ []
+
+
+Overfull \hbox (13.51607pt too wide) in paragraph at lines 81--82
+[]\T1/cmtt/m/n/10.95 cloud/kaggle/experiment_exports/mobilenet_v2_horizontal_fl
+ip_98e1f9823674.zip 
+ []
+
+
+Overfull \hbox (6.0215pt too wide) in paragraph at lines 84--85
+[]\T1/cmr/m/n/10.95 (-20) Each also con-tains \T1/cmtt/m/n/10.95 effective_conf
+ig.json\T1/cmr/m/n/10.95 (-20) , \T1/cmtt/m/n/10.95 environment.json\T1/cmr/m/n
+/10.95 (-20) , \T1/cmtt/m/n/10.95 experiment_summary.json\T1/cmr/m/n/10.95 (-20
+) ,
+ []
+
+(tables/all_training_history.tex [93
+
+]
+Overfull \hbox (702.78308pt too wide) detected at line 7
+[]
+ []
+
+LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <8> not available
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 9.
+
+Overfull \hbox (19.46443pt too wide) in alignment at lines 6--10
+[] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (19.46443pt too wide) in alignment at lines 10--14
+[] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (19.46443pt too wide) in alignment at lines 14--105
+[] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+[94
+
+] [95] [96] [97] [98] [99]) (tables/consolidated_experiment_results.tex
+[100
+
+]
+Overfull \hbox (702.78308pt too wide) detected at line 7
+[]
+ []
+
+
+Overfull \hbox (19.52875pt too wide) in alignment at lines 6--10
+[] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (19.52875pt too wide) in alignment at lines 10--14
+[] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (19.52875pt too wide) in alignment at lines 14--21
+[] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+[101
+
+]) (tables/horizontal_flip_comparison.tex [102
+
+]
+Overfull \hbox (702.78308pt too wide) detected at line 7
+[]
+ []
+
+
+Overfull \hbox (7.27118pt too wide) in alignment at lines 6--10
+[] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (7.27118pt too wide) in alignment at lines 10--14
+[] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (7.27118pt too wide) in alignment at lines 14--18
+[] [] [] [] [] [] []
+ []
+
+[103
+
+]) (tables/training_curve_diagnostics.tex [104
+
+]
+Overfull \hbox (702.78308pt too wide) detected at line 7
+[]
+ []
+
+
+Overfull \hbox (15.3893pt too wide) in alignment at lines 6--10
+[] [] [] [] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (15.3893pt too wide) in alignment at lines 10--14
+[] [] [] [] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (15.3893pt too wide) in alignment at lines 14--21
+[] [] [] [] [] [] [] [] [] [] []
+ []
+
+[105
+
+])) (appendices/appendix_C.tex
+Appendix C.
+
+Overfull \hbox (3.9885pt too wide) in paragraph at lines 20--21
+[]\T1/cmr/m/n/10.95 (-20) Original sources are mem-bers of \T1/cmtt/m/n/10.95 c
+loud/kaggle/validation_outputs/backups/validation_
+ []
+
+
+Overfull \hbox (22.10301pt too wide) in paragraph at lines 20--21
+\T1/cmtt/m/n/10.95 analysis_bundle.zip\T1/cmr/m/n/10.95 (-20) , \T1/cmtt/m/n/10
+.95 validation_calibration_backup.zip\T1/cmr/m/n/10.95 (-20) , and \T1/cmtt/m/n
+/10.95 validation_error_analysis_
+ []
+
+[106
+
+
+] (tables/stage13_classification_comparison.tex [107]
+Overfull \hbox (702.78308pt too wide) detected at line 7
+[]
+ []
+
+
+Overfull \hbox (11.18544pt too wide) in alignment at lines 6--10
+[] [] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (11.18544pt too wide) in alignment at lines 10--14
+[] [] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (11.18544pt too wide) in alignment at lines 14--21
+[] [] [] [] [] [] [] [] []
+ []
+
+[108
+
+]) (tables/stage13_per_model_metrics.tex [109
+
+]
+Overfull \hbox (702.78308pt too wide) detected at line 7
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 6--10
+[] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 10--14
+[] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 14--21
+[] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+[110
+
+] [111]) (tables/stage13_reliability_bins.tex [112
+
+]
+Overfull \hbox (702.78308pt too wide) detected at line 7
+[]
+ []
+
+
+Overfull \hbox (11.13182pt too wide) in alignment at lines 6--10
+[] [] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (11.13182pt too wide) in alignment at lines 10--14
+[] [] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (11.13182pt too wide) in alignment at lines 14--75
+[] [] [] [] [] [] [] [] []
+ []
+
+[113
+
+] [114] [115] [116]) (tables/validation_calibration_bins.tex [117
+
+]
+Overfull \hbox (702.78308pt too wide) detected at line 7
+[]
+ []
+
+
+Overfull \hbox (15.24988pt too wide) in alignment at lines 6--10
+[] [] [] [] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (15.24988pt too wide) in alignment at lines 10--14
+[] [] [] [] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (15.24988pt too wide) in alignment at lines 14--75
+[] [] [] [] [] [] [] [] [] [] []
+ []
+
+[118
+
+] [119] [120] [121]) (tables/validation_calibration_metrics.tex [122
+
+]
+Overfull \hbox (702.78308pt too wide) detected at line 7
+[]
+ []
+
+
+Overfull \hbox (19.48589pt too wide) in alignment at lines 6--10
+[] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (19.48589pt too wide) in alignment at lines 10--14
+[] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (19.48589pt too wide) in alignment at lines 14--21
+[] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+[123
+
+]) (tables/validation_confusion_matrices.tex [124
+
+]
+Overfull \hbox (702.78308pt too wide) detected at line 7
+[]
+ []
+
+
+Overfull \hbox (7.20683pt too wide) in alignment at lines 6--10
+[] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (7.20683pt too wide) in alignment at lines 10--14
+[] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (7.20683pt too wide) in alignment at lines 14--21
+[] [] [] [] [] [] []
+ []
+
+[125
+
+]) (tables/validation_per_model_error_summary.tex [126
+
+]
+Overfull \hbox (702.78308pt too wide) detected at line 7
+[]
+ []
+
+
+Overfull \hbox (21.41621pt too wide) in alignment at lines 6--10
+[] [] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (21.41621pt too wide) in alignment at lines 10--14
+[] [] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (21.41621pt too wide) in alignment at lines 14--21
+[] [] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+[127
+
+]) (tables/validation_per_model_metrics.tex [128
+
+]
+Overfull \hbox (702.78308pt too wide) detected at line 7
+[]
+ []
+
+
+Overfull \hbox (23.11057pt too wide) in alignment at lines 6--10
+[] [] [] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (23.11057pt too wide) in alignment at lines 10--14
+[] [] [] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (23.11057pt too wide) in alignment at lines 14--21
+[] [] [] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+[129
+
+]) (tables/validation_flip_comparison.tex [130
+
+]
+Overfull \hbox (702.78308pt too wide) detected at line 7
+[]
+ []
+
+
+Overfull \hbox (13.37321pt too wide) in alignment at lines 6--10
+[] [] [] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (13.37321pt too wide) in alignment at lines 10--14
+[] [] [] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (13.37321pt too wide) in alignment at lines 14--18
+[] [] [] [] [] [] [] [] [] []
+ []
+
+[131
+
+])) (appendices/appendix_D.tex
+Appendix D.
+
+Overfull \hbox (19.82036pt too wide) in paragraph at lines 22--23
+[]\T1/cmr/m/n/10.95 (-20) The orig-i-nal com-par-i-son and boot-strap ta-bles a
+re copied in [][]val-i-da-tion_statistical_comparisons.csv[][]
+ []
+
+
+Overfull \hbox (449.55356pt too wide) detected at line 33
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 32--35
+[] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 35--38
+[] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 38--40
+[] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 40--42
+[] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 42--47
+[] []
+ []
+
+[132
+
+
+]
+Overfull \hbox (6.69865pt too wide) in paragraph at lines 54--55
+\T1/cmr/m/n/10.95 (-20) Bootstrap in-ter-vals are de-scrip-tive image-resamplin
+g un-cer-tainty in-ter-vals; they are not multiplicity-
+ []
+
+(tables/stage13_exact_mcnemar.tex [133]
+Overfull \hbox (702.78308pt too wide) detected at line 7
+[]
+ []
+
+
+Overfull \hbox (21.26607pt too wide) in alignment at lines 6--10
+[] [] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (21.26607pt too wide) in alignment at lines 10--14
+[] [] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (21.26607pt too wide) in alignment at lines 14--21
+[] [] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+[134
+
+]) (tables/stage13_model_bootstrap_intervals.tex [135
+
+]
+Overfull \hbox (702.78308pt too wide) detected at line 7
+[]
+ []
+
+
+Overfull \hbox (11.26051pt too wide) in alignment at lines 6--10
+[] [] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (11.26051pt too wide) in alignment at lines 10--14
+[] [] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (11.26051pt too wide) in alignment at lines 14--39
+[] [] [] [] [] [] [] [] []
+ []
+
+[136
+
+] [137] [138] [139] [140] [141])
+(tables/stage13_paired_bootstrap_differences.tex [142
+
+]
+Overfull \hbox (702.78308pt too wide) detected at line 7
+[]
+ []
+
+
+Overfull \hbox (21.52344pt too wide) in alignment at lines 6--10
+[] [] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (21.52344pt too wide) in alignment at lines 10--14
+[] [] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (21.52344pt too wide) in alignment at lines 14--21
+[] [] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+[143
+
+]) (tables/stage13_paired_delong.tex [144
+
+]
+Overfull \hbox (702.78308pt too wide) detected at line 7
+[]
+ []
+
+
+Overfull \hbox (21.5771pt too wide) in alignment at lines 6--10
+[] [] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (21.5771pt too wide) in alignment at lines 10--14
+[] [] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (21.5771pt too wide) in alignment at lines 14--21
+[] [] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+[145
+
+]) (tables/validation_bootstrap_results.tex [146
+
+]
+Overfull \hbox (702.78308pt too wide) detected at line 7
+[]
+ []
+
+
+Overfull \hbox (19.28215pt too wide) in alignment at lines 6--10
+[] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (19.28215pt too wide) in alignment at lines 10--14
+[] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+
+Overfull \hbox (19.28215pt too wide) in alignment at lines 14--51
+[] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+[147
+
+] [148] [149] [150] [151]) (tables/validation_statistical_comparisons.tex
+[152
+
+]
+Overfull \hbox (702.78308pt too wide) detected at line 7
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 6--10
+[] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 10--14
+[] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 14--27
+[] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] [] []
+ []
+
+[153
+
+] [154])) (appendices/appendix_E.tex
+Appendix E.
+
+Overfull \hbox (449.55356pt too wide) detected at line 11
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 10--13
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 13--16
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 16--18
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 18--20
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 20--27
+[] [] []
+ []
+
+
+Overfull \hbox (449.55356pt too wide) detected at line 41
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 40--43
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 43--46
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 46--48
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 48--50
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 50--58
+[] [] []
+ []
+
+[155
+
+
+]
+Overfull \hbox (12.63383pt too wide) in paragraph at lines 65--66
+\T1/cmr/m/n/10.95 (-20) man-i-fest path-to-canonical-ID cor-rec-tion in At-temp
+t 02 \TS1/cmr/m/n/10.95 (-20) ^^Y \T1/cmr/m/n/10.95 (-20) met-ric/calibration/s
+tatistical/plot/report
+ []
+
+) (appendices/appendix_F.tex [156]
+Appendix F.
+
+Overfull \hbox (449.55356pt too wide) detected at line 13
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 12--15
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 15--18
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 18--20
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 20--22
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 22--31
+[] [] []
+ []
+
+ignored error: Infinite glue shrinkage found in box being split [157
+
+]
+Overfull \hbox (449.55356pt too wide) detected at line 38
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 37--40
+[] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 40--43
+[] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 43--45
+[] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 45--47
+[] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 47--65
+[] []
+ []
+
+ignored error: Infinite glue shrinkage found in box being split [158]
+Overfull \hbox (127.36108pt too wide) in paragraph at lines 70--71
+\T1/cmr/m/n/10.95 (-20) pack-age val-i-da-tion. In-te-gra-tion tests ex-er-cise
+ data/model/training/evaluation/provenance/explainability/statistics/efficiency
+
+ []
+
+) (appendices/appendix_G.tex [159]
+Appendix G.
+
+Overfull \hbox (449.55356pt too wide) detected at line 17
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 16--19
+[] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 19--22
+[] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 22--24
+[] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 24--26
+[] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 26--34
+[] []
+ []
+
+[160
+
+] [161]
+Overfull \hbox (702.78308pt too wide) detected at line 47
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 46--49
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 49--52
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 52--54
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 54--56
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 56--256
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 256--378
+[] [] []
+ []
+
+[162
+
+] [163] [164] [165] [166] [167] [168] [169] [170] [171] [172] [173]
+[174] [175] [176] [177] [178] [179] [180]
+Overfull \hbox (702.78308pt too wide) detected at line 386
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 385--388
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 388--391
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 391--393
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 393--395
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 395--595
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 595--717
+[] [] []
+ []
+
+[181
+
+
+] [182] [183] [184] [185] [186] [187] [188] [189] [190] [191] [192]
+[193] [194] [195] [196] [197] [198] [199] [200] [201] [202] [203] [204]
+[205]
+Overfull \hbox (702.78308pt too wide) detected at line 725
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 724--727
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 727--730
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 730--732
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 732--734
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 734--934
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 934--1056
+[] [] []
+ []
+
+[206
+
+
+] [207] [208] [209] [210] [211] [212] [213] [214] [215] [216] [217]
+[218] [219] [220] [221] [222] [223] [224] [225]
+Overfull \hbox (12.67613pt too wide) in paragraph at lines 1074--1075
+\T1/cmtt/m/n/10.95 review/geometry_comparison.md\T1/cmr/m/n/10.95 (-20) ; its m
+achine-readable coun-ter-part is \T1/cmtt/m/n/10.95 results/car/roi_review/
+ []
+
+[226
+
+]
+Overfull \hbox (702.78308pt too wide) detected at line 1080
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 1079--1082
+[] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 1082--1085
+[] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 1085--1087
+[] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 1087--1089
+[] [] [] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 1089--1093
+[] [] [] [] [] []
+ []
+
+[227
+
+]
+Overfull \hbox (13.26666pt too wide) in paragraph at lines 1098--1099
+\T1/cmtt/m/n/10.95 final_human_review/frozen_narrow_candidate_1.json \T1/cmr/m/
+n/10.95 (-20) and \T1/cmtt/m/n/10.95 results/car/roi_review/final_
+ []
+
+
+Overfull \hbox (8.70067pt too wide) in paragraph at lines 1098--1099
+\T1/cmr/m/n/10.95 (-20) rated doc-u-men-tary ap-proval. The re-view date, re-vi
+ewer iden-tity/qualifications/affiliation/signature,
+ []
+
+
+Overfull \hbox (33.01666pt too wide) in paragraph at lines 1100--1101
+[]\T1/cmr/m/n/10.95 (-20) The re-tained internal-only con-tact sheets are \T1/c
+mtt/m/n/10.95 results/car/roi_review/candidate_8f542b6a550b/
+ []
+
+
+Overfull \hbox (25.15437pt too wide) in paragraph at lines 1100--1101
+\T1/cmtt/m/n/10.95 contact_sheet_false.png\T1/cmr/m/n/10.95 (-20) , \T1/cmtt/m/
+n/10.95 results/car/roi_review/candidate_8f542b6a550b/contact_sheet_
+ []
+
+
+Overfull \hbox (19.496pt too wide) in paragraph at lines 1100--1101
+\T1/cmtt/m/n/10.95 true.png\T1/cmr/m/n/10.95 (-20) , \T1/cmtt/m/n/10.95 results
+/car/roi_review/candidate_8f542b6a550b/second_review/contact_sheet_
+ []
+
+
+Overfull \hbox (25.15437pt too wide) in paragraph at lines 1100--1101
+\T1/cmtt/m/n/10.95 false.png\T1/cmr/m/n/10.95 (-20) , \T1/cmtt/m/n/10.95 result
+s/car/roi_review/candidate_8f542b6a550b/second_review/contact_sheet_
+ []
+
+
+Overfull \hbox (35.30493pt too wide) in paragraph at lines 1100--1101
+\T1/cmtt/m/n/10.95 true.png\T1/cmr/m/n/10.95 (-20) , \T1/cmtt/m/n/10.95 results
+/car/roi_review/final_human_review/contact_sheet_false.png \T1/cmr/m/n/10.95 (-
+20) and \T1/cmtt/m/n/10.95 results/
+ []
+
+
+Overfull \hbox (7.04247pt too wide) in paragraph at lines 1100--1101
+\T1/cmtt/m/n/10.95 review/final_human_review/overlays/ \T1/cmr/m/n/10.95 (-20) 
+and \T1/cmtt/m/n/10.95 results/car/roi_review/final_human_review/
+ []
+
+
+Overfull \hbox (1.40898pt too wide) in paragraph at lines 1102--1103
+[]\T1/cmtt/m/n/10.95 results/car/roi_review/final_human_review/review_manifest.
+csv \T1/cmr/m/n/10.95 (-20) and \T1/cmtt/m/n/10.95 results/car/
+ []
+
+
+Overfull \hbox (0.82845pt too wide) in paragraph at lines 1102--1103
+\T1/cmtt/m/n/10.95 roi_review/candidate_8f542b6a550b/review_manifest.csv \T1/cm
+r/m/n/10.95 (-20) are byte-identical sam-pling man-
+ []
+
+[228
+
+]) (appendices/appendix_H.tex [229]
+Appendix H.
+
+Overfull \hbox (449.55356pt too wide) detected at line 11
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 10--13
+[] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 13--16
+[] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 16--18
+[] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 18--20
+[] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 20--36
+[] []
+ []
+
+[230
+
+]) (appendices/appendix_I.tex [231]
+Appendix I.
+[232
+
+]
+Overfull \hbox (702.78308pt too wide) detected at line 25
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 24--27
+[] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 27--30
+[] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 30--32
+[] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 32--34
+[] [] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 34--53
+[] [] [] []
+ []
+
+[233
+
+] [234]
+Overfull \hbox (702.78308pt too wide) detected at line 61
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 60--63
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 63--66
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 66--68
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 68--70
+[] [] []
+ []
+
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line 82.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line 82.
+
+Underfull \hbox (badness 10000) in alignment at lines 70--89
+[] [] []
+ []
+
+[235
+
+
+] [236] [237]
+Overfull \hbox (702.78308pt too wide) detected at line 97
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 96--99
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 99--102
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 102--104
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 104--106
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 106--125
+[] [] []
+ []
+
+[238
+
+
+]
+Overfull \hbox (702.78308pt too wide) detected at line 133
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 132--135
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 135--138
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 138--140
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 140--142
+[] [] []
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 142--161
+[] [] []
+ []
+
+[239
+
+
+]) [240
+
+] (main.bbl [241
+
+
+]) [242] (main.aux)
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+ ***********
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: E99E0F29110188B914AEEBA02D8F0AB6;40488.
+ ) 
+Here is how much of TeX's memory you used:
+ 16407 strings out of 467871
+ 286778 string characters out of 5418375
+ 1150299 words of memory out of 5000000
+ 44012 multiletter control sequences out of 15000+600000
+ 655374 words of font info for 209 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 75i,12n,79p,7263b,692s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Users/rajna/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/
+cmex10.pfb><C:/Users/rajna/AppData/Local/Programs/MiKTeX/fonts/type1/public/ams
+fonts/cm/cmmi10.pfb><C:/Users/rajna/AppData/Local/Programs/MiKTeX/fonts/type1/p
+ublic/amsfonts/cm/cmmi8.pfb><C:/Users/rajna/AppData/Local/Programs/MiKTeX/fonts
+/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/rajna/AppData/Local/Programs/MiKT
+eX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/rajna/AppData/Local/Progra
+ms/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/rajna/AppData/Loc
+al/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/rajna/App
+Data/Local/Programs/MiKTeX/fonts/type1/public/cm-super/sfbx1000.pfb><C:/Users/r
+ajna/AppData/Local/Programs/MiKTeX/fonts/type1/public/cm-super/sfbx1095.pfb><C:
+/Users/rajna/AppData/Local/Programs/MiKTeX/fonts/type1/public/cm-super/sfbx1200
+.pfb><C:/Users/rajna/AppData/Local/Programs/MiKTeX/fonts/type1/public/cm-super/
+sfbx1440.pfb><C:/Users/rajna/AppData/Local/Programs/MiKTeX/fonts/type1/public/c
+m-super/sfbx2074.pfb><C:/Users/rajna/AppData/Local/Programs/MiKTeX/fonts/type1/
+public/cm-super/sfbx2488.pfb><C:/Users/rajna/AppData/Local/Programs/MiKTeX/font
+s/type1/public/cm-super/sfrm0800.pfb><C:/Users/rajna/AppData/Local/Programs/MiK
+TeX/fonts/type1/public/cm-super/sfrm1000.pfb><C:/Users/rajna/AppData/Local/Prog
+rams/MiKTeX/fonts/type1/public/cm-super/sfrm1095.pfb><C:/Users/rajna/AppData/Lo
+cal/Programs/MiKTeX/fonts/type1/public/cm-super/sfrm1200.pfb><C:/Users/rajna/Ap
+pData/Local/Programs/MiKTeX/fonts/type1/public/cm-super/sfrm1440.pfb><C:/Users/
+rajna/AppData/Local/Programs/MiKTeX/fonts/type1/public/cm-super/sfti0900.pfb><C
+:/Users/rajna/AppData/Local/Programs/MiKTeX/fonts/type1/public/cm-super/sfti100
+0.pfb><C:/Users/rajna/AppData/Local/Programs/MiKTeX/fonts/type1/public/cm-super
+/sfti1095.pfb><C:/Users/rajna/AppData/Local/Programs/MiKTeX/fonts/type1/public/
+cm-super/sftt0800.pfb><C:/Users/rajna/AppData/Local/Programs/MiKTeX/fonts/type1
+/public/cm-super/sftt0900.pfb><C:/Users/rajna/AppData/Local/Programs/MiKTeX/fon
+ts/type1/public/cm-super/sftt1000.pfb><C:/Users/rajna/AppData/Local/Programs/Mi
+KTeX/fonts/type1/public/cm-super/sftt1095.pfb>
+Output written on main.pdf (290 pages, 7307550 bytes).
+PDF statistics:
+ 2956 PDF objects out of 2984 (max. 8388607)
+ 661 named destinations out of 1000 (max. 500000)
+ 54965 words of extra memory for PDF output out of 61914 (max. 10000000)
+

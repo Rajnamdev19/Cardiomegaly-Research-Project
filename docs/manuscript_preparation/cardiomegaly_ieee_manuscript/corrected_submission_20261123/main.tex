@@ -1,0 +1,417 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{url}
+
+\title{A Comparative Study of CNN Architectures for Image-Level Cardiomegaly Classification: Performance, Calibration, and Exploratory Explainability}
+
+\author{[Author names, affiliations, and corresponding-author details pending]}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This study compares ResNet18, EfficientNet-B0, and MobileNetV2 for image-level classification of a supplied chest-radiograph dataset under two training conditions: with and without random horizontal-flip augmentation. Six models were trained using a common two-phase transfer-learning protocol and selected using validation ROC-AUC, with validation loss as a tie-breaker. The approved primary and secondary models were ResNet18 without flipping and EfficientNet-B0 without flipping, respectively. All six frozen models were evaluated once on a balanced held-out partition of 1,114 images using a fixed threshold of 0.5. ResNet18 without flipping achieved the highest test ROC-AUC (0.8140) and average precision (0.8118), whereas ResNet18 with flipping achieved the highest accuracy (0.7397) and F1 score (0.7487). Paired DeLong tests with Bonferroni correction identified two significant ROC-AUC comparisons, both favoring ResNet18 over MobileNetV2 within the corresponding flip condition; no exact McNemar comparison was significant after correction. Calibration leaders varied by metric. The validation-only Grad-CAM investigation produced illustrative activation maps, not evidence of anatomical localization or clinical reasoning; CAR likewise summarizes activation within a fixed geometric mask and is not segmentation or localization evidence. Dataset identity, clinical label validity, patient-level independence, and redistribution rights remain unverified. These results are therefore image-level estimates on the supplied data and do not establish clinical validity, patient-level generalization, or deployment readiness.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Chest radiography, cardiomegaly, convolutional neural networks, transfer learning, calibration, Grad-CAM, image classification.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Convolutional neural networks (CNNs) are widely used to study image-level findings in chest radiographs. Large datasets such as ChestX-ray8 and CheXpert illustrate both the scale of this work and the methodological importance of documenting how labels are generated and handled \cite{wang2017chestxray8,irvin2019chexpert}. The architecture papers underlying ResNet, EfficientNet, and MobileNetV2 describe established model families rather than cardiomegaly-specific algorithms \cite{he2016resnet,tan2019efficientnet,sandler2018mobilenetv2}. Transfer learning is a common design choice in medical imaging, although the effectiveness of a particular fine-tuning schedule remains task- and dataset-dependent \cite{tajbakhsh2016cnn}.
+
+This study provides a controlled empirical comparison of three ImageNet-initialized architectures, each trained with and without horizontal-flip augmentation. It evaluates discrimination, fixed-threshold classification, calibration, paired statistical comparisons, and exploratory explanation measures using existing, frozen research outputs. It does not propose a new architecture or classification algorithm. The principal contribution is a documented six-condition comparison with explicit separation of development/validation evidence from held-out test estimates.
+
+The supplied archive contains 5,552 images with two directory labels. Although related literature reports datasets with similar aggregate characteristics, matching counts and dimensions do not establish byte-level identity, image membership, label provenance, or licensing. We therefore describe the labels as operational directory labels and do not equate the negative directory with a clinically adjudicated normal class. The study answers an image-level classification question only; it does not assess patient-level generalization, diagnostic utility, or clinical deployment.
+
+\section{Related Work}
+Large-scale chest-radiograph datasets have enabled image-level classification research, while also documenting uncertainty in report-derived labels and the need to distinguish operational labels from adjudicated reference standards \cite{wang2017chestxray8,irvin2019chexpert}. Published cardiomegaly studies span segmentation and cardiothoracic-ratio estimation, computer-assisted diagnosis and report generation, and newer CNN/transformer or graph-enhanced methods \cite{thiam2024cardiomegaly,zhu2025cad,guo2026cardiographformer,yanar2025celm}. Their datasets, labels, splits, tasks, and evaluation protocols differ from the supplied archive; their reported numerical values are therefore not treated as direct benchmarks here. Similar reported image counts or dimensions do not establish that the local archive is identical to any cited dataset.
+
+ResNet uses residual connections, EfficientNet uses compound model scaling, and MobileNetV2 uses inverted residuals and linear bottlenecks \cite{he2016resnet,tan2019efficientnet,sandler2018mobilenetv2}. These are established general-purpose architectures. Medical-imaging research has examined transfer learning versus training from scratch, but does not establish that the particular schedule used in this study is optimal \cite{tajbakhsh2016cnn}. Horizontal-flip augmentation can alter orientation or laterality cues; its consequences are task-dependent and should not be assumed to generalize from one dataset or protocol \cite{shorten2019augmentation}.
+
+Discrimination and probability calibration are distinct properties, motivating the reporting of both ranking metrics and calibration summaries \cite{guo2017calibration,vancalster2019calibration}. Paired DeLong and McNemar tests account for paired predictions when comparing ROC-AUC and fixed-threshold correctness, respectively \cite{delong1988roc,mcnemar1947sampling}. Grad-CAM provides gradient-based visual explanations, while subsequent work has emphasized the need for sanity checks and careful claims about interpretability in medical AI \cite{selvaraju2017gradcam,adebayo2018sanity,ghassemi2021pitfalls}. This focused narrative context is not a systematic literature review and does not support an exhaustive novelty claim.
+
+\section{Dataset and Study Design}
+\subsection{Dataset and partitions}
+The dataset consisted of 5,552 8-bit grayscale PNG images with dimensions of \(128 \times 128\) pixels. Each of the literal \texttt{false} and \texttt{true} directories contained 2,776 images. For analysis, \texttt{true} was mapped to operational label 1 and \texttt{false} to operational label 0. This mapping is an implementation convention and does not establish clinical meaning or independent label adjudication. The available patient-identity mapping covered 0 of 5,552 images; patient independence and overlap across partitions are unknown.
+
+The supplied training portion was deterministically stratified at the image level using seed 42 to create training and validation sets. The held-out test set was retained for final evaluation. Table~\ref{tab:partitions} summarizes the final partitions. The test partition was balanced by directory label and is not an estimate of natural clinical prevalence.
+
+\begin{table}[!t]
+\caption{Dataset Partition Counts}
+\label{tab:partitions}
+\centering
+\footnotesize
+\begin{tabular}{lrrr}
+\hline
+Partition & False & True & Total\\
+\hline
+Training & 1,997 & 1,997 & 3,994\\
+Validation & 222 & 222 & 444\\
+Held-out test & 557 & 557 & 1,114\\
+\hline
+Total & 2,776 & 2,776 & 5,552\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Overview}
+The experiment crossed three architectures with two training-time augmentation conditions, yielding six runs. Validation data informed checkpoint selection and the approved primary and secondary model roles. The six selected checkpoints were then evaluated on the held-out test partition using the pre-specified threshold. Grad-CAM and CAR analyses were validation-only. Fig.~\ref{fig:workflow} summarizes this design.
+
+Stage 13 prediction-export provenance included an identifier correction. Attempt 01 used filename-stem identifiers, which collided across the two class directories. Attempt 02 joined manifest-relative paths to canonical identifiers and changed only the identifier column; its validation report records complete path/ID coverage and zero changed non-ID cells. Inference was not rerun.
+
+\begin{figure*}[!t]
+\centering
+\footnotesize
+\setlength{\fboxsep}{5pt}
+\begin{tabular}{c c c c c}
+\fbox{\parbox[c][1.1cm][c]{0.16\textwidth}{\centering 5,552 images\\128\(\times\)128 grayscale\\image-level partitions}}
+&
+\(\longrightarrow\)
+&
+\fbox{\parbox[c][1.1cm][c]{0.16\textwidth}{\centering 3 architectures\\\(\times\) 2 flip conditions\\6 experiments}}
+&
+\(\longrightarrow\)
+&
+\fbox{\parbox[c][1.1cm][c]{0.16\textwidth}{\centering Two-phase training\\validation checkpoint\\selection}}
+\\[5pt]
+\multicolumn{5}{c}{\(\Downarrow\) six frozen checkpoints; threshold \(=0.5\)}\\[5pt]
+\multicolumn{2}{c}{\fbox{\parbox[c][1.0cm][c]{0.28\textwidth}{\centering Held-out test\\1,114 images\\image-level metrics and paired tests}}}
+&
+\multicolumn{1}{c}{\(\quad+\quad\)}
+&
+\multicolumn{2}{c}{\fbox{\parbox[c][1.0cm][c]{0.28\textwidth}{\centering Validation-only exploratory analysis\\Grad-CAM and geometric-mask CAR}}}
+\end{tabular}
+\caption{Experimental design. Validation data were used for checkpoint selection; the held-out partition was used only for frozen final evaluation. The exploratory explainability analyses used validation data and do not establish anatomical localization.}
+\label{fig:workflow}
+\end{figure*}
+
+\section{Methods}
+\subsection{Architectures and training conditions}
+The compared backbones were ResNet18, EfficientNet-B0, and MobileNetV2, initialized with Torchvision ImageNet weights \cite{he2016resnet,tan2019efficientnet,sandler2018mobilenetv2}. Each final classifier was replaced with a single-logit binary head. The recorded total parameter counts were 11,177,025, 4,008,829, and 2,225,153, respectively. No architecture was introduced by this study.
+
+All images remained at their native \(128 \times 128\) dimensions; the input pipeline rejected mismatched dimensions. Grayscale intensity was replicated into three channels, then normalized using ImageNet means \([0.485,0.456,0.406]\) and standard deviations \([0.229,0.224,0.225]\). Training augmentation for both conditions included random rotation within \(\pm10^\circ\) and brightness and contrast jitter with a delta of 0.1. The flip condition additionally applied random horizontal reflection with probability 0.5. Vertical flipping and hue changes were disabled; evaluation transforms were deterministic. Image augmentation is task-dependent, so the two conditions are reported descriptively rather than interpreted as a general causal effect \cite{shorten2019augmentation}.
+
+Each run used seed 42, batch size 32, and unweighted binary cross-entropy with logits. Training comprised three head-only epochs with a frozen backbone and Adam at learning rate 0.001, followed by twelve epochs starting from the best Phase 1 validation checkpoint. During Phase 2, the architecture-specific modules listed in Table~\ref{tab:models} and the one-logit classifier were trainable, with a fresh Adam optimizer at learning rate 0.0001. A \texttt{ReduceLROnPlateau} scheduler monitored validation loss (mode=min, factor=0.5, patience=3, relative threshold \(10^{-4}\), zero cooldown, and minimum learning rate \(10^{-7}\)). The six runs comprise 90 recorded epochs in total.
+
+For each run, the selected checkpoint maximized validation ROC-AUC, with lower validation loss used to break ties. The approved primary model was ResNet18 without flip; the approved secondary model was EfficientNet-B0 without flip. These roles reflect the pre-test selection rationale and are not changed in light of held-out test results. The archived validation paired analyses found no corrected architecture comparison significant and all 12 ROC-AUC/accuracy difference bootstrap intervals included zero. These selection-affected results do not imply equivalence.
+
+Table~\ref{tab:models} summarizes the architecture and common experimental configuration.
+
+\begin{table*}[!t]
+\caption{Architecture and Common Experimental Configuration}
+\label{tab:models}
+\centering
+\footnotesize
+\begin{tabular}{lrl>{\raggedright\arraybackslash}p{0.43\textwidth}}
+\hline
+Architecture & Parameters & Initialization and head & Phase 2 trainability\\
+\hline
+ResNet18 & 11,177,025 & ImageNet; one-logit binary head & \texttt{backbone.layer4} and \texttt{backbone.fc}\\
+EfficientNet-B0 & 4,008,829 & ImageNet; one-logit binary head & \texttt{backbone.features.}\allowbreak\texttt{7}, \texttt{backbone.features.}\allowbreak\texttt{8}, and \texttt{backbone.classifier.}\allowbreak\texttt{1}\\
+MobileNetV2 & 2,225,153 & ImageNet; one-logit binary head & \texttt{backbone.features.}\allowbreak\texttt{17}, \texttt{backbone.features.}\allowbreak\texttt{18}, and \texttt{backbone.classifier.}\allowbreak\texttt{1}\\
+\hline
+\multicolumn{4}{l}{Common: seed 42; batch size 32; \(128\times128\); grayscale replicated to three channels; ImageNet normalization.}\\
+\multicolumn{4}{l}{Three frozen-backbone head-only epochs (Adam, 0.001), then 12 partially unfrozen epochs (fresh Adam, 0.0001).}\\
+\multicolumn{4}{l}{Both conditions: rotation \(\pm10^\circ\), brightness/contrast delta 0.1; flip condition: horizontal flip \(p=0.5\).}\\
+\hline
+\end{tabular}
+\end{table*}
+
+\subsection{Evaluation measures}
+Classification measures were calculated against the operational labels at a fixed probability threshold of 0.5. They included ROC-AUC, non-interpolated stepwise average precision (AP), accuracy, precision, sensitivity/recall for operational label 1, specificity for operational label 0, and F1. Confusion counts are organized by observed operational directory label and predicted operational label, in conventional TN, FP, FN, TP order. All are image-level measures; the operational labels are not clinically adjudicated.
+
+Calibration was summarized by expected calibration error (ECE) and maximum calibration error (MCE) using ten equal-width probability bins, the Brier score, and binary log loss. Test log loss used probability clipping at \(10^{-15}\). Reliability diagrams compare bin-level mean predicted probability with the observed positive fraction. Calibration is relevant alongside discrimination because ranking performance alone does not determine the reliability of predicted probabilities \cite{guo2017calibration,vancalster2019calibration}.
+
+For bin \(b\), let \(n_b\) be the number of predictions, \(\operatorname{acc}(b)\) their observed positive fraction, and \(\operatorname{conf}(b)\) their mean predicted probability. ECE is the bin-size-weighted mean absolute gap, and MCE is the largest bin gap, as defined in (\ref{eq:calibration}):
+\begin{equation}
+\begin{aligned}
+\operatorname{ECE} &=
+\sum_{b=1}^{10}\frac{n_b}{N}
+\left|\operatorname{acc}(b)-\operatorname{conf}(b)\right|,\\
+\operatorname{MCE} &=
+\max_b\left|\operatorname{acc}(b)-\operatorname{conf}(b)\right|.
+\end{aligned}
+\label{eq:calibration}
+\end{equation}
+The Brier score is the mean squared probability error, \(N^{-1}\sum_{i=1}^{N}(p_i-y_i)^2\); log loss is the mean binary negative log likelihood with the recorded clipping convention.
+
+\subsection{Paired statistical analyses}
+Within each of the two flip conditions, the three architecture pairs were compared using paired DeLong tests for ROC-AUC and two-sided exact McNemar tests for fixed-threshold correctness \cite{delong1988roc,mcnemar1947sampling}. Thus, for each test type, the six-comparison family comprised the three architecture pairs under both flip conditions. Each family used \(p_{\mathrm{adj}}=\min(1,6\times p_{\mathrm{raw}})\); adjusted p-values were evaluated against nominal \(\alpha=0.05\), equivalent to a raw-p cutoff of \(0.05/6=0.008333\). The same adjustment rule was used for the six protocol-specified CAR contrasts. We also report the archived 2,000-resample paired image-level bootstrap results (seed 42; percentile 95\% intervals with linear interpolation). The shared image indices preserve pairing. These intervals do not account for unknown patient clustering, multiple seeds, or site variation. No inferential flip-versus-no-flip test was performed. Validation comparisons are selection-affected because validation data informed checkpoint selection; nonsignificance is not evidence of equivalence.
+
+\subsection{Exploratory explainability and CAR}
+Grad-CAM was applied to two shared development-validation examples, one per operational directory label, across all six trained conditions. The examples were selected as the lexicographically smallest shared validation identifiers within each label, without selection by prediction correctness or by the resulting maps; each checkpoint's archived predicted class was explained. Target layers were ResNet18 \texttt{layer4.1}, EfficientNet-B0 \texttt{features.8}, and MobileNetV2 \texttt{features.18}. Gradients of the target-class score were spatially averaged to weight feature channels; the positive weighted activation was upsampled to the input resolution. The six archived figure groups separate the original radiograph, activation heatmap, and overlay for the two flip conditions within each architecture. Fig.~\ref{fig:gradcam} presents the archived overlays for both selected cases across all six conditions; the full-resolution groups are provided in Supplementary Figures S2--S4. Grad-CAM visualizes model activation patterns only. These illustrative maps do not establish anatomical segmentation, clinically meaningful localization, diagnostic reasoning, diagnostic correctness, or clinical validity. Two selected examples do not establish general explainability performance across the dataset \cite{selvaraju2017gradcam,adebayo2018sanity,ghassemi2021pitfalls}.
+
+The exploratory Class Activation Ratio (CAR) analysis used 444 validation records for each of the six conditions. CAR was calculated from a normalized activation map \(A\) and a fixed binary geometric mask \(M\):
+\begin{equation}
+\operatorname{CAR}(A,M)=
+\frac{\sum_{i,j} A_{ij}M_{ij}}
+{\sum_{i,j} A_{ij}+\epsilon},
+\label{eq:car}
+\end{equation}
+with \(\epsilon=10^{-8}\). Equation~\ref{eq:car} measures the fraction of normalized activation mass within the chosen mask. The \(128\times128\) mask was an ellipse centered at normalized coordinates \((0.50,0.58)\), with horizontal and vertical radii 0.28 and 0.32. It contained 4,540 pixels (27.70996\% geometric coverage; bounds \(x=28\)--99, \(y=34\)--114). This was a fixed geometric region, not an anatomical segmentation. CAR is not heart segmentation, cardiac-silhouette coverage, diagnostic evidence, or validated localization.
+
+The protocol-specified inferential analyses comprised six no-flip contrasts (TP versus FN and TN versus FP for each architecture), using two-sided Mann--Whitney \(U\) tests with tie-corrected normal approximation and continuity correction, followed by \(p_{\mathrm{adj}}=\min(1,6\times p_{\mathrm{raw}})\). Adjusted CAR p-values were evaluated against nominal \(\alpha=0.05\), equivalent to comparing raw p-values with \(0.008333\). These validation analyses are exploratory and selection-affected. All-six-condition CAR summaries and flip-versus-no-flip summaries are descriptive only; no additional inferential comparison, effect size, or confidence interval was added.
+
+\section{Results}
+\subsection{Validation and model selection}
+Table~\ref{tab:validation} reports the six validation conditions. ResNet18 without flip had the highest validation ROC-AUC (0.8241), AP (0.8272), accuracy (0.7410), and F1 (0.7461). EfficientNet-B0 without flip had the lowest validation ECE (0.0458), MCE (0.0947), Brier score (0.1844), and log loss (0.5531). The approved primary role emphasizes discrimination and thresholded classification, while the secondary role retains a calibration-oriented comparator. These development estimates informed model selection and are not independent confirmation.
+
+\begin{table*}[!t]
+\caption{Validation Classification Results Used for Development and Selection}
+\label{tab:validation}
+\centering
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\hline
+Condition & ROC-AUC & AP & Accuracy & Precision & Sensitivity & Specificity & F1 & \(n\)\\
+\hline
+ResNet18, no flip & 0.824061 & 0.827209 & 0.740991 & 0.731602 & 0.761261 & 0.720721 & 0.746137 & 444\\
+ResNet18, flip & 0.805495 & 0.803890 & 0.722973 & 0.705394 & 0.765766 & 0.680180 & 0.734341 & 444\\
+EfficientNet-B0, no flip & 0.796486 & 0.770747 & 0.725225 & 0.708333 & 0.765766 & 0.684685 & 0.735931 & 444\\
+EfficientNet-B0, flip & 0.797784 & 0.779046 & 0.731982 & 0.748792 & 0.698198 & 0.765766 & 0.722611 & 444\\
+MobileNetV2, no flip & 0.792428 & 0.779210 & 0.713964 & 0.723005 & 0.693694 & 0.734234 & 0.708046 & 444\\
+MobileNetV2, flip & 0.785651 & 0.782588 & 0.720721 & 0.714912 & 0.734234 & 0.707207 & 0.724444 & 444\\
+\hline
+\end{tabular}}
+\end{table*}
+
+\subsection{Held-out test classification}
+All six frozen checkpoints were evaluated on the 1,114-image held-out partition at threshold 0.5. Table~\ref{tab:test} reports the complete core classification measures and confusion counts; Fig.~\ref{fig:confusions} visualizes the same thresholded counts. ResNet18 without flip led ROC-AUC (0.814036) and AP (0.811804); ResNet18 with flip led accuracy (0.739677) and F1 (0.748700). No condition led every measure.
+
+\begin{table*}[!t]
+\caption{Held-Out Test Classification Results at Threshold 0.5}
+\label{tab:test}
+\centering
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrrrrr}
+\hline
+Condition & ROC-AUC & AP & Accuracy & Precision & Sensitivity & Specificity & F1 & TN & FP & FN & TP & \(n\)\\
+\hline
+ResNet18, no flip & 0.814036 & 0.811804 & 0.720826 & 0.697749 & 0.779174 & 0.662478 & 0.736217 & 369 & 188 & 123 & 434 & 1,114\\
+ResNet18, flip & 0.813044 & 0.807194 & 0.739677 & 0.723618 & 0.775583 & 0.703770 & 0.748700 & 392 & 165 & 125 & 432 & 1,114\\
+EfficientNet-B0, no flip & 0.786633 & 0.766317 & 0.711849 & 0.696013 & 0.752244 & 0.671454 & 0.723037 & 374 & 183 & 138 & 419 & 1,114\\
+EfficientNet-B0, flip & 0.784209 & 0.765109 & 0.710054 & 0.729412 & 0.667864 & 0.752244 & 0.697282 & 419 & 138 & 185 & 372 & 1,114\\
+MobileNetV2, no flip & 0.780393 & 0.770355 & 0.701077 & 0.694444 & 0.718133 & 0.684022 & 0.706090 & 381 & 176 & 157 & 400 & 1,114\\
+MobileNetV2, flip & 0.766249 & 0.756959 & 0.701077 & 0.693103 & 0.721724 & 0.680431 & 0.707124 & 379 & 178 & 155 & 402 & 1,114\\
+\hline
+\end{tabular}}
+\end{table*}
+
+The ROC and precision--recall curves in Figs.~\ref{fig:roc} and \ref{fig:pr} provide threshold-independent views of the six test conditions. Fig.~\ref{fig:metric_comparison} contrasts the threshold-dependent and ranking metrics. The archived precision--recall SVG contained a closing segment caused by the order in which the initial \((\text{recall}=0,\text{precision}=1)\) point was drawn. For the manuscript copy only, that existing point was moved to the beginning of each polyline; the archived predictions, curve coordinates, and AP values were not recalculated or changed. The calibration diagrams in Fig.~\ref{fig:calibration} show differing reliability patterns across the models.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/stage13_roc_curves.pdf}
+\caption{ROC curves for the six conditions on the held-out test partition. AUC values are included in the legend.}
+\label{fig:roc}
+\end{figure*}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/stage13_precision_recall_curves.png}
+\caption{Precision--recall curves for the six held-out test conditions. AP is calculated using the archived non-interpolated stepwise convention.}
+\label{fig:pr}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/stage13_calibration_reliability.pdf}
+\caption{Held-out test reliability diagrams using ten equal-width bins. The diagonal is perfect calibration; bin-level estimates can be unstable when bin counts are small.}
+\label{fig:calibration}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\makebox[\textwidth][c]{%
+\includegraphics[width=0.31\textwidth]{figures/confusion_resnet18_no_flip.pdf}\hfill
+\includegraphics[width=0.31\textwidth]{figures/confusion_resnet18_horizontal_flip.pdf}\hfill
+\includegraphics[width=0.31\textwidth]{figures/confusion_efficientnet_b0_no_flip.pdf}}
+\\[-3pt]
+\makebox[\textwidth][c]{%
+\includegraphics[width=0.31\textwidth]{figures/confusion_efficientnet_b0_horizontal_flip_rendered.png}\hfill
+\includegraphics[width=0.31\textwidth]{figures/confusion_mobilenet_v2_no_flip.pdf}\hfill
+\includegraphics[width=0.31\textwidth]{figures/confusion_mobilenet_v2_horizontal_flip.pdf}}
+\caption{Display-only vector confusion matrices for the six held-out test conditions at threshold 0.5. Cells contain numerical counts only. Rows show the operational negative/positive directory label and columns the predicted operational negative/positive label; these are not clinically adjudicated labels. Counts are also reported in Table~\ref{tab:test}.}
+\label{fig:confusions}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.84\textwidth]{figures/stage13_metric_comparison.png}
+\caption{Comparison of the recorded held-out test classification measures across the six conditions. The underlying numeric values are reported in Table~\ref{tab:test}.}
+\label{fig:metric_comparison}
+\end{figure*}
+
+\subsection{Calibration}
+Table~\ref{tab:calibration} shows that calibration leaders differed by metric. MobileNetV2 with flip had the lowest test ECE (0.033361), whereas EfficientNet-B0 without flip had the lowest MCE (0.096949), Brier score (0.189300), and log loss (0.559767). Thus, no single condition dominated discrimination, fixed-threshold classification, and calibration simultaneously.
+
+\begin{table*}[!t]
+\caption{Held-Out Test Calibration Results}
+\label{tab:calibration}
+\centering
+\footnotesize
+\begin{tabular}{lrrrrr}
+\hline
+Condition & ECE & MCE & Brier score & Log loss & Bins\\
+\hline
+ResNet18, no flip & 0.174326 & 0.308862 & 0.214033 & 0.795073 & 10\\
+ResNet18, flip & 0.149154 & 0.226154 & 0.201659 & 0.671750 & 10\\
+EfficientNet-B0, no flip & 0.041795 & 0.096949 & 0.189300 & 0.559767 & 10\\
+EfficientNet-B0, flip & 0.051659 & 0.112440 & 0.192502 & 0.571439 & 10\\
+MobileNetV2, no flip & 0.055288 & 0.093631 & 0.193806 & 0.571939 & 10\\
+MobileNetV2, flip & 0.033361 & 0.111206 & 0.197441 & 0.576238 & 10\\
+\hline
+\end{tabular}
+\end{table*}
+
+\subsection{Paired comparisons}
+Table~\ref{tab:paired} and Fig.~\ref{fig:paired} report the corrected paired tests. The DeLong comparisons of ResNet18 with MobileNetV2 were significant after correction in the no-flip condition (\(p_{\mathrm{adj}}=0.040853\)) and flip condition (\(p_{\mathrm{adj}}=0.001639\)). The adjusted p-values are evaluated against nominal \(\alpha=0.05\), equivalent to comparing raw p-values against \(0.008333\). One corrected DeLong comparison was significant in each augmentation condition; together, these represent two of the six architecture-pair comparisons across both conditions. No exact McNemar comparison passed correction. These results do not establish equivalence for nonsignificant pairs. Paired bootstrap intervals are provided in the supplementary material.
+
+\begin{table*}[!t]
+\caption{Paired Test Comparisons}
+\label{tab:paired}
+\centering
+\footnotesize
+\begin{tabular}{llrrr}
+\hline
+Condition & Pair & AUC difference & DeLong \(p_{\mathrm{adj}}\) & McNemar \(p_{\mathrm{adj}}\)\\
+\hline
+No flip & ResNet18 -- EfficientNet-B0 & 0.027404 & 0.217201 & 1.000000\\
+No flip & ResNet18 -- MobileNetV2 & 0.033644 & 0.040853 & 1.000000\\
+No flip & EfficientNet-B0 -- MobileNetV2 & 0.006240 & 1.000000 & 1.000000\\
+Flip & ResNet18 -- EfficientNet-B0 & 0.028835 & 0.144092 & 0.368245\\
+Flip & ResNet18 -- MobileNetV2 & 0.046795 & 0.001639 & 0.061864\\
+Flip & EfficientNet-B0 -- MobileNetV2 & 0.017960 & 0.931066 & 1.000000\\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/stage13_paired_comparisons.png}
+\caption{Bonferroni-adjusted paired DeLong and exact McNemar \(p\)-values for the six architecture pairs. The dashed line marks adjusted \(p=0.05\), equivalent to the raw-p cutoff \(0.008333\) for each six-comparison family.}
+\label{fig:paired}
+\end{figure}
+
+\subsection{Descriptive validation error analysis}
+The archived error analysis is summarized in Table~\ref{tab:errors}. The count of 135 high-confidence wrong-class records is a count of model--image records (incorrect-class probability at least 0.90), not unique images. These descriptive counts do not identify radiographic causes, pathology, patient counts, or reasons for model errors.
+
+\begin{table}[!t]
+\caption{Descriptive Validation Error Summary}
+\label{tab:errors}
+\centering
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.61\columnwidth}r}
+\hline
+Measure & Count\\
+\hline
+Images misclassified by all six models & 30\\
+Images misclassified by at least five models & 59\\
+Images misclassified by exactly one model & 47\\
+Images with unanimous binary predictions & 242\\
+Images with any prediction disagreement & 202\\
+High-confidence wrong-class model--image records & 135\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Exploratory CAR results}
+Table~\ref{tab:car_summary} and Fig.~\ref{fig:car_distribution} summarize the validation CAR distributions. Means ranged from 0.3605 to 0.5193 across conditions. These values depend on the selected mask geometry and should not be interpreted as anatomical coverage. The descriptive flip-minus-no-flip mean differences were \(-0.003305\) for ResNet18, \(-0.007439\) for EfficientNet-B0, and \(0.002238\) for MobileNetV2; no inferential augmentation test was conducted (Fig.~\ref{fig:car_augmentation}). The protocol-specified no-flip contrasts are listed in Table~\ref{tab:car_contrasts} and visualized in Fig.~\ref{fig:car_contrasts}.
+
+\begin{table*}[!t]
+\caption{Validation CAR Descriptive Summaries}
+\label{tab:car_summary}
+\centering
+\footnotesize
+\begin{tabular}{lrrrrrr}
+\hline
+Condition & \(n\) & Mean & Median & \(Q_1\) & \(Q_3\) & Range\\
+\hline
+ResNet18, no flip & 444 & 0.363841 & 0.375606 & 0.341283 & 0.400924 & 0.128118--0.527532\\
+ResNet18, flip & 444 & 0.360535 & 0.368725 & 0.332042 & 0.398730 & 0.113898--0.515029\\
+EfficientNet-B0, no flip & 444 & 0.407463 & 0.424893 & 0.326266 & 0.499015 & 0.048979--0.743630\\
+EfficientNet-B0, flip & 444 & 0.400023 & 0.420548 & 0.327943 & 0.489323 & 0.044781--0.679442\\
+MobileNetV2, no flip & 444 & 0.517110 & 0.528918 & 0.449209 & 0.599473 & 0.082113--0.813991\\
+MobileNetV2, flip & 444 & 0.519348 & 0.533578 & 0.438491 & 0.623355 & 0.070074--0.798136\\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/car_condition_distributions.png}
+\caption{Validation CAR distributions for the six conditions. CAR is an activation-distribution proxy tied to the fixed geometric mask, not a measure of anatomical segmentation or localization.}
+\label{fig:car_distribution}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/car_no_flip_planned_contrasts_cropped.png}
+\caption{Protocol-specified validation CAR contrasts within no-flip conditions. The six adjusted tests are exploratory and selection-affected.}
+\label{fig:car_contrasts}
+\end{figure*}
+
+\begin{table*}[!t]
+\caption{Protocol-Specified No-Flip CAR Contrasts}
+\label{tab:car_contrasts}
+\centering
+\footnotesize
+\begin{tabular}{llrrrr}
+\hline
+Architecture & Contrast & \(n_A/n_B\) & Median \(A\) & Median \(B\) & \(p_{\mathrm{adj}}\)\\
+\hline
+ResNet18 & TP vs. FN & 169/53 & 0.379487 & 0.359185 & 0.313366\\
+ResNet18 & TN vs. FP & 160/62 & 0.371349 & 0.386181 & 0.356270\\
+EfficientNet-B0 & TP vs. FN & 170/52 & 0.459972 & 0.325608 & 0.000014\\
+EfficientNet-B0 & TN vs. FP & 152/70 & 0.422278 & 0.424001 & 1.000000\\
+MobileNetV2 & TP vs. FN & 154/68 & 0.477724 & 0.557809 & \(7.26\times10^{-7}\)\\
+MobileNetV2 & TN vs. FP & 163/59 & 0.587597 & 0.448526 & \(5.70\times10^{-15}\)\\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/car_augmentation_descriptive_differences_cropped.png}
+\caption{Descriptive validation CAR differences (horizontal flip minus no flip). No inferential augmentation comparisons were performed.}
+\label{fig:car_augmentation}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/gradcam_validation_composite.png}
+\caption{Illustrative Grad-CAM heatmap overlays for two selected examples from the development-validation partition. Rows show Case A (operational directory label \texttt{false}, archived identifier \texttt{cardiomegaly\_set/train/false/10}) and Case B (operational directory label \texttt{true}, archived identifier \texttt{cardiomegaly\_set/train/true/1000}); the split manifest identifies both records as validation examples despite the retained \texttt{train} path component. Columns show the six architecture and augmentation conditions. Each panel overlays the archived activation heatmap on its original radiograph; the separate original images and heatmaps are shown in Supplementary Figures S2--S4. Grad-CAM visualizes model activation patterns and does not establish anatomical segmentation, clinically meaningful localization, diagnostic reasoning, diagnostic correctness, or clinical validity. Two examples do not establish general explainability performance.}
+\label{fig:gradcam}
+\end{figure*}
+
+\section{Discussion}
+This controlled comparison shows that performance depended on the metric and training condition. ResNet18 without flip had the highest test ROC-AUC and AP, while ResNet18 with flip had the highest threshold-specific accuracy and F1. Calibration rankings differed from both discrimination and thresholded performance. These are descriptive comparisons among six trained instances under one seed and one split, not estimates of architecture-wide performance distributions.
+
+The paired test analyses provide limited evidence of ROC-AUC differences for the two ResNet18--MobileNetV2 comparisons, one per flip condition, after the specified correction. No corrected McNemar comparison was significant. Bootstrap intervals, which are image-level and unadjusted, are reported separately and do not address patient clustering. Neither nonsignificant tests nor overlapping intervals establish equivalence.
+
+The validation CAR analyses are secondary and exploratory. Significant contrasts were observed in some model/error-group comparisons, with direction varying by contrast; they do not establish that activation corresponded to cardiac anatomy or caused a classification outcome. CAR is a mask-dependent activation-mass fraction, and geometric mask coverage is not cardiac-silhouette coverage. The validation-only Grad-CAM investigation produced six architecture/label figure groups for the same two selected examples across all six conditions. The displayed overlays and supplementary source groups are illustrative activation maps only; they do not establish anatomical segmentation, clinically meaningful localization, clinical reasoning, diagnostic correctness, or clinical validity. Two examples do not establish general explainability performance across the dataset.
+
+\section{Limitations}
+Several limitations govern interpretation. First, the source identity of the local dataset, its relationship to named public archives, and the label-generation process have not been independently established. The directory labels are operational; the \texttt{false} directory is not confirmed as clinically normal, and neither label is established as a clinically adjudicated reference standard. Second, patient identity mapping is unavailable for all 5,552 images. Patient-level independence and cross-partition overlap are unknown, so image-level resampling and metrics may understate uncertainty if images are clustered by patient.
+
+Third, the test set is balanced by directory label and does not represent an established natural clinical prevalence. Only one seed and one split were used, with no multi-seed or multi-site variation analysis. Validation estimates are selection-affected because they informed checkpoint selection. Fourth, the study contains no external validation, prospective evaluation, reader study, or clinical validation. No claim of diagnostic effectiveness or clinical deployment readiness is supported.
+
+Fifth, CAR is an exploratory activation-distribution proxy computed using a fixed geometric mask. It is not segmentation, localization, diagnostic evidence, or a clinically validated measure; the ROI approval is researcher-reported verbal confirmation and is not independently corroborated by signed documentation. Finally, broader dataset redistribution rights and the privacy/ethics determination remain unresolved. The user reports that publication permission was obtained for the selected validation Grad-CAM examples, but no separate permission record or correspondence documenting the grantor, exact scope, attribution, or restrictions was found in the workspace. This confirmation is not treated as a dataset license or broader redistribution authorization; institutional and rights-holder decisions remain necessary, and the manuscript does not assert that ethics review is unnecessary.
+
+\section{Conclusion}
+We compared three ImageNet-initialized CNN architectures across six image-level training conditions on the supplied dataset. ResNet18 without flip led test ROC-AUC and AP, while ResNet18 with flip led test accuracy and F1; calibration leaders varied by metric. Two corrected paired DeLong comparisons favored ResNet18 over MobileNetV2, and no corrected McNemar comparison was significant. Validation-only CAR results are exploratory and do not demonstrate anatomical localization. Given unresolved provenance, label validity, patient independence, and publication rights, these findings should be interpreted as image-level estimates for the supplied archive, not evidence of clinical generalization or readiness.
+
+\section*{Author and Governance Statements}
+\textbf{Draft status:} Author names, affiliations, corresponding-author details, ORCIDs, funding, conflicts of interest, ethics/privacy determination, consent or waiver information, author contributions, acknowledgments, and data/code availability statements require author and institutional input. No missing declaration is inferred in this draft. The user has confirmed permission to include the selected validation Grad-CAM examples in this manuscript and its supplement; the underlying permission source, terms, attribution, and restrictions were not documented in the workspace. Broader dataset redistribution rights remain unresolved; see the accompanying author checklist.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,51 @@
+\chapter*{Comprehensive report: organization and use}
+\phantomsection
+\addcontentsline{toc}{chapter}{Comprehensive report: organization and use}
+\label{md-report-readme}
+
+The report covers 16 chapters and appendices A--I, plus the evidence and visual registers. Its compiled master document is \texttt{latex/\allowbreak{}main.\allowbreak{}tex}; the Markdown files remain readable reference sources and are preserved in the generated LaTeX project under \texttt{latex/\allowbreak{}source/\allowbreak{}markdown/\allowbreak{}}. Relative links assume the directory structure is preserved.
+
+\section*{Evidence hierarchy}
+\phantomsection
+\addcontentsline{toc}{section}{Evidence hierarchy}
+\label{md-report-readme-1}
+
+\begin{enumerate}
+\item Original configuration, manifest, archive member, checkpoint metadata, prediction export, machine-readable evaluation output, authorization/lock, or test record.
+\item Derived analysis generated from those original records, including reports, consolidated tables, and plots.
+\item Current methodology, decision, and research-log documents.
+\item Historical milestone notes and manuscript-preparation syntheses.
+\end{enumerate}
+
+The hierarchy is claim-specific: the Stage 12 decision is authoritative for the approved model roles, while Stage 13 execution metadata and outputs are authoritative for the independent test analysis. Stage 14 CAR execution and its versioned approval/configuration records are authoritative for the auxiliary validation-only CAR analysis. Historical documents are retained as point-in-time records and are not rewritten as current evidence.
+
+\section*{Supplied report tables and figures}
+\phantomsection
+\addcontentsline{toc}{section}{Supplied report tables and figures}
+\label{md-report-readme-2}
+
+The \texttt{tables/\allowbreak{}} CSVs are report-specific copies of aggregate source data. They exclude per-image prediction rows and held-out images. Each copied table is linked to its origin in the relevant chapter or appendix. The \texttt{figures/\allowbreak{}} directory contains 44 report figures, including four CAR visualizations derived from actual validation-only results, three explanatory diagrams, two Stage 13 statistical charts, five ROI-review visuals, and six validation-only Grad-CAM figures. Two selected validation examples are represented across six frozen model conditions; their provenance is bundled under \texttt{latex/\allowbreak{}evidence/\allowbreak{}}. CAR output summaries are copied in \texttt{tables/\allowbreak{}}; the per-image CAR results and execution integrity manifest remain in the source run directory. Stage 13 metrics and statistical results were not recalculated; Stage 14 CAR summaries and protocol-specified validation comparisons were computed as documented. No held-out test image or full classification prediction export is included.
+
+\section*{Reproducibility and compilation}
+\phantomsection
+\addcontentsline{toc}{section}{Reproducibility and compilation}
+\label{md-report-readme-3}
+
+The Markdown sources can be read directly in a Markdown viewer, but the compiled deliverable is built from \texttt{latex/\allowbreak{}main.\allowbreak{}tex}. Compile with pdfLaTeX, BibTeX, pdfLaTeX, and pdfLaTeX. This report revision compiled locally with MiKTeX and produced a 290-page PDF; the Overleaf ZIP passed integrity and inventory checks, but a hosted Overleaf PDF was not verified. The CAR figures are embedded in Chapter 14. The separate IEEE sources under \texttt{docs/\allowbreak{}manuscript\_\allowbreak{}preparation/\allowbreak{}ieee\_\allowbreak{}latex/\allowbreak{}} are not a build dependency and were not modified as part of this report update.
+
+\section*{Exclusions}
+\phantomsection
+\addcontentsline{toc}{section}{Exclusions}
+\label{md-report-readme-4}
+
+The report bundle excludes held-out test images, full per-image prediction exports, credentials, private upload bundles, and model checkpoint payloads. The selected ROI figures show training-partition samples only; the Grad-CAM figures show two validation-partition examples across six conditions. They are illustrative visual evidence, not clinical validation. The complete set of 166 ROI-review PNG derivatives remains in the source review package; these are not 166 unique cases. The report does not repair the Kaggle source-package revision or its unmanifested bytecode files.
+
+\section*{Status and open work}
+\phantomsection
+\addcontentsline{toc}{section}{Status and open work}
+\label{md-report-readme-5}
+
+The report includes the preserved machine-readable summary tables and figures and an auxiliary activity ledger in Appendix I. It does not resolve source-data provenance, label semantics, patient linkage, rights, or author declarations. See Appendix H.
+
+
+\label{frontmatter-report-readme}

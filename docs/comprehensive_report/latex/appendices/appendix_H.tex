@@ -1,0 +1,69 @@
+\chapter{Glossary and Unresolved Author Inputs}
+\label{appendix-h}
+
+\label{md-h-glossary-open-inputs}
+
+\section{Glossary}
+\label{md-h-glossary-open-inputs-1}
+
+\noindent\footnotesize\textit{Source file:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}appendices/\allowbreak{}H\_\allowbreak{}glossary\_\allowbreak{}open\_\allowbreak{}inputs.\allowbreak{}md}\par\normalsize
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.2829\linewidth}>{\raggedright\arraybackslash}p{0.6861\linewidth}}
+\caption{Glossary (source Markdown table)}\label{tab:md-h-glossary-open-inputs-1}\\
+\hline \textbf{Term} & \textbf{Meaning in this report} \\ \hline
+\endfirsthead
+\multicolumn{2}{c}{\tablename\ \thetable{} -- continued}\\
+\hline \textbf{Term} & \textbf{Meaning in this report} \\ \hline
+\endhead
+\hline \multicolumn{2}{r}{Continued on next page}\\
+\endfoot
+\hline
+\endlastfoot
+AP & Average Precision using the project’s non-interpolated stepwise precision--recall convention \\ \hline
+BatchNorm & Batch normalization; frozen-parameter modules remain in evaluation mode during training in the implementation \\ \hline
+Brier score & Mean squared error between predicted probabilities and binary labels \\ \hline
+CAR & Cardiac Attention Ratio; exploratory ROI-based score, not clinically validated \\ \hline
+ECE /\allowbreak{} MCE & Expected /\allowbreak{} maximum calibration error under ten equal-width probability bins \\ \hline
+FN /\allowbreak{} FP & False negative /\allowbreak{} false positive at the stated threshold \\ \hline
+Image-level split & Images are assigned to partitions; no verified patient grouping \\ \hline
+McNemar test & Paired binary correctness comparison using discordant outcomes \\ \hline
+DeLong test & Paired comparison of ROC-AUC estimates \\ \hline
+POTHER & Literature review’s orientation-related confounder/\allowbreak{}bias discussion; not evidence of a controlled flip experiment \\ \hline
+Stage 12 & Validation-based primary/\allowbreak{}secondary decision; precedes Stage 13 \\ \hline
+Stage 13 & Frozen independent test evaluation of all six checkpoints, at threshold 0.5 \\ \hline
+Attempt 01 & Original one-time Stage 13 predictions with duplicate basename IDs \\ \hline
+Attempt 02 & Offline canonical-ID-corrected exports; prediction values unchanged \\ \hline
+Validation & 444 development images used for checkpoint selection; estimates are selection-affected \\ \hline
+\end{longtable}
+
+\section{Unresolved scientific and governance questions}
+\label{md-h-glossary-open-inputs-2}
+
+\begin{itemize}
+\item Can the local archive’s identity, source version, exact membership and label history be established from an authorized authoritative source?
+\item What was the source population, selection process, and label-generation/adjudication procedure?
+\item Can patient identifiers be recovered through authorized metadata? If not, patient overlap remains unknown.
+\item What are the dataset’s rights, license, privacy conditions, and permitted redistribution scope?
+\item Is an independently sampled patient-disjoint/external cohort available? No such validation is present in this project record.
+\item Are all detailed validation report versions and calibration-bin definitions adequate for future external reproducibility requirements?
+\item Resolve the source-package Git revision and five unmanifested \texttt{.\allowbreak{}pyc} files before making a current-source reproducibility claim.
+\end{itemize}
+
+\section{Author-supplied publication inputs}
+\label{md-h-glossary-open-inputs-3}
+
+The separate IEEE manuscript retains author placeholders. Before submission, authors must supply/approve:
+
+\begin{itemize}
+\item Author names, order, affiliations, location and correspondence details.
+\item Funding sources or an explicit no-funding statement.
+\item Conflict-of-interest declarations for all authors.
+\item Ethics/data-use determination and supporting institutional reference.
+\item Privacy authorization and any applicable waiver/consent documentation.
+\item Data availability, rights-cleared access route and restrictions.
+\item Code/artifact repository and release scope, after rights review.
+\item Author contributions and acknowledgments.
+\item Confirmed manuscript citations and publisher formatting requirements.
+\end{itemize}
+
+These are not scientific findings. The report does not invent answers.
+

@@ -1,0 +1,62 @@
+\chapter{Complete Validation and Test Metrics}
+\label{appendix-c}
+
+\label{md-c-complete-metrics}
+
+\section{Validation tables}
+\label{md-c-complete-metrics-1}
+
+The aggregate validation tables are exact byte-copies of archive members:
+
+\begin{itemize}
+\item \hyperref[tab:csv-validation_per_model_metrics]{Six-model performance metrics} --- ROC-AUC, AP, accuracy, balanced accuracy, precision, sensitivity, specificity, F1, Brier and log loss.
+\item \hyperref[tab:csv-validation_confusion_matrices]{Six confusion matrices} --- TN/FP/FN/TP at 0.5.
+\item \hyperref[tab:csv-validation_calibration_metrics]{Calibration summaries} --- ECE/MCE, calibration intercept/slope, Brier and log loss.
+\item \hyperref[tab:csv-validation_calibration_bins]{Calibration bins}.
+\item \hyperref[tab:csv-validation_per_model_error_summary]{Per-model error counts}.
+\item \hyperref[tab:csv-validation_flip_comparison]{Flip comparison}, descriptive only.
+\end{itemize}
+
+Original sources are members of \texttt{cloud/\allowbreak{}kaggle/\allowbreak{}validation\_\allowbreak{}outputs/\allowbreak{}backups/\allowbreak{}validation\_\allowbreak{}analysis\_\allowbreak{}bundle.\allowbreak{}zip}, \texttt{validation\_\allowbreak{}calibration\_\allowbreak{}backup.\allowbreak{}zip}, and \texttt{validation\_\allowbreak{}error\_\allowbreak{}analysis\_\allowbreak{}backup.\allowbreak{}zip}. Per-image predictions, high-confidence-case rows, and identifier-bearing error records are not included in this report.
+
+\section{Test tables}
+\label{md-c-complete-metrics-2}
+
+\begin{itemize}
+\item \hyperref[tab:csv-stage13_per_model_metrics]{Stage 13 per-model metrics}, including fixed-threshold counts, calibration metrics, sample size, threshold, checkpoint hash, and log-loss clip.
+\item \hyperref[tab:csv-stage13_classification_comparison]{Stage 13 classification comparison}.
+\item \hyperref[tab:csv-stage13_reliability_bins]{Reliability-bin values}.
+\item \hyperref[tab:csv-stage13_model_bootstrap_intervals]{Per-model percentile-bootstrap intervals}.
+\item \hyperref[tab:csv-stage13_paired_bootstrap_differences]{Paired AUC/accuracy difference intervals}.
+\item \hyperref[tab:csv-stage13_paired_delong]{Paired DeLong results}.
+\item \hyperref[tab:csv-stage13_exact_mcnemar]{Exact McNemar results}.
+\end{itemize}
+
+These are copied from \texttt{results/\allowbreak{}stage13\_\allowbreak{}independent\_\allowbreak{}test\_\allowbreak{}evaluation\_\allowbreak{}analysis/\allowbreak{}}. The source prediction files are not copied. The copied tables are derived outputs and should be checked against the source inventory before external release.
+
+\section{Accuracy of copies}
+\label{md-c-complete-metrics-3}
+
+Files in \texttt{tables/\allowbreak{}} are supplemental convenience copies. They do not replace original archive members or output inventories. No metrics were recomputed to create the tables. The report creation operation copied source bytes or selected aggregate ZIP members and preserved their CSV formatting.
+
+
+\section{Complete machine-readable CSV tables}
+The following long tables preserve each copied CSV header, row, and numeric precision. The companion CSV files in \path{tables/} remain authoritative machine-readable copies.
+\subsection{Stage13 Classification Comparison}
+\input{tables/stage13_classification_comparison.tex}
+\subsection{Stage13 Per Model Metrics}
+\input{tables/stage13_per_model_metrics.tex}
+\subsection{Stage13 Reliability Bins}
+\input{tables/stage13_reliability_bins.tex}
+\subsection{Validation Calibration Bins}
+\input{tables/validation_calibration_bins.tex}
+\subsection{Validation Calibration Metrics}
+\input{tables/validation_calibration_metrics.tex}
+\subsection{Validation Confusion Matrices}
+\input{tables/validation_confusion_matrices.tex}
+\subsection{Validation Per Model Error Summary}
+\input{tables/validation_per_model_error_summary.tex}
+\subsection{Validation Per Model Metrics}
+\input{tables/validation_per_model_metrics.tex}
+\subsection{Validation Flip Comparison}
+\input{tables/validation_flip_comparison.tex}

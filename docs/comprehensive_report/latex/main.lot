@@ -1,0 +1,76 @@
+\contentsline {table}{\numberline {1}{\ignorespaces Evidence Register (source Markdown table)}}{ix}{table.0.1}%
+\contentsline {table}{\numberline {2}{\ignorespaces Report-specific figure numbering and source map (source Markdown table)}}{xxviii}{table.0.2}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces Complete 14-Stage Research Chronology (source Markdown table)}}{7}{table.4.1}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {6.1}{\ignorespaces Local inventory and recorded class counts (source Markdown table)}}{12}{table.6.1}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {7.1}{\ignorespaces Model implementations (source Markdown table)}}{17}{table.7.1}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {9.1}{\ignorespaces Six run identities and selected records (source Markdown table)}}{24}{table.9.1}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {10.1}{\ignorespaces Six-model performance (source Markdown table)}}{29}{table.10.1}%
+\contentsline {table}{\numberline {10.2}{\ignorespaces Calibration (source Markdown table)}}{31}{table.10.2}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {11.1}{\ignorespaces Stage 10 comparative error analysis (source Markdown table)}}{38}{table.11.1}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {13.1}{\ignorespaces All-six test results (source Markdown table)}}{46}{table.13.1}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {14.1}{\ignorespaces Grad-CAM (source Markdown table)}}{62}{table.14.1}%
+\contentsline {table}{\numberline {14.2}{\ignorespaces Validation-only data, execution and outputs (source Markdown table)}}{66}{table.14.2}%
+\contentsline {table}{\numberline {14.3}{\ignorespaces Protocol-specified no-flip contrasts (source Markdown table)}}{68}{table.14.3}%
+\contentsline {table}{\numberline {14.4}{\ignorespaces Reviewer assessment and approval form (source Markdown table)}}{70}{table.14.4}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {A.1}{\ignorespaces Stage-to-Evidence Index (source Markdown table)}}{89}{table.A.1}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {B.1}{\ignorespaces Shared configuration (source Markdown table)}}{91}{table.B.1}%
+\contentsline {table}{\numberline {B.2}{\ignorespaces Run-level record (source Markdown table)}}{92}{table.B.2}%
+\contentsline {table}{\numberline {B.3}{\ignorespaces All Training History (verbatim CSV values)}}{94}{table.B.3}%
+\contentsline {table}{\numberline {B.4}{\ignorespaces Consolidated Experiment Results (verbatim CSV values)}}{101}{table.B.4}%
+\contentsline {table}{\numberline {B.5}{\ignorespaces Horizontal Flip Comparison (verbatim CSV values)}}{103}{table.B.5}%
+\contentsline {table}{\numberline {B.6}{\ignorespaces Training Curve Diagnostics (verbatim CSV values)}}{105}{table.B.6}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {C.1}{\ignorespaces Stage 13 Classification Comparison (verbatim CSV values)}}{108}{table.C.1}%
+\contentsline {table}{\numberline {C.2}{\ignorespaces Stage 13 Per Model Metrics (verbatim CSV values)}}{110}{table.C.2}%
+\contentsline {table}{\numberline {C.3}{\ignorespaces Stage 13 Reliability Bins (verbatim CSV values)}}{113}{table.C.3}%
+\contentsline {table}{\numberline {C.4}{\ignorespaces Validation Calibration Bins (verbatim CSV values)}}{118}{table.C.4}%
+\contentsline {table}{\numberline {C.5}{\ignorespaces Validation Calibration Metrics (verbatim CSV values)}}{123}{table.C.5}%
+\contentsline {table}{\numberline {C.6}{\ignorespaces Validation Confusion Matrices (verbatim CSV values)}}{125}{table.C.6}%
+\contentsline {table}{\numberline {C.7}{\ignorespaces Validation Per Model Error Summary (verbatim CSV values)}}{127}{table.C.7}%
+\contentsline {table}{\numberline {C.8}{\ignorespaces Validation Per Model Metrics (verbatim CSV values)}}{129}{table.C.8}%
+\contentsline {table}{\numberline {C.9}{\ignorespaces Validation Flip Comparison (verbatim CSV values)}}{131}{table.C.9}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {D.1}{\ignorespaces Stage 13 protocol and output tables (source Markdown table)}}{133}{table.D.1}%
+\contentsline {table}{\numberline {D.2}{\ignorespaces Stage 13 Exact Mcnemar (verbatim CSV values)}}{134}{table.D.2}%
+\contentsline {table}{\numberline {D.3}{\ignorespaces Stage 13 Model Bootstrap Intervals (verbatim CSV values)}}{136}{table.D.3}%
+\contentsline {table}{\numberline {D.4}{\ignorespaces Stage 13 Paired Bootstrap Differences (verbatim CSV values)}}{143}{table.D.4}%
+\contentsline {table}{\numberline {D.5}{\ignorespaces Stage 13 Paired Delong (verbatim CSV values)}}{145}{table.D.5}%
+\contentsline {table}{\numberline {D.6}{\ignorespaces Validation Bootstrap Results (verbatim CSV values)}}{147}{table.D.6}%
+\contentsline {table}{\numberline {D.7}{\ignorespaces Validation Statistical Comparisons (verbatim CSV values)}}{153}{table.D.7}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {E.1}{\ignorespaces Dataset manifests and source package (source Markdown table)}}{155}{table.E.1}%
+\contentsline {table}{\numberline {E.2}{\ignorespaces Stage 13 lock, authorization, and artifacts (source Markdown table)}}{156}{table.E.2}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {F.1}{\ignorespaces Package modules (source Markdown table)}}{157}{table.F.1}%
+\contentsline {table}{\numberline {F.2}{\ignorespaces Scripts (17) (source Markdown table)}}{158}{table.F.2}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {G.1}{\ignorespaces Inventory conventions (source Markdown table)}}{160}{table.G.1}%
+\contentsline {table}{\numberline {G.2}{\ignorespaces Visual asset catalog: exact paths}}{162}{table.G.2}%
+\contentsline {table}{\numberline {G.3}{\ignorespaces Visual asset catalog: descriptions and suitability}}{181}{table.G.3}%
+\contentsline {table}{\numberline {G.4}{\ignorespaces Visual asset catalog: numerical sources and origin/status}}{206}{table.G.4}%
+\contentsline {table}{\numberline {G.5}{\ignorespaces CAR/ROI development comparison and review evidence (source Markdown table)}}{227}{table.G.5}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {H.1}{\ignorespaces Glossary (source Markdown table)}}{230}{table.H.1}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {I.1}{\ignorespaces Auxiliary activity ledger: activity and purpose}}{233}{table.I.1}%
+\contentsline {table}{\numberline {I.2}{\ignorespaces Auxiliary activity ledger: implementation and execution evidence}}{235}{table.I.2}%
+\contentsline {table}{\numberline {I.3}{\ignorespaces Auxiliary activity ledger: outputs and report mapping}}{238}{table.I.3}%
+\contentsline {table}{\numberline {I.4}{\ignorespaces Auxiliary activity ledger: status and evidence strength}}{239}{table.I.4}%

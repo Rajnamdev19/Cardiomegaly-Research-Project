@@ -1,0 +1,84 @@
+\chapter{Software Module, Script and Test Catalog}
+\label{appendix-f}
+
+\label{md-f-software-catalog}
+
+\section{Package modules}
+\label{md-f-software-catalog-1}
+
+Module filenames are relative to their listed package area under \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}}, unless a full path is shown.
+
+\noindent\footnotesize\textit{Source file:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}appendices/\allowbreak{}F\_\allowbreak{}software\_\allowbreak{}catalog.\allowbreak{}md}\par\normalsize
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.1761\linewidth}>{\raggedright\arraybackslash}p{0.3937\linewidth}>{\raggedright\arraybackslash}p{0.3937\linewidth}}
+\caption{Package modules (source Markdown table)}\label{tab:md-f-software-catalog-1}\\
+\hline \textbf{Package area} & \textbf{Files} & \textbf{Responsibility} \\ \hline
+\endfirsthead
+\multicolumn{3}{c}{\tablename\ \thetable{} -- continued}\\
+\hline \textbf{Package area} & \textbf{Files} & \textbf{Responsibility} \\ \hline
+\endhead
+\hline \multicolumn{3}{r}{Continued on next page}\\
+\endfoot
+\hline
+\endlastfoot
+Package entry points & \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}\_\allowbreak{}\_\allowbreak{}init\_\allowbreak{}\_\allowbreak{}.\allowbreak{}py}, \texttt{environment.\allowbreak{}py}, \texttt{research\_\allowbreak{}report.\allowbreak{}py} & Package metadata/\allowbreak{}environment capture and aggregation of already-produced research evidence \\ \hline
+Data (8) & \texttt{data/\allowbreak{}\_\allowbreak{}\_\allowbreak{}init\_\allowbreak{}\_\allowbreak{}.\allowbreak{}py}, \texttt{audit.\allowbreak{}py}, \texttt{configuration.\allowbreak{}py}, \texttt{dataset.\allowbreak{}py}, \texttt{discovery.\allowbreak{}py}, \texttt{patient\_\allowbreak{}mapping.\allowbreak{}py}, \texttt{preprocessing.\allowbreak{}py}, \texttt{splitting.\allowbreak{}py} & File discovery, PNG integrity, configuration, manifest-backed datasets, identifier mapping, transforms and split checks \\ \hline
+Models (9) & \texttt{models/\allowbreak{}\_\allowbreak{}\_\allowbreak{}init\_\allowbreak{}\_\allowbreak{}.\allowbreak{}py}, \texttt{base.\allowbreak{}py}, \texttt{configuration.\allowbreak{}py}, \texttt{efficientnet.\allowbreak{}py}, \texttt{factory.\allowbreak{}py}, \texttt{information.\allowbreak{}py}, \texttt{mobilenet.\allowbreak{}py}, \texttt{resnet18.\allowbreak{}py}, \texttt{trainability.\allowbreak{}py} & Torchvision model construction, one-logit heads, model metadata, phase freezing and frozen BatchNorm handling \\ \hline
+Training (10) & \texttt{training/\allowbreak{}\_\allowbreak{}\_\allowbreak{}init\_\allowbreak{}\_\allowbreak{}.\allowbreak{}py}, \texttt{checkpoint.\allowbreak{}py}, \texttt{configuration.\allowbreak{}py}, \texttt{logging.\allowbreak{}py}, \texttt{loss.\allowbreak{}py}, \texttt{optimizer.\allowbreak{}py}, \texttt{reproducibility.\allowbreak{}py}, \texttt{scheduler.\allowbreak{}py}, \texttt{trainer.\allowbreak{}py}, \texttt{validation.\allowbreak{}py} & Config validation, two-phase training, loss/\allowbreak{}optimizer/\allowbreak{}scheduler, validation selection, seeding, run history, checkpoints and resume \\ \hline
+Evaluation (7) & \texttt{evaluation/\allowbreak{}\_\allowbreak{}\_\allowbreak{}init\_\allowbreak{}\_\allowbreak{}.\allowbreak{}py}, \texttt{authorization.\allowbreak{}py}, \texttt{comparison.\allowbreak{}py}, \texttt{metrics.\allowbreak{}py}, \texttt{predictions.\allowbreak{}py}, \texttt{provenance.\allowbreak{}py}, \texttt{visualization.\allowbreak{}py} & Metrics, prediction records, aggregate comparisons, figures, test lock/\allowbreak{}authorization and provenance checks \\ \hline
+Statistics (3) & \texttt{statistics/\allowbreak{}\_\allowbreak{}\_\allowbreak{}init\_\allowbreak{}\_\allowbreak{}.\allowbreak{}py}, \texttt{analysis.\allowbreak{}py}, \texttt{visualization.\allowbreak{}py} & Paired bootstrap, DeLong, McNemar, multiplicity, gated CAR comparisons and statistical visualizations \\ \hline
+Explainability (10) & \texttt{explainability/\allowbreak{}\_\allowbreak{}\_\allowbreak{}init\_\allowbreak{}\_\allowbreak{}.\allowbreak{}py}, \texttt{car.\allowbreak{}py}, \texttt{error\_\allowbreak{}analysis.\allowbreak{}py}, \texttt{gradcam.\allowbreak{}py}, \texttt{pipeline.\allowbreak{}py}, \texttt{roi.\allowbreak{}py}, \texttt{roi\_\allowbreak{}comparison.\allowbreak{}py}, \texttt{roi\_\allowbreak{}human\_\allowbreak{}review.\allowbreak{}py}, \texttt{roi\_\allowbreak{}review.\allowbreak{}py}, \texttt{visualization.\allowbreak{}py} & Development-only review, Grad-CAM/\allowbreak{}CAR, ROI handling and error/\allowbreak{}visualization workflows \\ \hline
+Efficiency (4) & \texttt{efficiency/\allowbreak{}\_\allowbreak{}\_\allowbreak{}init\_\allowbreak{}\_\allowbreak{}.\allowbreak{}py}, \texttt{profiling.\allowbreak{}py}, \texttt{reporting.\allowbreak{}py}, \texttt{training\_\allowbreak{}time.\allowbreak{}py} & Structural model counts, runtime measurements and recorded training-time summaries \\ \hline
+\end{longtable}
+
+\section{Scripts (17)}
+\label{md-f-software-catalog-2}
+
+\noindent\footnotesize\textit{Source file:} \texttt{docs/\allowbreak{}comprehensive\_\allowbreak{}report/\allowbreak{}appendices/\allowbreak{}F\_\allowbreak{}software\_\allowbreak{}catalog.\allowbreak{}md}\par\normalsize
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.3916\linewidth}>{\raggedright\arraybackslash}p{0.5774\linewidth}}
+\caption{Scripts (17) (source Markdown table)}\label{tab:md-f-software-catalog-2}\\
+\hline \textbf{Script} & \textbf{Purpose and boundary} \\ \hline
+\endfirsthead
+\multicolumn{2}{c}{\tablename\ \thetable{} -- continued}\\
+\hline \textbf{Script} & \textbf{Purpose and boundary} \\ \hline
+\endhead
+\hline \multicolumn{2}{r}{Continued on next page}\\
+\endfoot
+\hline
+\endlastfoot
+\texttt{scripts/\allowbreak{}analyze\_\allowbreak{}stage13\_\allowbreak{}corrected\_\allowbreak{}predictions.\allowbreak{}py} & Offline analysis of accepted corrected Stage 13 exports; no inference \\ \hline
+\texttt{scripts/\allowbreak{}analyze\_\allowbreak{}statistics.\allowbreak{}py} & Paired statistical outputs or explicit NOT\_RUN templates; authorization/\allowbreak{}input gated \\ \hline
+\texttt{scripts/\allowbreak{}audit\_\allowbreak{}dataset.\allowbreak{}py} & Read-only dataset audit; creates new reports/\allowbreak{}manifests \\ \hline
+\texttt{scripts/\allowbreak{}authorize\_\allowbreak{}final\_\allowbreak{}test.\allowbreak{}py} & Records explicit local final-test authorization; does not evaluate \\ \hline
+\texttt{scripts/\allowbreak{}compare\_\allowbreak{}roi\_\allowbreak{}candidates.\allowbreak{}py} & Development-only visual geometry comparison; does not approve ROI \\ \hline
+\texttt{scripts/\allowbreak{}create\_\allowbreak{}experiment\_\allowbreak{}lock.\allowbreak{}py} & Binds six runs to manifest/\allowbreak{}config/\allowbreak{}checkpoint evidence \\ \hline
+\texttt{scripts/\allowbreak{}explain\_\allowbreak{}predictions.\allowbreak{}py} & Development/\allowbreak{}validation-only Grad-CAM/\allowbreak{}CAR with ROI gates \\ \hline
+\texttt{scripts/\allowbreak{}freeze\_\allowbreak{}roi.\allowbreak{}py} & Explicit human approval workflow; must not be run without review \\ \hline
+\texttt{scripts/\allowbreak{}generate\_\allowbreak{}research\_\allowbreak{}report.\allowbreak{}py} & Assembles existing provenance-checked figures/\allowbreak{}reports; no inference \\ \hline
+\texttt{scripts/\allowbreak{}generate\_\allowbreak{}stage14\_\allowbreak{}explainability\_\allowbreak{}review.\allowbreak{}py} & Generates a bounded validation-only Grad-CAM visual review from hash-verified frozen checkpoints; checks against archived predictions, without rerunning classification evaluation or CAR \\ \hline
+\texttt{scripts/\allowbreak{}prepare\_\allowbreak{}final\_\allowbreak{}roi\_\allowbreak{}human\_\allowbreak{}review.\allowbreak{}py} & Prepares human-review package; does not approve ROI \\ \hline
+\texttt{scripts/\allowbreak{}prepare\_\allowbreak{}roi\_\allowbreak{}review.\allowbreak{}py} & Prepares development-only provisional ROI sheets \\ \hline
+\texttt{scripts/\allowbreak{}profile\_\allowbreak{}efficiency.\allowbreak{}py} & Profiles existing checkpoint artifacts; latency opt-in \\ \hline
+\texttt{scripts/\allowbreak{}refresh\_\allowbreak{}kaggle\_\allowbreak{}source\_\allowbreak{}package.\allowbreak{}py} & Refreshes/\allowbreak{}checks private source package and manifest \\ \hline
+\texttt{scripts/\allowbreak{}run\_\allowbreak{}authorized\_\allowbreak{}stage13\_\allowbreak{}evaluation.\allowbreak{}py} & Authorization-gated Stage 13 inference runner; completed once \\ \hline
+\texttt{scripts/\allowbreak{}verify\_\allowbreak{}splits.\allowbreak{}py} & Investigates metadata mapping and verifies split manifests \\ \hline
+\texttt{scripts/\allowbreak{}visualize\_\allowbreak{}preprocessing.\allowbreak{}py} & Creates preprocessing/\allowbreak{}augmentation illustration \\ \hline
+\end{longtable}
+
+\section{Tests}
+\label{md-f-software-catalog-3}
+
+There are 16 unit modules and 8 integration modules; all are listed in \texttt{tests/\allowbreak{}unit/\allowbreak{}} and \texttt{tests/\allowbreak{}integration/\allowbreak{}}. Unit coverage includes configurations, data/audit, mapping/splitting, preprocessing, models, training, evaluation, statistics, explainability, efficiency, reporting, and Kaggle source package validation. Integration tests exercise data/model/training/evaluation/provenance/explainability/statistics/efficiency pipelines with synthetic fixtures.
+
+The test strategy states that tests do not require local research images, pretrained weights, or the real test partition. Historical test outcomes are recorded in \texttt{docs/\allowbreak{}PROJECT\_\allowbreak{}STATUS.\allowbreak{}md}; no tests were run for this report.
+
+\section{Configuration and continuous integration}
+\label{md-f-software-catalog-4}
+
+\begin{itemize}
+\item \texttt{configs/\allowbreak{}experiment.\allowbreak{}toml}: protocol and implementation parameters.
+\item \texttt{pyproject.\allowbreak{}toml}: packaging, optional dependencies, Ruff, pytest and mypy settings.
+\item \texttt{.\allowbreak{}pre-\allowbreak{}commit-\allowbreak{}config.\allowbreak{}yaml}: local hooks.
+\item \texttt{.\allowbreak{}github/\allowbreak{}workflows/\allowbreak{}ci.\allowbreak{}yml}: CPU-oriented CI checks; historical documentation notes it was configured but not executed during one review.
+\item \texttt{requirements-\allowbreak{}cpu-\allowbreak{}py313.\allowbreak{}txt}: Windows CPU environment lock, distinct from Kaggle GPU runtime.
+\end{itemize}
+

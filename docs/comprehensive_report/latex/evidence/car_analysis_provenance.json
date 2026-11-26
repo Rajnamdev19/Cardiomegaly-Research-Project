@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "run_summary_path": "results/car/analysis/20261120T145139Z_d1db22cea497/car_analysis_summary.json",
+  "run_id": "20261120T145139Z_d1db22cea497",
+  "geometry_sha256": "d1db22cea497c25b32c3b1c0d74dfaa7fc78e71197838b05a515cfcf85d2e845",
+  "configuration_sha256": "0680d0c5e7e6c55b241cef0ccf48a36a35ae346ca5a8483b9664d4c575ae192b",
+  "approval_record_sha256": "38f55d1773fc87b12f53dbbb240e3bf9400e765f06cf54004d0c605c8db8adc3",
+  "condition_summary_csv_sha256": "34334e48791be5bac20c84f14e60c19dbfafd06bd7337519257df107c11af13c",
+  "prespecified_contrasts_csv_sha256": "1e5d803cfd693b6e0d6ecc02e918347e26dff31cb5efe76cf24a248fb450c6ec",
+  "combined_car_csv_sha256": "2f8d41761de07c550f7c85c24be6a1ad2e99c2b544b5f2db3bd90ba4a198e5c6"
+}

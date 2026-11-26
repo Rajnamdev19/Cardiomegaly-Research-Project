@@ -1,0 +1,42 @@
+\chapter{Executive Summary}
+\label{md-02-executive-summary}
+
+\section{Project in brief}
+\label{md-02-executive-summary-1}
+
+The project implemented a reproducible software pipeline and conducted a controlled comparison of three ImageNet-initialized convolutional neural networks---ResNet18, EfficientNet-B0, and MobileNetV2---each trained with and without additional random horizontal reflection. There are six archived runs, each with a 15-epoch history. The supplied data contains 5,552 grayscale PNG images, split at the image level into 3,994 training, 444 validation, and 1,114 held-out test images.
+
+The fixed project roadmap contains 14 stages. Stages 1--13 are documented complete; Stage 14, Research Paper Preparation, is in progress. This report is the comprehensive project-history deliverable and is separate from the IEEE publication draft.
+
+\section{Main results and decisions}
+\label{md-02-executive-summary-2}
+
+Validation ROC-AUC selected checkpoints. On the 444-image validation partition, ResNet18 without flip had the highest reported ROC-AUC (0.824061), Average Precision (0.827209), accuracy (0.740991), and F1 (0.746137). EfficientNet-B0 without flip had the lowest reported validation ECE (0.045812), MCE (0.094716), Brier score (0.184413), and log loss (0.553108). These estimates are selection-affected. The validation statistical summary reports no architecture comparison passing the Bonferroni-adjusted threshold and all 12 paired ROC-AUC and accuracy bootstrap difference intervals including zero.
+
+Stage 12 approved ResNet18 without flip as the primary, discrimination-focused research model and EfficientNet-B0 without flip as the secondary, calibration-focused model. This decision preceded test evaluation and is not based on test results.
+
+Stage 13 evaluated all six frozen checkpoints on 1,114 supplied held-out images at threshold 0.5. ResNet18 without flip had the highest test ROC-AUC (0.814036) and AP (0.811804); ResNet18 with flip had the highest accuracy (0.739677) and F1 (0.748700). Calibration leaders were metric-dependent. Under the six-comparison correction, paired DeLong comparisons between ResNet18 and MobileNetV2 passed the threshold for both flip conditions; no exact McNemar comparison did. These are image-level estimates on a balanced supplied sample, not patient-independent or clinical estimates.
+
+\section{Research and engineering contribution}
+\label{md-02-executive-summary-3}
+
+The project created an audited image inventory and manifests; a package with data, model, training, evaluation, statistics, explainability, and efficiency modules; configuration-controlled two-phase training; six archived runs and checkpoint provenance; validation prediction/calibration/error/statistical analyses; explicit test lock and authorization controls; a one-time Stage 13 evaluation with post-export ID-only correction; software tests and CI configuration; Kaggle execution packaging; and preserved research and historical engineering records.
+
+\section{Principal evidence constraints}
+\label{md-02-executive-summary-4}
+
+Dataset source identity and label provenance are not independently established. The \texttt{f\allowbreak{}a\allowbreak{}l\allowbreak{}s\allowbreak{}e} directory is not verified to mean clinically normal. Exact duplicate checks do not establish patient independence; mapped patient coverage was zero and cross-partition overlap remains unknown. The test data are balanced; natural clinical prevalence, external performance, and clinical value were not assessed. The benchmark uses one seed and one split. No external, prospective, reader, workflow, or clinical validation was performed.
+
+\section{Executive evidence pointers}
+\label{md-02-executive-summary-5}
+
+\begin{itemize}
+\item Stage ledger: \texttt{RESEARCH\_\allowbreak{}LOG.\allowbreak{}md}.
+\item Dataset evidence: \texttt{results/\allowbreak{}data\_\allowbreak{}audit/\allowbreak{}milestone2-\allowbreak{}final/\allowbreak{}}, \texttt{data/\allowbreak{}manifests/\allowbreak{}}, \texttt{docs/\allowbreak{}data\_\allowbreak{}card.\allowbreak{}md}.
+\item Six runs: \texttt{c\allowbreak{}l\allowbreak{}o\allowbreak{}u\allowbreak{}d\allowbreak{}/\allowbreak{}k\allowbreak{}a\allowbreak{}g\allowbreak{}g\allowbreak{}l\allowbreak{}e\allowbreak{}/\allowbreak{}e\allowbreak{}x\allowbreak{}p\allowbreak{}e\allowbreak{}r\allowbreak{}i\allowbreak{}m\allowbreak{}e\allowbreak{}n\allowbreak{}t\allowbreak{}\_\allowbreak{}e\allowbreak{}x\allowbreak{}p\allowbreak{}o\allowbreak{}r\allowbreak{}t\allowbreak{}s\allowbreak{}/\allowbreak{}<\allowbreak{}e\allowbreak{}x\allowbreak{}p\allowbreak{}e\allowbreak{}r\allowbreak{}i\allowbreak{}m\allowbreak{}e\allowbreak{}n\allowbreak{}t\allowbreak{}-\allowbreak{}i\allowbreak{}d\allowbreak{}>\allowbreak{}.\allowbreak{}z\allowbreak{}i\allowbreak{}p}.
+\item Validation archives: \texttt{cloud/\allowbreak{}kaggle/\allowbreak{}validation\_\allowbreak{}outputs/\allowbreak{}backups/\allowbreak{}}.
+\item Stage 12 decision: \texttt{MODEL\_\allowbreak{}SELECTION\_\allowbreak{}DECISION.\allowbreak{}md}.
+\item Stage 13: \texttt{results/\allowbreak{}stage13\_\allowbreak{}independent\_\allowbreak{}test\_\allowbreak{}evaluation/\allowbreak{}} (Attempt 01) and \texttt{results/\allowbreak{}stage13\_\allowbreak{}independent\_\allowbreak{}test\_\allowbreak{}evaluation\_\allowbreak{}attempt\_\allowbreak{}02/\allowbreak{}} and \texttt{results/\allowbreak{}stage13\_\allowbreak{}independent\_\allowbreak{}test\_\allowbreak{}evaluation\_\allowbreak{}analysis/\allowbreak{}}.
+\item Complete claim map: \hyperref[frontmatter-evidence-register]{Evidence Register}.
+\end{itemize}
+

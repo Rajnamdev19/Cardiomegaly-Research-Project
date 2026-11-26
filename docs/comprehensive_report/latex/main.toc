@@ -1,0 +1,193 @@
+\contentsline {chapter}{Abstract}{i}{section*.2}%
+\contentsline {chapter}{Author and Governance Declarations}{ii}{section*.4}%
+\contentsline {chapter}{Comprehensive Research Project Report}{iii}{section*.6}%
+\contentsline {section}{Cardiomegaly Classification Research Project}{iii}{section*.7}%
+\contentsline {section}{How to read this report}{iii}{section*.8}%
+\contentsline {section}{Chapters}{iii}{section*.9}%
+\contentsline {section}{Appendices}{iv}{section*.26}%
+\contentsline {section}{Evidence and visual registers}{iv}{section*.27}%
+\contentsline {section}{Principal conclusions, narrowly stated}{iv}{section*.28}%
+\contentsline {section}{Report-specific visual evidence}{v}{section*.29}%
+\contentsline {chapter}{Comprehensive report: organization and use}{vi}{section*.31}%
+\contentsline {section}{Evidence hierarchy}{vi}{section*.32}%
+\contentsline {section}{Supplied report tables and figures}{vi}{section*.37}%
+\contentsline {section}{Reproducibility and compilation}{vi}{section*.38}%
+\contentsline {section}{Exclusions}{vii}{section*.39}%
+\contentsline {section}{Status and open work}{vii}{section*.40}%
+\contentsline {chapter}{Evidence Register}{viii}{section*.42}%
+\contentsline {chapter}{Visual Asset Register}{xxvii}{section*.44}%
+\contentsline {section}{Report-specific figure numbering and source map}{xxvii}{section*.45}%
+\contentsline {section}{Original repository visual locations}{xxxvii}{section*.46}%
+\contentsline {section}{Internal-only visual material}{xxxvii}{section*.47}%
+\contentsline {section}{Files and paths}{xxxviii}{section*.48}%
+\contentsline {chapter}{\numberline {1}Front Matter and Record Control}{1}{chapter.52}%
+\contentsline {section}{\numberline {1.1}Report purpose}{1}{section.53}%
+\contentsline {section}{\numberline {1.2}Record scope and control}{1}{section.54}%
+\contentsline {section}{\numberline {1.3}Evidence classes}{1}{section.55}%
+\contentsline {section}{\numberline {1.4}Record-preservation rules}{2}{section.60}%
+\contentsline {section}{\numberline {1.5}Scope exclusions}{2}{section.61}%
+\contentsline {chapter}{\numberline {2}Executive Summary}{3}{chapter.62}%
+\contentsline {section}{\numberline {2.1}Project in brief}{3}{section.63}%
+\contentsline {section}{\numberline {2.2}Main results and decisions}{3}{section.64}%
+\contentsline {section}{\numberline {2.3}Research and engineering contribution}{3}{section.65}%
+\contentsline {section}{\numberline {2.4}Principal evidence constraints}{4}{section.66}%
+\contentsline {section}{\numberline {2.5}Executive evidence pointers}{4}{section.67}%
+\contentsline {chapter}{\numberline {3}Project Background and Research Questions}{5}{chapter.68}%
+\contentsline {section}{\numberline {3.1}Motivation and intended scope}{5}{section.69}%
+\contentsline {section}{\numberline {3.2}Research questions represented by the completed runs}{5}{section.70}%
+\contentsline {section}{\numberline {3.3}Intended contribution and claims boundary}{6}{section.76}%
+\contentsline {section}{\numberline {3.4}Literature context and dataset identity}{6}{section.77}%
+\contentsline {chapter}{\numberline {4}Complete 14-Stage Research Chronology}{7}{chapter.78}%
+\contentsline {section}{\numberline {4.1}Chronological interpretation}{9}{section.79}%
+\contentsline {section}{\numberline {4.2}Distinct engineering milestones}{9}{section.80}%
+\contentsline {chapter}{\numberline {5}Literature Review and Methodological Rationale}{10}{chapter.81}%
+\contentsline {section}{\numberline {5.1}Scope of the review}{10}{section.82}%
+\contentsline {section}{\numberline {5.2}Dataset and labels in context}{10}{section.83}%
+\contentsline {section}{\numberline {5.3}Architecture and transfer-learning rationale}{10}{section.84}%
+\contentsline {section}{\numberline {5.4}Horizontal reflection rationale}{11}{section.85}%
+\contentsline {section}{\numberline {5.5}Calibration and paired statistics rationale}{11}{section.86}%
+\contentsline {section}{\numberline {5.6}Rationale and limitations in one view}{11}{section.87}%
+\contentsline {chapter}{\numberline {6}Dataset, Provenance and Governance}{12}{chapter.88}%
+\contentsline {section}{\numberline {6.1}Local inventory and recorded class counts}{12}{section.89}%
+\contentsline {section}{\numberline {6.2}Provenance and class semantics}{12}{section.90}%
+\contentsline {section}{\numberline {6.3}Integrity and patient mapping}{13}{section.91}%
+\contentsline {section}{\numberline {6.4}Manifests and audit provenance}{13}{section.92}%
+\contentsline {section}{\numberline {6.5}Preprocessing and label handling}{13}{section.93}%
+\contentsline {section}{\numberline {6.6}Governance and access}{14}{section.94}%
+\contentsline {chapter}{\numberline {7}Software Architecture and Implementation}{15}{chapter.96}%
+\contentsline {section}{\numberline {7.1}Package organization}{15}{section.97}%
+\contentsline {section}{\numberline {7.2}Data pipeline}{15}{section.98}%
+\contentsline {section}{\numberline {7.3}Model implementations}{15}{section.99}%
+\contentsline {section}{\numberline {7.4}Training engine}{18}{section.100}%
+\contentsline {section}{\numberline {7.5}Evaluation and provenance gates}{18}{section.101}%
+\contentsline {section}{\numberline {7.6}Statistics, efficiency and explainability}{18}{section.102}%
+\contentsline {section}{\numberline {7.7}Scripts, tests and report support}{19}{section.103}%
+\contentsline {section}{\numberline {7.8}Architecture and data-flow diagram}{19}{section.104}%
+\contentsline {chapter}{\numberline {8}Experimental Protocol and Reproducibility}{21}{chapter.107}%
+\contentsline {section}{\numberline {8.1}Design}{21}{section.108}%
+\contentsline {section}{\numberline {8.2}Data path and preprocessing}{21}{section.109}%
+\contentsline {section}{\numberline {8.3}Architecture, objective and optimization}{21}{section.110}%
+\contentsline {section}{\numberline {8.4}Evaluation and statistical protocol}{22}{section.111}%
+\contentsline {section}{\numberline {8.5}Reproducibility records}{22}{section.112}%
+\contentsline {section}{\numberline {8.6}Reproducibility boundaries}{22}{section.113}%
+\contentsline {paragraph}{Checkpoint loss terminology.}{22}{paragraph*.114}%
+\contentsline {chapter}{\numberline {9}Complete Records of All Six Experiments}{23}{chapter.115}%
+\contentsline {section}{\numberline {9.1}Experiment set and common protocol}{23}{section.116}%
+\contentsline {section}{\numberline {9.2}Six run identities and selected records}{23}{section.117}%
+\contentsline {section}{\numberline {9.3}Run-specific interpretation}{25}{section.118}%
+\contentsline {subsection}{\numberline {9.3.1}Experiment 1 --- ResNet18 without horizontal flip}{25}{subsection.119}%
+\contentsline {subsection}{\numberline {9.3.2}Experiment 2 --- ResNet18 with horizontal flip}{25}{subsection.120}%
+\contentsline {subsection}{\numberline {9.3.3}Experiment 3 --- EfficientNet-B0 without horizontal flip}{25}{subsection.121}%
+\contentsline {subsection}{\numberline {9.3.4}Experiment 4 --- EfficientNet-B0 with horizontal flip}{25}{subsection.122}%
+\contentsline {subsection}{\numberline {9.3.5}Experiment 5 --- MobileNetV2 without horizontal flip}{25}{subsection.123}%
+\contentsline {subsection}{\numberline {9.3.6}Experiment 6 --- MobileNetV2 with horizontal flip}{25}{subsection.124}%
+\contentsline {section}{\numberline {9.4}Training-history interpretation}{25}{section.125}%
+\contentsline {chapter}{\numberline {10}Validation Results}{28}{chapter.129}%
+\contentsline {section}{\numberline {10.1}Scope and selection effect}{28}{section.130}%
+\contentsline {section}{\numberline {10.2}Six-model performance}{28}{section.131}%
+\contentsline {section}{\numberline {10.3}ROC and precision--recall}{30}{section.132}%
+\contentsline {section}{\numberline {10.4}Calibration}{30}{section.133}%
+\contentsline {section}{\numberline {10.5}Validation comparisons and limitations}{32}{section.134}%
+\contentsline {paragraph}{Validation versus test calibration.}{32}{paragraph*.135}%
+\contentsline {chapter}{\numberline {11}Comparative Error and Statistical Analyses}{37}{chapter.141}%
+\contentsline {section}{\numberline {11.1}Stage 10 comparative error analysis}{37}{section.142}%
+\contentsline {section}{\numberline {11.2}Stage 11 validation statistical analysis}{39}{section.143}%
+\contentsline {section}{\numberline {11.3}Stage 13 test statistical analysis}{39}{section.144}%
+\contentsline {section}{\numberline {11.4}Interpretation safeguards}{39}{section.145}%
+\contentsline {chapter}{\numberline {12}Stage 12 Model-Selection Rationale}{43}{chapter.152}%
+\contentsline {section}{\numberline {12.1}Evidence available at selection}{43}{section.153}%
+\contentsline {section}{\numberline {12.2}Approved roles}{43}{section.154}%
+\contentsline {section}{\numberline {12.3}Statistical evidence and safeguards}{43}{section.155}%
+\contentsline {section}{\numberline {12.4}Decision source and limitations}{43}{section.156}%
+\contentsline {chapter}{\numberline {13}Stage 13 Independent Test Evaluation}{45}{chapter.157}%
+\contentsline {section}{\numberline {13.1}Frozen protocol}{45}{section.158}%
+\contentsline {section}{\numberline {13.2}Attempt 01 and Attempt 02 chronology}{45}{section.159}%
+\contentsline {section}{\numberline {13.3}All-six test results}{45}{section.160}%
+\contentsline {section}{\numberline {13.4}Figures and calibration}{47}{section.161}%
+\contentsline {section}{\numberline {13.5}Paired comparisons and uncertainty}{47}{section.162}%
+\contentsline {section}{\numberline {13.6}Provenance records}{47}{section.163}%
+\contentsline {chapter}{\numberline {14}Engineering, Deployment and Verification History}{59}{chapter.176}%
+\contentsline {section}{\numberline {14.1}Engineering milestones are not research stages}{59}{section.177}%
+\contentsline {section}{\numberline {14.2}Local engineering environment and CI}{59}{section.178}%
+\contentsline {section}{\numberline {14.3}Kaggle and GPU deployment controls}{59}{section.179}%
+\contentsline {section}{\numberline {14.4}Test-evaluation authorization and export correction}{60}{section.180}%
+\contentsline {section}{\numberline {14.5}Source-package revision discrepancy}{60}{section.181}%
+\contentsline {section}{\numberline {14.6}Explainability, ROI review and efficiency profiling}{60}{section.182}%
+\contentsline {subsection}{\numberline {14.6.1}Grad-CAM}{60}{subsection.183}%
+\contentsline {subsection}{\numberline {14.6.2}CAR, frozen ROI identity and researcher-reported verbal approval}{64}{subsection.184}%
+\contentsline {subsubsection}{\numberline {14.6.2.1}Approval evidence and configuration identity}{64}{subsubsection.185}%
+\contentsline {subsubsection}{\numberline {14.6.2.2}Validation-only data, execution and outputs}{64}{subsubsection.186}%
+\contentsline {subsubsection}{\numberline {14.6.2.3}Protocol-specified no-flip contrasts}{67}{subsubsection.187}%
+\contentsline {subsubsection}{\numberline {14.6.2.4}Reviewer assessment and approval form}{70}{subsubsection.188}%
+\contentsline {subsection}{\numberline {14.6.3}Efficiency profiling}{71}{subsection.189}%
+\contentsline {section}{\numberline {14.7}Reproducibility and source-tracking correction}{71}{section.190}%
+\contentsline {section}{\numberline {14.8}Additional auxiliary activity and evidence limits}{71}{section.191}%
+\contentsline {chapter}{\numberline {15}Integrated Discussion and Limitations}{85}{chapter.207}%
+\contentsline {section}{\numberline {15.1}What the evidence supports}{85}{section.208}%
+\contentsline {section}{\numberline {15.2}Limitations that condition all interpretation}{85}{section.209}%
+\contentsline {section}{\numberline {15.3}No diagnostic or clinical claim}{86}{section.222}%
+\contentsline {section}{\numberline {15.4}Reporting implications}{86}{section.223}%
+\contentsline {chapter}{\numberline {16}Conclusions and Future Research}{87}{chapter.224}%
+\contentsline {section}{\numberline {16.1}Conclusions from the project record}{87}{section.225}%
+\contentsline {section}{\numberline {16.2}What remains unknown}{87}{section.226}%
+\contentsline {section}{\numberline {16.3}Future work (not new roadmap stages)}{87}{section.227}%
+\contentsline {chapter}{\numberline {A}Stage-to-Evidence Index}{89}{appendix.228}%
+\contentsline {section}{\numberline {A.1}Stage outputs versus verification}{90}{section.229}%
+\contentsline {section}{\numberline {A.2}Separate engineering milestone scheme}{90}{section.230}%
+\contentsline {chapter}{\numberline {B}Six-Run Configurations and Full Epoch Histories}{91}{appendix.231}%
+\contentsline {section}{\numberline {B.1}Shared configuration}{91}{section.232}%
+\contentsline {section}{\numberline {B.2}Run-level record}{91}{section.233}%
+\contentsline {section}{\numberline {B.3}Full epoch records}{93}{section.234}%
+\contentsline {section}{\numberline {B.4}Complete machine-readable CSV tables}{93}{section.241}%
+\contentsline {subsection}{\numberline {B.4.1}All Training History}{93}{subsection.242}%
+\contentsline {subsection}{\numberline {B.4.2}Consolidated Experiment Results}{100}{subsection.243}%
+\contentsline {subsection}{\numberline {B.4.3}Horizontal Flip Comparison}{102}{subsection.244}%
+\contentsline {subsection}{\numberline {B.4.4}Training Curve Diagnostics}{104}{subsection.245}%
+\contentsline {chapter}{\numberline {C}Complete Validation and Test Metrics}{106}{appendix.246}%
+\contentsline {section}{\numberline {C.1}Validation tables}{106}{section.247}%
+\contentsline {section}{\numberline {C.2}Test tables}{106}{section.248}%
+\contentsline {section}{\numberline {C.3}Accuracy of copies}{107}{section.249}%
+\contentsline {section}{\numberline {C.4}Complete machine-readable CSV tables}{107}{section.250}%
+\contentsline {subsection}{\numberline {C.4.1}Stage13 Classification Comparison}{107}{subsection.251}%
+\contentsline {subsection}{\numberline {C.4.2}Stage13 Per Model Metrics}{109}{subsection.252}%
+\contentsline {subsection}{\numberline {C.4.3}Stage13 Reliability Bins}{112}{subsection.253}%
+\contentsline {subsection}{\numberline {C.4.4}Validation Calibration Bins}{117}{subsection.254}%
+\contentsline {subsection}{\numberline {C.4.5}Validation Calibration Metrics}{122}{subsection.255}%
+\contentsline {subsection}{\numberline {C.4.6}Validation Confusion Matrices}{124}{subsection.256}%
+\contentsline {subsection}{\numberline {C.4.7}Validation Per Model Error Summary}{126}{subsection.257}%
+\contentsline {subsection}{\numberline {C.4.8}Validation Per Model Metrics}{128}{subsection.258}%
+\contentsline {subsection}{\numberline {C.4.9}Validation Flip Comparison}{130}{subsection.259}%
+\contentsline {chapter}{\numberline {D}Statistical Methods and Results}{132}{appendix.260}%
+\contentsline {section}{\numberline {D.1}Outcome definitions}{132}{section.261}%
+\contentsline {section}{\numberline {D.2}Validation protocol}{132}{section.262}%
+\contentsline {section}{\numberline {D.3}Stage 13 protocol and output tables}{132}{section.263}%
+\contentsline {section}{\numberline {D.4}Interpretation}{133}{section.264}%
+\contentsline {section}{\numberline {D.5}Complete machine-readable CSV tables}{133}{section.265}%
+\contentsline {subsection}{\numberline {D.5.1}Stage13 Exact Mcnemar}{133}{subsection.266}%
+\contentsline {subsection}{\numberline {D.5.2}Stage13 Model Bootstrap Intervals}{135}{subsection.267}%
+\contentsline {subsection}{\numberline {D.5.3}Stage13 Paired Bootstrap Differences}{142}{subsection.268}%
+\contentsline {subsection}{\numberline {D.5.4}Stage13 Paired Delong}{144}{subsection.269}%
+\contentsline {subsection}{\numberline {D.5.5}Validation Bootstrap Results}{146}{subsection.270}%
+\contentsline {subsection}{\numberline {D.5.6}Validation Statistical Comparisons}{152}{subsection.271}%
+\contentsline {chapter}{\numberline {E}Checkpoint, Manifest, Archive and Stage 13 Provenance}{155}{appendix.272}%
+\contentsline {section}{\numberline {E.1}Dataset manifests and source package}{155}{section.273}%
+\contentsline {section}{\numberline {E.2}Checkpoint identities}{155}{section.274}%
+\contentsline {section}{\numberline {E.3}Stage 13 lock, authorization, and artifacts}{156}{section.275}%
+\contentsline {section}{\numberline {E.4}Attempt chronology and source-output chain}{156}{section.276}%
+\contentsline {section}{\numberline {E.5}Limits on provenance}{156}{section.277}%
+\contentsline {chapter}{\numberline {F}Software Module, Script and Test Catalog}{157}{appendix.278}%
+\contentsline {section}{\numberline {F.1}Package modules}{157}{section.279}%
+\contentsline {section}{\numberline {F.2}Scripts (17)}{158}{section.280}%
+\contentsline {section}{\numberline {F.3}Tests}{159}{section.281}%
+\contentsline {section}{\numberline {F.4}Configuration and continuous integration}{159}{section.282}%
+\contentsline {chapter}{\numberline {G}Complete Visual Asset Catalog}{160}{appendix.283}%
+\contentsline {section}{\numberline {G.1}Inventory conventions}{160}{section.284}%
+\contentsline {section}{\numberline {G.2}Existing repository and report figure files}{161}{section.285}%
+\contentsline {section}{\numberline {G.3}Coverage and handling notes}{226}{section.286}%
+\contentsline {section}{\numberline {G.4}CAR/ROI development comparison and review evidence}{226}{section.287}%
+\contentsline {section}{\numberline {G.5}CAR result visualizations and provenance}{228}{section.288}%
+\contentsline {chapter}{\numberline {H}Glossary and Unresolved Author Inputs}{230}{appendix.289}%
+\contentsline {section}{\numberline {H.1}Glossary}{230}{section.290}%
+\contentsline {section}{\numberline {H.2}Unresolved scientific and governance questions}{230}{section.291}%
+\contentsline {section}{\numberline {H.3}Author-supplied publication inputs}{231}{section.292}%
+\contentsline {chapter}{\numberline {I}Auxiliary Research and Engineering Activity Ledger}{232}{appendix.293}%

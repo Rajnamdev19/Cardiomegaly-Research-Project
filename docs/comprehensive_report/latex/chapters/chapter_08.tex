@@ -1,0 +1,43 @@
+\chapter{Experimental Protocol and Reproducibility}
+\label{md-08-protocol-reproducibility}
+
+\section{Design}
+\label{md-08-protocol-reproducibility-1}
+
+The completed benchmark is a 3\(\times\)2 comparison: ResNet18, EfficientNet-B0, and MobileNetV2, each with additional random horizontal reflection disabled or enabled. All six conditions used seed 42, batch size 32, ImageNet initialization, the same image-level partition, preprocessing, base rotation and brightness/contrast augmentation, and validation-based checkpoint selection. Each condition has one recorded 15-epoch history (3 head-only epochs and 12 partial fine-tuning epochs).
+
+\section{Data path and preprocessing}
+\label{md-08-protocol-reproducibility-2}
+
+Images are 128\(\times\)128 grayscale PNGs. The pipeline rejects dimension mismatches and does not resize. It replicates grayscale values into three channels, converts to tensors, and applies ImageNet normalization with means \texttt{[\allowbreak{}0\allowbreak{}.\allowbreak{}4\allowbreak{}8\allowbreak{}5\allowbreak{},\allowbreak{} \allowbreak{}0\allowbreak{}.\allowbreak{}4\allowbreak{}5\allowbreak{}6\allowbreak{},\allowbreak{} \allowbreak{}0\allowbreak{}.\allowbreak{}4\allowbreak{}0\allowbreak{}6\allowbreak{}]} and standard deviations \texttt{[\allowbreak{}0\allowbreak{}.\allowbreak{}2\allowbreak{}2\allowbreak{}9\allowbreak{},\allowbreak{} \allowbreak{}0\allowbreak{}.\allowbreak{}2\allowbreak{}2\allowbreak{}4\allowbreak{},\allowbreak{} \allowbreak{}0\allowbreak{}.\allowbreak{}2\allowbreak{}2\allowbreak{}5\allowbreak{}]}.
+
+Training augmentation applies random rotation within \(\pm\)10 degrees and Torchvision brightness and contrast jitter with delta 0.1. The flip condition adds horizontal reflection with probability 0.5. Vertical reflection and hue are disabled. Evaluation applies deterministic channel replication, tensor conversion, and normalization only.
+
+\section{Architecture, objective and optimization}
+\label{md-08-protocol-reproducibility-3}
+
+Each model uses a one-logit head and unweighted \texttt{B\allowbreak{}C\allowbreak{}E\allowbreak{}W\allowbreak{}i\allowbreak{}t\allowbreak{}h\allowbreak{}L\allowbreak{}o\allowbreak{}g\allowbreak{}i\allowbreak{}t\allowbreak{}s\allowbreak{}L\allowbreak{}o\allowbreak{}s\allowbreak{}s}. Phase 1 freezes the backbone and optimizes the classifier with Adam at learning rate 0.001 for 3 epochs. Phase 2 starts from the best Phase 1 validation checkpoint, unfreezes the architecture-specific final feature modules plus head, and uses a fresh Adam optimizer at 0.0001 for 12 additional epochs. The Phase 2 scheduler monitors validation loss using \texttt{R\allowbreak{}e\allowbreak{}d\allowbreak{}u\allowbreak{}c\allowbreak{}e\allowbreak{}L\allowbreak{}R\allowbreak{}O\allowbreak{}n\allowbreak{}P\allowbreak{}l\allowbreak{}a\allowbreak{}t\allowbreak{}e\allowbreak{}a\allowbreak{}u}, with \texttt{m\allowbreak{}o\allowbreak{}d\allowbreak{}e\allowbreak{}=\allowbreak{}m\allowbreak{}i\allowbreak{}n}, factor 0.5, patience 3, relative threshold 0.0001, cooldown 0, minimum learning rate 1e-7 and epsilon 1e-8. These scheduler values are explicit implementation decisions because the initial methodology did not supply them.
+
+The best checkpoint is selected by validation ROC-AUC; lower validation loss breaks exact ROC-AUC ties. Test data is not used for checkpoint selection, learning-rate choice, threshold selection, or calibration. BatchNorm layers with frozen parameters remain in evaluation mode during training; BatchNorm layers in unfrozen modules remain trainable, as implemented in \texttt{src/\allowbreak{}cardiomegaly/\allowbreak{}models/\allowbreak{}base.\allowbreak{}py} and phase trainability code.
+
+\section{Evaluation and statistical protocol}
+\label{md-08-protocol-reproducibility-4}
+
+The fixed classification threshold is 0.5 (\texttt{p\allowbreak{}r\allowbreak{}o\allowbreak{}b\allowbreak{}a\allowbreak{}b\allowbreak{}i\allowbreak{}l\allowbreak{}i\allowbreak{}t\allowbreak{}y\allowbreak{} \allowbreak{}>\allowbreak{}=\allowbreak{} \allowbreak{}0\allowbreak{}.\allowbreak{}5} predicts positive). Average Precision is the non-interpolated stepwise convention. Validation calibration uses ten equal-width bins. Stage 13 log-loss clips probabilities at \texttt{1\allowbreak{}e\allowbreak{}-\allowbreak{}1\allowbreak{}5}, recorded in \texttt{analysis\_\allowbreak{}metadata.\allowbreak{}json}.
+
+Uncertainty uses 2,000 image-level bootstrap resamples with seed 42 and percentile 95\% intervals with linear interpolation. One-class resamples are counted and omitted only for ROC-AUC/AP intervals where undefined. Paired architecture comparisons compare three pairs within each flip condition. Paired DeLong is used for ROC-AUC; two-sided exact McNemar is used for paired threshold correctness. Each test family has six comparisons with Bonferroni-adjusted alpha 0.05/6 = 0.008333\ldots{}. Flip/no-flip effects are descriptive; no inferential augmentation test was specified.
+
+\section{Reproducibility records}
+\label{md-08-protocol-reproducibility-5}
+
+The TOML protocol snapshot is \texttt{configs/\allowbreak{}experiment.\allowbreak{}toml}. Each run archive contains effective configuration, summary, history, environment and artifact provenance. The source manifest records a 77-file snapshot and a historical Git revision. Run metadata reports Kaggle Python 3.13.16, Torch 2.11.0+cu130, Torchvision 0.26.0+cu130, NumPy 2.1.3, Pillow 13.0.0, CUDA 13.0, and a Tesla T4.
+
+The local developer environment documented earlier is different: Windows x64, CPython 3.13.14, CPU-only Torch 2.6.0+cpu/Torchvision 0.21.0+cpu, Pillow 13.0.0, NumPy 2.3.1, and no CUDA. Do not mix local verification environment metadata with Kaggle training-run environment. \texttt{requirements-\allowbreak{}cpu-\allowbreak{}py313.\allowbreak{}txt} is a Windows CPU lock, not the Kaggle GPU environment lock.
+
+\section{Reproducibility boundaries}
+\label{md-08-protocol-reproducibility-6}
+
+All six runs use one seed and one split; there is no multi-seed or multi-site variation estimate. Image-level manifests and hashes improve artifact identity but do not establish dataset identity, patient linkage, or clinical validity. The Kaggle source-package revision and the later repository state differ; five unmanifested \texttt{.\allowbreak{}pyc} files are present in the local private package. See Chapter 14 and Appendix E.
+
+
+\paragraph{Checkpoint loss terminology.} References to loss-based checkpoint selection mean validation loss at the selected checkpoint (the tie-break value for a validation ROC-AUC tie), not the minimum validation loss over all epochs unless that minimum is explicitly stated.
